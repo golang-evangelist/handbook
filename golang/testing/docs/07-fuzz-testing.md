@@ -25,7 +25,7 @@ func TestReverse(t *testing.T) {
 		got := Reverse(tc.input)
 
 		if got != tc.expected {
-			t.Fatalf("expected %q, got %q", tc.expected, got)
+			t.Errorf("expected %q, got %q", tc.expected, got)
 		}
 	}
 }
@@ -386,8 +386,9 @@ panic(...)
 Go immediately:
 
 1. stops the fuzzing process,
-2. reports the failing input,
-3. saves the input so the failure can be reproduced later.
+2. **minimizes** the failing input (shrinks it to the smallest input that still fails),
+3. reports the failing input,
+4. saves the input so the failure can be reproduced later.
 
 This reproducibility is one of fuzz testing's greatest strengths.
 
@@ -416,16 +417,26 @@ func FuzzReverse(f *testing.F) {
 	f.Add("Go")
 
 	f.Fuzz(func(t *testing.T, input string) {
+		if !utf8.ValidString(input) {
+			t.Skip("Reverse is defined only for valid UTF-8")
+		}
+
 		result := Reverse(Reverse(input))
 
 		if result != input {
-			t.Fatalf("unexpected result")
+			t.Fatalf("Reverse(Reverse(%q)) = %q", input, result)
 		}
 	})
 }
 ```
 
-This property remains valid regardless of the generated input.
+This property holds for every **valid UTF-8** input.
+
+Without the `utf8.ValidString` check, the fuzzer quickly finds a counterexample. A typical rune-based `Reverse` converts invalid bytes such as `"\xfa"` to the replacement character `U+FFFD`, so reversing twice no longer returns the original string.
+
+Either restrict the property to valid input (as above) or make `Reverse` reject invalid UTF-8 by returning an error, as the official tutorial does: https://go.dev/doc/tutorial/fuzz
+
+Finding such hidden assumptions is exactly what fuzzing is for.
 
 Property-based thinking is one of the most powerful aspects of fuzz testing.
 
@@ -471,54 +482,64 @@ You explicitly start the fuzzing engine using the `-fuzz` flag.
 For example:
 
 ```bash
-go test -fuzz=Fuzz
+go test -fuzz=FuzzReverse
 ```
 
-The value passed to `-fuzz` is treated as a regular expression.
+The value passed to `-fuzz` is treated as a regular expression, but it must match **exactly one** fuzz test in **exactly one** package.
+
+Go fuzzes only one fuzz test per run.
 
 Examples:
 
-Run every fuzz test:
-
-```bash
-go test -fuzz=Fuzz
-```
-
-Run only one specific fuzz test:
+Run one specific fuzz test:
 
 ```bash
 go test -fuzz=FuzzReverse
 ```
 
-Run every fuzz test whose name begins with `FuzzJSON`:
+Use an anchored pattern if other fuzz test names start with the same prefix (for example, `FuzzReverse` and `FuzzReverseWords`):
 
 ```bash
-go test -fuzz=FuzzJSON
+go test -fuzz='^FuzzReverse$'
 ```
+
+If the pattern matches more than one fuzz test, for example `go test -fuzz=Fuzz` in a package containing `FuzzReverse` and `FuzzJSON`, Go refuses to start:
+
+```text
+testing: will not fuzz, -fuzz matches more than one fuzz test: [FuzzReverse FuzzJSON]
+```
+
+Likewise, `go test -fuzz=FuzzReverse ./...` fails with `cannot use -fuzz flag with multiple packages`.
+
+To fuzz several targets, run them one after another, each with its own `-fuzz` pattern.
+
+Without `-fuzz`, a plain `go test` still runs every fuzz test, but only with its seed inputs (`f.Add` values and files in `testdata/fuzz/`), just like ordinary unit tests.
 
 ---
 
 # ⏱ Controlling Fuzzing Duration
 
-By default, fuzzing continues until you stop it or until it reaches an internal stopping condition.
+By default, fuzzing runs **forever**, until it finds a failing input or you stop it (for example, with `Ctrl+C`).
 
 In practice, you often limit the execution time.
 
 Example:
 
 ```bash
-go test -fuzz=Fuzz -fuzztime=30s
+go test -fuzz=FuzzReverse -fuzztime=30s
 ```
 
 Other examples:
 
 ```bash
-go test -fuzz=Fuzz -fuzztime=1m
+go test -fuzz=FuzzReverse -fuzztime=1m
 ```
 
 ```bash
-go test -fuzz=Fuzz -fuzztime=5m
+go test -fuzz=FuzzReverse -fuzztime=5m
 ```
+
+`-fuzztime` also accepts an iteration count, for example `-fuzztime=10000x`.
 
 Longer runs allow Go to explore a much larger input space.
 
@@ -605,6 +626,18 @@ Replay Same Input
 ```
 
 This prevents bugs from disappearing simply because the random input cannot be generated again.
+
+In practice, Go writes the failing input to the package's `testdata/fuzz/` directory and prints a command to reproduce it:
+
+```text
+Failing input written to testdata/fuzz/FuzzReverse/3940e35d8f932097
+To re-run:
+go test -run=FuzzReverse/3940e35d8f932097
+```
+
+Every later `go test` run (even without `-fuzz`) replays the files in `testdata/fuzz/FuzzReverse/` as part of the seed corpus.
+
+Commit these files to version control so the failure becomes a permanent regression test.
 
 ---
 
@@ -698,6 +731,8 @@ Reverse(Reverse(x))
 =
 
 x
+
+(for every valid UTF-8 string x)
 ```
 
 ---

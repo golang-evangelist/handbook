@@ -242,6 +242,8 @@ Increase Again
 Collect Results
 ```
 
+This is a simplified view. In reality, `b.N` starts at `1`, and Go predicts the next value from the previous run until the benchmark runs for at least `-benchtime` (1 second by default). `b.N` is capped at 1,000,000,000.
+
 This adaptive process helps produce stable and meaningful measurements.
 
 ---
@@ -517,13 +519,61 @@ Examples:
 
 | Result | Interpretation |
 |---------|----------------|
-| `0.5 ns/op` | Extremely fast |
+| `0.5 ns/op` | Suspiciously fast (see below) |
 | `50 ns/op` | Very fast |
 | `5 µs/op` | Moderate |
 | `2 ms/op` | Relatively slow |
 | `150 ms/op` | Very slow |
 
 Always compare benchmarks measuring the same operation under similar conditions.
+
+---
+
+# ⚠️ When a Result Is Too Good to Be True
+
+The `BenchmarkAdd` result of `0.278 ns/op` used above is **not** a real measurement of `Add`.
+
+A modern CPU cannot perform a function call and an addition in about a quarter of a nanosecond.
+
+What actually happens:
+
+- `Add` is small, so the compiler inlines it,
+- its result is never used,
+- the compiler removes the whole call as **dead code**.
+
+The benchmark therefore measures an empty loop. This is also why `b.N` reached its maximum of 1,000,000,000.
+
+A sub-nanosecond `ns/op` is a clear red flag. In more complex benchmarks, partial dead-code elimination can produce results that look reasonable but still do not measure what you intended.
+
+The simplest protection is to write the benchmark with `b.Loop()`, described next.
+
+---
+
+# 🆕 `b.Loop()` (Go 1.24+)
+
+Go 1.24 introduced `b.Loop()`, which is now the **preferred** way to write benchmarks:
+
+```go
+func BenchmarkReverse(b *testing.B) {
+	input := "Hello, World!" // setup is not measured
+
+	for b.Loop() {
+		Reverse(input)
+	}
+}
+```
+
+Compared with the classic `for i := 0; i < b.N; i++` loop, `b.Loop()`:
+
+- prevents the compiler from optimizing away the code inside the loop,
+- automatically excludes setup before the loop and cleanup after it from the measurement (no `b.ResetTimer()` needed),
+- runs the benchmark function only once per measurement, instead of once for every `b.N` value Go tries.
+
+A benchmark must use either `b.Loop()` or a `b.N` loop, but not both.
+
+The loop condition must be written exactly as `b.Loop()`.
+
+The classic `b.N` style remains valid and appears in a large amount of existing code, so it is still worth understanding.
 
 ---
 
@@ -717,9 +767,12 @@ Incorrect:
 ```go
 func BenchmarkParser(b *testing.B) {
 	for i := 0; i < b.N; i++ {
-		file := os.ReadFile("large.json")
+		data, err := os.ReadFile("large.json")
+		if err != nil {
+			b.Fatal(err)
+		}
 
-		Parse(file)
+		Parse(data)
 	}
 }
 ```
@@ -736,17 +789,35 @@ Instead:
 
 ```go
 func BenchmarkParser(b *testing.B) {
-	file := os.ReadFile("large.json")
+	data, err := os.ReadFile("large.json")
+	if err != nil {
+		b.Fatal(err)
+	}
 
 	b.ResetTimer()
 
 	for i := 0; i < b.N; i++ {
-		Parse(file)
+		Parse(data)
 	}
 }
 ```
 
 Now only the parser is measured.
+
+With `b.Loop()` (Go 1.24+), the timer is reset automatically, so `b.ResetTimer()` is not needed:
+
+```go
+func BenchmarkParser(b *testing.B) {
+	data, err := os.ReadFile("large.json")
+	if err != nil {
+		b.Fatal(err)
+	}
+
+	for b.Loop() {
+		Parse(data)
+	}
+}
+```
 
 ---
 
@@ -782,7 +853,9 @@ The key ideas from this chapter are:
 - Benchmarks measure performance rather than correctness.
 - Benchmark functions use `*testing.B`.
 - Go automatically determines the appropriate value of `b.N`.
+- Since Go 1.24, `for b.Loop() { ... }` is the preferred benchmark loop.
 - Results report average execution time in `ns/op`.
+- A sub-nanosecond result usually means the compiler removed the measured code.
 - The `-benchmem` flag reports memory allocations.
 - Benchmarks are ideal for comparing alternative implementations.
 - Setup code should be excluded from measurements whenever possible.

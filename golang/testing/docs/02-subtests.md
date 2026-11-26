@@ -38,7 +38,7 @@ func TestAdd(t *testing.T) {
 		got := Add(tc.a, tc.b)
 
 		if got != tc.expected {
-			t.Fatalf(
+			t.Errorf(
 				"%s: expected %d, got %d",
 				tc.name,
 				tc.expected,
@@ -174,7 +174,7 @@ for _, tc := range tests {
 	got := Add(tc.a, tc.b)
 
 	if got != tc.expected {
-		t.Fatalf("expected %d, got %d", tc.expected, got)
+		t.Errorf("expected %d, got %d", tc.expected, got)
 	}
 }
 ```
@@ -411,8 +411,10 @@ This is the name that appears in test output.
 For example:
 
 ```text
-=== RUN   TestAdd/positive numbers
+=== RUN   TestAdd/positive_numbers
 ```
+
+Go replaces spaces in subtest names with underscores (`_`) in the output.
 
 A descriptive name makes debugging much easier.
 
@@ -568,7 +570,7 @@ tests := []struct {
 Output:
 
 ```text
-FAIL TestParser/invalid UTF-8
+FAIL TestParser/invalid_UTF-8
 ```
 
 Immediately, the failing scenario becomes obvious.
@@ -659,7 +661,9 @@ This ensures that each subtest works with its own copy of the test case.
 
 > **Note**
 >
-> Starting with **Go 1.22**, the semantics of loop variables in `for ... range` were changed, eliminating this particular issue in many common cases.
+> Starting with **Go 1.22**, the semantics of loop variables in `for ... range` were changed: each iteration now gets its own variable, eliminating this particular issue in many common cases.
+>
+> The new semantics are controlled by the `go` directive in your module's `go.mod` file, not just by the installed toolchain. Only modules that declare `go 1.22` or later get per-iteration variables; a module that still declares `go 1.21` keeps the old behavior even when built with a newer Go release.
 >
 > Nevertheless, you will still encounter the `tc := tc` pattern in a large amount of existing code, older Go versions, and many educational resources. Understanding why it existed remains valuable, especially when maintaining legacy projects.
 

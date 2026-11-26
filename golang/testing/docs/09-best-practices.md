@@ -143,7 +143,7 @@ Coverage is a useful metric, but it should never replace meaningful assertions o
 
 ---
 
-### ❌ Benchmarking Before Measuring
+### ❌ Optimizing Before Measuring
 
 Optimization should always be driven by evidence.
 
@@ -206,8 +206,8 @@ The Go toolchain provides a rich set of testing commands.
 | `go test -bench=.` | Run all benchmarks. |
 | `go test -bench=. -benchmem` | Benchmark with memory allocation statistics. |
 | `go test -race` | Detect data races. |
-| `go test -fuzz=Fuzz` | Run fuzz tests. |
-| `go test -fuzz=Fuzz -fuzztime=30s` | Run fuzz tests for a fixed duration. |
+| `go test -fuzz=FuzzName` | Fuzz one fuzz test (the pattern must match exactly one fuzz test in one package). |
+| `go test -fuzz=FuzzName -fuzztime=30s` | Fuzz one fuzz test for a fixed duration. |
 
 Learning these commands will significantly improve your testing workflow.
 

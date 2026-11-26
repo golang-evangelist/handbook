@@ -227,6 +227,8 @@ A subtle but important detail is that `t.Parallel()` does **not** immediately st
 
 Instead, it informs the testing framework that the test may be scheduled alongside other parallel tests.
 
+More precisely, the test pauses until its parent test function has returned. For top-level tests, this means until all non-parallel tests in the package have finished. The paused tests then resume and run concurrently, up to the limit set by the `-parallel` flag (by default, `GOMAXPROCS`).
+
 ---
 
 # 📈 Why Use Parallel Tests?
@@ -315,6 +317,43 @@ func TestAdd(t *testing.T) {
 Each subtest becomes eligible for parallel execution.
 
 This combination—**Table-Driven Testing + Subtests + Parallel Tests**—is common in modern Go codebases.
+
+---
+
+# ⚠️ Cleanup and Parallel Subtests
+
+Parallel subtests only start running **after** the parent test function has returned.
+
+As a result, a `defer` in the parent runs **before** the parallel subtests execute:
+
+```go
+func TestWithSharedResource(t *testing.T) {
+	db := openTestDB()
+	defer db.Close() // ❌ runs before the parallel subtests start
+
+	t.Run("query", func(t *testing.T) {
+		t.Parallel()
+
+		// db is already closed here
+		db.Query()
+	})
+}
+```
+
+Use `t.Cleanup` instead. It runs only after the test **and all of its subtests** have completed:
+
+```go
+func TestWithSharedResource(t *testing.T) {
+	db := openTestDB()
+	t.Cleanup(func() { db.Close() }) // ✅ runs after all subtests finish
+
+	t.Run("query", func(t *testing.T) {
+		t.Parallel()
+
+		db.Query()
+	})
+}
+```
 
 ---
 
@@ -572,7 +611,15 @@ func TestDevelopment(t *testing.T) {
 
 The tests race to modify the same value.
 
-Instead, avoid shared environment modifications or use APIs such as `t.Setenv()` where appropriate, while remembering that changes to process-wide state still require careful consideration when tests run concurrently.
+Instead, avoid shared environment modifications.
+
+`t.Setenv()` restores the original value automatically after the test, but it **cannot be used in parallel tests or in tests with parallel ancestors**. Calling it in a test that uses `t.Parallel()` causes a panic:
+
+```text
+panic: testing: test using t.Setenv, t.Chdir, or cryptotest.SetGlobalRandom can not use t.Parallel
+```
+
+Tests that need to change environment variables should therefore stay sequential and use `t.Setenv()`, or, even better, receive configuration as explicit parameters instead of reading the environment.
 
 ---
 
@@ -785,7 +832,7 @@ for _, tc := range tests {
 }
 ```
 
-As discussed in the Subtests chapter, Go 1.22 changed `for ... range` loop variable semantics, but this pattern remains common and is still worth understanding.
+As discussed in the Subtests chapter, Go 1.22 changed `for ... range` loop variable semantics (for modules whose `go.mod` declares `go 1.22` or later), but this pattern remains common and is still worth understanding.
 
 ---
 

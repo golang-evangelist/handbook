@@ -511,7 +511,7 @@ func TestAdd(t *testing.T) {
 		got := Add(tt.a, tt.b)
 
 		if got != tt.want {
-			t.Fatalf(
+			t.Errorf(
 				"%s: expected %d, got %d",
 				tt.name,
 				tt.want,
@@ -669,6 +669,14 @@ Received:
 ```
 
 The test fails.
+
+> **Note**
+>
+> Inside a table loop, prefer `t.Errorf` over `t.Fatalf`.
+>
+> `t.Errorf` marks the test as failed and **continues** with the next row, so a single run reports every failing scenario.
+>
+> `t.Fatalf` stops the whole test function immediately, so the remaining rows are never executed. (Inside a subtest created with `t.Run`, covered in the next chapter, `t.Fatalf` stops only that subtest.)
 
 ---
 
@@ -1010,7 +1018,7 @@ for _, tc := range tests {
 	got := Add(tc.a, tc.b)
 
 	if got != tc.expected {
-		t.Fatalf(
+		t.Errorf(
 			"expected %d, got %d",
 			tc.expected,
 			got,
@@ -1184,7 +1192,7 @@ For primitive values such as integers, booleans, or strings, a simple equality c
 
 ```go
 if got != tc.expected {
-	t.Fatalf("expected %v, got %v", tc.expected, got)
+	t.Errorf("expected %v, got %v", tc.expected, got)
 }
 ```
 
@@ -1286,7 +1294,7 @@ The Go standard library provides the `reflect.DeepEqual` function for this purpo
 import "reflect"
 
 if !reflect.DeepEqual(got, expected) {
-	t.Fatalf(
+	t.Errorf(
 		"expected %v, got %v",
 		expected,
 		got,
