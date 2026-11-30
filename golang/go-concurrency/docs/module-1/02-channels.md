@@ -75,9 +75,21 @@ go func() { n = 42 }()
 fmt.Println(n)
 ```
 
-There are two problems at once. `main` does not wait for the write, so the program can print 0. Even if the write happens to run before the read, an ordinary write in one goroutine and an ordinary read in another, with no synchronization, are a data race. The Go memory model assigns that program no behavior. Describing it as "you might still see the old value" is too weak.
+There are two problems at once. `main` does not wait for the write, so the program can print 0. Even if the write happens to run before the read, an ordinary write in one goroutine and an ordinary read in another, with no synchronization, are a data race. The Go memory model does not promise which value the read sees. For an `int` it is either 0 or 42, but nothing tells you which, and the race detector stops the program. For larger values, such as a string or an interface, a racing read can even see a mix of two writes. A race is a bug even when the output looks right.
 
-A channel covers both problems when the job is to pass one value. The receiver waits until the value arrives, and the send completes happens-before the matching receive completes. After `v := <-ch` you can use `v` without an extra mutex for that handoff. If `v` is a pointer, the object it points at is still shared. The channel copies the value by the rules of assignment. It does not deep-copy the graph behind the value.
+A channel covers both problems when the job is to pass one value. The receiver waits until the value arrives, and the send happens-before the matching receive completes. Everything the sender wrote before `ch <- v` is visible to the receiver after `v := <-ch`. You can use `v` without an extra mutex for that handoff. If `v` is a pointer, the object it points at is still shared. The channel copies the value by the rules of assignment. It does not deep-copy the graph behind the value.
+
+The same program, with the handoff written as a channel:
+
+```go
+ch := make(chan int)
+
+go func() { ch <- 42 }()
+n := <-ch
+fmt.Println(n)
+```
+
+It always prints 42, and `go run -race` stays silent. `main` waits for the value, and the send is ordered before the receive completes.
 
 ---
 
@@ -102,7 +114,7 @@ goroutine A                goroutine B
     └──────────► channel ──────► v := <-ch
 ```
 
-A and B do not need each other's names. They only need the channel. The channel is the boundary: one side produces, the other consumes. On an unbuffered channel, exactly one receive takes a given value. Sending is not a broadcast. The kind of broadcast you get from `close` belongs to a later lesson.
+A and B do not need each other's names. They only need the channel. The channel is the boundary: one side produces, the other consumes. Exactly one receive takes a given value. Sending is not a broadcast. The kind of broadcast you get from `close` belongs to a later lesson.
 
 Many goroutines may send on one channel, and many may receive. Each successful send still has exactly one receiver. If several receivers are waiting, the runtime does not promise round-robin.
 
@@ -126,7 +138,7 @@ ch2 := make(chan int, 4) // capacity 4, the lesson after unbuffered channels
 
 `make` allocates the channel structure in the runtime and returns a value that refers to it. A channel behaves as a reference. A function that takes a `chan int` and sends on it sees the same channel the caller has. The copy is the handle, not the contents of the queue.
 
-`cap(ch)` is the capacity you passed to `make`. `len(ch)` is how many values sit in the buffer right now. At capacity 0, `len` is 0. Do not call `len` in another goroutine to decide whether a send is allowed. The state can change between the check and the send.
+`cap(ch)` is the capacity you passed to `make`, and `len(ch)` is how many values sit in the buffer right now. At capacity 0 both are 0. The buffered-channel lesson covers them. One rule already applies: do not use `len` to decide whether a send is allowed. The state can change between the check and the send.
 
 ---
 
@@ -139,7 +151,7 @@ Send:
 ch <- value
 ```
 
-The sending goroutine evaluates `value` before the send starts to wait. A side effect in that expression still happens if the send blocks afterward.
+The sending goroutine evaluates the channel and `value` before the send starts to wait. A side effect in that expression still happens if the send blocks afterward.
 
 Receive has two forms:
 
@@ -148,7 +160,7 @@ v := <-ch
 <-ch
 ```
 
-The second form discards the value. It still waits until a send delivers something, or until a receive on a closed channel returns the zero value. `close` is a later lesson. A receive is not always "a useful value arrived."
+The second form discards the value. It still waits until a value arrives, or until the channel is closed; then it returns the zero value at once. `close` is a later lesson. A receive is not always "a useful value arrived."
 
 The two-result form gives you a second boolean:
 
@@ -172,7 +184,13 @@ The goroutine is parked. It is not spinning. The scheduler runs other goroutines
 
 ```text
 fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [chan send]:
 ```
+
+The line under the message names the operation that is stuck. On a `nil` channel it reads `goroutine 1 [chan send (nil chan)]:`, which points straight at a forgotten `make`.
+
+A goroutine that is sleeping, or waiting on the network, still counts as alive. While one exists, the runtime stays silent, so the message can come late or not at all.
 
 You get that report when every goroutine, including `main`, is blocked. If `main` is still running, and one goroutine waits forever on a channel nobody uses anymore, the process stays alive. That is a goroutine leak, not the fatal message above.
 
@@ -218,11 +236,11 @@ func main() {
 ```
 
 1. `main` creates the channel.
-2. `go` puts the anonymous function on the run queue. The function takes no arguments. The send has not started.
+2. `go` puts the anonymous function on the run queue. The function takes no arguments. The send may not have started yet.
 3. `main` reaches `<-ch`. If the sender is not there yet, `main` parks.
 4. The scheduler runs the anonymous goroutine. That goroutine executes `ch <- 42`.
 5. The send and the receive pair. `main` gets 42 and prints it.
-6. The anonymous goroutine returns. `main` returns. The process exits because the work is done, not because anyone slept.
+6. After the handoff, `main` prints and returns. Whether the sender's own return runs first does not matter: the value was delivered, and nothing waits on it. The process exits because the work is done, not because anyone slept.
 
 Delete `go` and leave `ch <- 42` in `main`, ahead of the receive. The same goroutine wants to send and then receive. Nobody else can receive, so the send blocks forever. That is a deadlock, and the runtime reports it.
 
@@ -248,7 +266,7 @@ chan error
 
 `chan *User` carries an address. After the send, both sides can see the same `User` if the sender kept the pointer. Ownership is a convention, not a check the compiler performs: after a successful send, the sender stops writing the object.
 
-A channel of channels (`chan chan int`) is a real type. You use it when a stage produces a new stream. You do not need it until a pipeline exists.
+A channel of channels (`chan chan int`) is a real type. The usual case is a request that carries its own reply channel: the server answers on the channel it received. A pipeline stage that produces a new stream is another. You do not need it in this module.
 
 Direction (`chan<-` and `<-chan`) is its own lesson. Every channel in this lesson is bidirectional.
 
@@ -265,6 +283,7 @@ The zero value of `chan T` is `nil`, as with maps, slices, and pointers. The zer
 | send | blocks forever | blocks until a receive |
 | receive | blocks forever | blocks until a send |
 | `close` | panics | allowed once |
+| `len` | 0 | 0 |
 | `cap` | 0 | 0 |
 
 Sending on a `nil` channel does not open it later. The variable starts referring to a real channel only when you store a `make` result in it, or some other channel that already exists.
@@ -278,15 +297,7 @@ Send and receive on `nil` block forever. In ordinary code that is almost always 
 
 In `select`, in module 2, the same fact becomes a tool. An operation on a `nil` channel is never ready, so `ch = nil` disables that case. A closed channel is a different thing. A receive on a closed channel is ready at once.
 
-`close(nil)` panics. A check before `close`:
-
-```go
-if ch != nil {
-	close(ch)
-}
-```
-
-is not enough when two goroutines might both close it. There is still exactly one closer. The `nil` test only skips the panic you get from closing a channel that was never created.
+`close(nil)` panics. Who is allowed to close a channel, and how many times, is the lesson on `close`.
 
 ---
 
@@ -341,7 +352,7 @@ One send wakes one receive. Every other receiver keeps waiting for a later send.
 
 - Call `make` at the point the channel is born, not "somewhere later, if we need it."
 - Let the element type be a value the receiver is allowed to keep. If you send a pointer, the sender does not write the object after the send.
-- Give the channel one direction in the story you tell: these goroutines send, those receive. `main` may still hold the bidirectional type. Direction in a function signature is the next lesson.
+- Give the channel one direction in the story you tell: these goroutines send, those receive. `main` may still hold the bidirectional type. Direction in a function signature is lesson 5, [Channel Directions](05-channel-directions.md).
 - Do not let `len` drive the protocol.
 - Wait for a result with a receive. Sleep is the wrong wait.
 - If an operation is allowed to block, some other goroutine has to be able to unblock it. Put that goroutine in the structure, or name it in a comment.
@@ -392,10 +403,10 @@ One send wakes one receive. Every other receiver keeps waiting for a later send.
 
 ## Challenge
 
-7. Two goroutines receive from the same channel. Send five values. Show that the sum of everything both received still equals the sum of everything sent, and that one goroutine is allowed to receive nothing if the other takes every value. Do not close the channel. The `close` lesson has not happened yet. Have `main` expect exactly five receives.
+7. Two goroutines receive from the same channel. Send five values. Show that the sum of everything both received still equals the sum of everything sent, and that one goroutine is allowed to receive nothing if the other takes every value. Do not close the channel. The `close` lesson has not happened yet. Each receiver forwards every value it gets on a second channel. `main` receives exactly five results from that channel and adds them up.
 
 ---
 
-Check: write three programs and predict each one before you run it. `var ch chan int` then send. `make(chan int)` then send from `main` with no receiver. `close` on the nil variable. The state diagram in the [module README](README.md) is the answer key.
+Check: write three programs and predict each one before you run it. `var ch chan int` then send. `make(chan int)` then send from `main` with no receiver. `close` on the `nil` channel. The state diagram in the [module README](README.md) is the answer key.
 
 Next lesson: [Unbuffered Channels](03-unbuffered-channels.md). It treats capacity 0 as a handshake, not as a small queue.
