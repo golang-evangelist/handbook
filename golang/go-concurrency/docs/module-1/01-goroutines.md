@@ -34,7 +34,7 @@
 
 After this lesson you can explain what a goroutine is, how it is created, who runs it, and how it differs from an OS thread. You can say what `go` does and what it does not do, walk through the lifecycle, and say what the stack is for. You can write a named goroutine and an anonymous one, pass arguments, explain why there is no return value, and say what happens when `main` finishes first.
 
-You can also spot four beginner mistakes: a program that exits too early, an order you only assumed, an unbounded number of goroutines, and `time.Sleep` used as synchronization.
+You can also spot five beginner mistakes: a program that exits too early, an order you only assumed, an unbounded number of goroutines, `time.Sleep` used as synchronization, and a variable shared through a closure or a pointer.
 
 This lesson deliberately leaves out channels, `WaitGroup`, and `context`. It names them only as the places where a wait will later be written correctly.
 
@@ -82,7 +82,7 @@ A server program often has many jobs that are waiting: on the network, on disk, 
 A thread has a cost you pay even while the job is only waiting:
 
 - creating a thread is a system call, slower than putting an object on a runtime queue;
-- a thread usually gets a large stack up front, on the order of a megabyte, even though the function uses little of it;
+- a thread usually reserves a large stack up front (1 MiB by default on Windows, typically 8 MiB of address space on Linux), even though the function uses little of it;
 - the operating system schedules the thread, and you pay for the preemption and the context switch;
 - a process can have far fewer threads than the number of requests a server wants to keep open.
 
@@ -101,12 +101,12 @@ A common misreading is: "a goroutine is almost free, so start one whenever you c
 | Who schedules it | the OS scheduler | the Go scheduler, on top of threads |
 | Initial stack | large, usually reserved up front and fixed | small, and it grows if the call chain needs more |
 | Typical count in a process | tens to the low thousands, and then it gets expensive | thousands, and tens of thousands, are ordinary when the work is waiting on I/O |
-| Blocking on I/O | the thread is occupied by that wait | the goroutine parks; the thread can run other goroutines |
-| Identity the program sees | `go` returns no thread handle | no ID in the language that you can use as an API |
+| Blocking on I/O | the thread is occupied by that wait | on network I/O the goroutine parks and the thread runs other goroutines; a blocking system call (file I/O, for example) holds its thread, and the runtime moves the other goroutines to another thread |
+| Identity the program sees | an OS thread ID | `go` returns no handle, and the language has no goroutine ID you can use as an API |
 
 "Fewer threads, more goroutines" is not a 1:1 mapping, and this lesson does not give you a formula for the ratio. The runtime may use more threads than there are logical processors, because a blocking system call holds a thread while other Go code still needs to run. The precise model (G, M, P) belongs to the scheduler lesson in module 3. The conclusion here: `go f()` does not mean "create a thread".
 
-The language does not define a maximum number of goroutines. The practical limit is memory, the work they do, and whether they ever finish. Real servers do run hundreds of thousands of goroutines, most of them asleep on the network. The same number, spinning in a tight CPU loop, does not speed the program up. You still have only as many cores as `GOMAXPROCS` allows.
+The language does not define a maximum number of goroutines. The practical limit is memory, the work they do, and whether they ever finish. Real servers do run hundreds of thousands of goroutines, most of them asleep on the network. The same number, spinning in a tight CPU loop, does not speed the program up. You still have only as many cores as `GOMAXPROCS` allows. Since Go 1.25 its default also respects a container's CPU limit.
 
 ---
 
@@ -127,13 +127,13 @@ go obj.Method()
 result := go calculate()
 ```
 
-The call is prepared the same way as an ordinary call. The arguments are evaluated immediately, in the goroutine that wrote `go`. Only the function body runs in the new goroutine, and only once the scheduler places it on a thread. Between those two moments, the caller is already executing the next line.
+The call is prepared the same way as an ordinary call. The arguments are evaluated immediately, in the goroutine that wrote `go`. The function value is evaluated there too: in `go obj.Method()`, a value receiver `obj` is copied at the `go` line. Only the function body runs in the new goroutine, and only once the scheduler places it on a thread. The caller does not wait for that moment. It continues with the next line at once.
 
 Consequences:
 
 - each argument is a copy of the value at the `go` statement, not a live view of the caller's variable, unless you pass a pointer, a map, or a slice header that still refers to the same array;
 - `go` does not wait for the body to finish;
-- `go` does not return an error if the body has not run yet;
+- `go` returns nothing, not even an error: the caller never learns whether the body ran, and an unrecovered panic in the body crashes the whole program;
 - `go A(); go B()` does not mean A enters its body before B.
 
 The keyword changes only who is allowed to continue. It adds no wait, no channel, and no lock.
@@ -190,14 +190,16 @@ running                            │
     │         └────────────────────┘  runnable again when the condition passes
     │
     ▼
-done (the function returned, or panicked with no recover)
+done (the function returned, or called runtime.Goexit)
 ```
+
+A panic is not a way to finish one goroutine. If no deferred call in that goroutine recovers it, the whole program terminates, `main` included, with `panic: ...` and exit status 2. The code that wrote `go` cannot catch it: `recover` works only in a deferred call inside the goroutine that panicked.
 
 Blocking does not burn CPU. A goroutine waiting on a channel, or on the network, is parked, and the scheduler runs something else that is runnable. A goroutine spinning with no wait (`for { }`, or `for { select { default: } }`) stays runnable the whole time and keeps a processor busy.
 
 The runtime moves a goroutine from one state to the next. From your code you can see only three things: the function is running, it is waiting for something you told it to wait for, or it has returned. If it waits for an event that never comes, it stays in the process until the process dies. That is a leak. This lesson has no channel yet, but the same shape is already here. A goroutine that should have done some work, while `main` returns before it runs, does not leak into a live process: the process has exited. Once `main` stays alive, as it does in a server, a goroutine with no end stays alive with it.
 
-The language has no goroutine ID you can put in an API. `runtime.Stack` and profiles are for diagnosis, not for stopping a goroutine. Go has no `kill` for another goroutine. It stops when its function returns.
+The language has no goroutine ID you can put in an API. `runtime.Stack` and profiles are for diagnosis, not for stopping a goroutine. Go has no `kill` for another goroutine. It stops when its function returns, or when it calls `runtime.Goexit`.
 
 ---
 
@@ -206,7 +208,7 @@ The language has no goroutine ID you can put in an API. `runtime.Stack` and prof
 
 A thread usually reserves a large stack in one step, so a deep call does not overwrite neighboring memory. Most functions never touch that space. A goroutine starts on a small stack, and the runtime grows it when the call chain no longer fits.
 
-Since Go 1.4 the initial stack is on the order of 2 KiB. Growth has historically worked by doubling (2, 4, 8, 16, …) and copying onto a new, larger block. That is a description of the runtime, not a guarantee in the specification. A later release may change the initial size and the growth step. Do not size a server with the formula "number of goroutines times 2 KiB" and treat the result as a contract. The real stack is as large as the calls require, plus the other objects on the heap.
+Since Go 1.4 the minimum initial stack is 2 KiB. Since Go 1.19 the runtime may start new goroutines on a larger stack, based on the average stack use it has observed. Growth works by allocating a larger block, usually twice the size (2, 4, 8, 16, …), and copying the stack onto it. The garbage collector can shrink it again. That is a description of the runtime, not a guarantee in the specification. A later release may change the initial size and the growth step. Do not size a server with the formula "number of goroutines times 2 KiB" and treat the result as a contract. The real stack is as large as the calls require, plus the other objects on the heap.
 
 Why this matters when you design:
 
@@ -288,7 +290,7 @@ func main() {
 }
 ```
 
-`Sleep` here only postpones process exit so the demonstration has time to happen. It does not prove that `hello` finished. If `hello` takes longer than a second, `main` still returns in the middle of it. If `hello` takes less, the second was wasted. In production you wait for an event: a channel (module 1), a `WaitGroup` (module 2), or a `context` (module 3). Until that lesson, a `Sleep` in an example has to be labeled as a demonstration. It is not a pattern.
+`Sleep` here only postpones process exit so the demonstration has time to happen. It does not prove that `hello` finished. If `hello` takes longer than a second, `main` still returns in the middle of it. If `hello` takes less, the second was wasted. In production you wait for an event: a channel (module 1) or a `WaitGroup` (module 2). A `context` (module 3) is how you tell a goroutine to stop. It is not a wait for it to finish. Until that lesson, a `Sleep` in an example has to be labeled as a demonstration. It is not a pattern.
 
 ---
 
@@ -321,7 +323,7 @@ go func() {
 
 `func() { ... }` builds a function value. The `()` immediately after it calls that value. Without the call, `go` has nothing to start: `go` precedes a call, not a declaration. A missing `()` is a compiler error. It is not a goroutine that runs silently.
 
-An anonymous goroutine can see variables from the enclosing block. That is a closure. Since Go 1.22, each iteration of a `for` loop has its own variable, so `go func() { fmt.Println(i) }()` inside the loop sees the `i` of that iteration when the module is on `go 1.22` or later. On `go 1.21` and earlier, every goroutine sees the same variable, and often the final value. Passing the value as an argument still makes a copy, on every language version. The next section shows that.
+An anonymous goroutine can see variables from the enclosing block. That is a closure. Since Go 1.22, each iteration of a `for` loop has its own variable, so `go func() { fmt.Println(i) }()` inside the loop sees the `i` of that iteration when the module is on `go 1.22` or later. On `go 1.21` and earlier, every goroutine sees the same variable, and often the value it has after the loop ends. Passing the value as an argument still makes a copy, on every language version. The next section shows that.
 
 The same end-of-process problem applies here. `fmt.Println("Main")` may be the last thing you see.
 
@@ -362,7 +364,7 @@ go func(name string) {
 
 `"Marko"` is stored in the parameter `name` before the body starts. Even if the caller, after the `go`, overwrites the local variable the argument came from, `name` inside the goroutine is already a copy.
 
-The next comparison changes behavior on an old `go` line, and it is unambiguous on every version:
+In the next comparison, one branch depends on the `go` line in `go.mod`, and the other behaves the same on every version:
 
 ```go
 for i := 0; i < 3; i++ {
@@ -376,7 +378,7 @@ for i := 0; i < 3; i++ {
 }
 ```
 
-The branch that takes `n` always prints the value of `i` at the moment of that call. The branch that reads `i` from the enclosing scope depends on the language version in `go.mod`. In new code, still pass an argument when you mean "this iteration". The intent is visible in the signature, and you do not have to remember what Go 1.22 changed.
+The branch that takes `n` always prints the value of `i` at the moment of that call. The branch that reads `i` from the enclosing scope depends on the language version in `go.mod`. On `go 1.21` and earlier, the closure branch is also a data race: the goroutine reads `i` while the loop keeps incrementing it, and `-race` reports it. It often prints `closure 3` three times, a value no iteration had. In new code, still pass an argument when you mean "this iteration". The intent is visible in the signature, and you do not have to remember what Go 1.22 changed.
 
 A pointer is not a copy of the object:
 
@@ -387,10 +389,10 @@ u := User{Name: "Ana"}
 go func(p *User) {
 	fmt.Println(p.Name)
 }(&u)
-u.Name = "Eva"
+u.Name = "Eva" // data race: the goroutine may be reading p.Name right now
 ```
 
-Both goroutines see the same `User`. The print may be `Ana` or `Eva`. This is still not a channel, and it is still not a mutex. The lesson stops at the fact: a value argument copies, and a pointer shares the object. Sharing without synchronization becomes a data race as soon as one side writes and the other reads. The goroutine stack does not fix that.
+Both goroutines see the same `User`, and this snippet is itself a data race: `main` writes `u.Name` while the goroutine may be reading it, and nothing orders the two. `go run -race` reports it. Without `-race` you cannot rely on either name, and you often see nothing at all, because `main` returns first. A string is two machine words, so the memory model does not even promise that a racing read sees one of the two values. Do not write this. The lesson stops at the fact: a value argument copies, and a pointer shares the object. Sharing without synchronization is a data race as soon as one side writes and the other reads. The goroutine stack does not fix that. The safe version hands the pointer over and stops touching the object, which is what [Channels](02-channels.md) shows.
 
 The `Sleep` in the `greet` example is there only so the demo can print. It does not pass `name`.
 
@@ -417,12 +419,12 @@ Later lessons add ways to get a result back. Do not mix them up:
 | Need | Mechanism | Where |
 | --- | --- | --- |
 | Pass a value to another goroutine | channel | the rest of module 1 |
-| Wait until N functions finish, with no value to collect | `sync.WaitGroup` | module 2 |
+| Wait until N functions finish, with no value to collect | `sync.WaitGroup` (with `wg.Go` since Go 1.25) | module 2 |
 | Return the first error and stop the rest | `errgroup` | module 4 |
 | Tell them to stop | `context` | module 3 |
 | One shared variable | mutex or atomic | modules 3 and 4 |
 
-Writing a package-level variable from the goroutine and then reading it in `main` does not replace a return value. With no synchronization, that is a data race. The behavior is not "maybe still zero": the program breaks the memory model. Until your code has a channel, a goroutine in this lesson should do only work whose result you do not read back. A demo may use `Sleep` if you label it as a demo.
+Writing a package-level variable from the goroutine and then reading it in `main` does not replace a return value. With no synchronization, that is a data race. The Go memory model does not promise which value `main` sees. For an `int` it is either 0 or the value written, but nothing tells you which, and the race detector stops the program. For larger values, such as a string or an interface, a racing read can even see a mix of two writes. A race is a bug even when the output looks right. Until your code has a channel, a goroutine in this lesson should do only work whose result you do not read back. A demo may use `Sleep` if you label it as a demo.
 
 ---
 
@@ -440,7 +442,7 @@ func main() {
 }
 ```
 
-`never` is not printed. There is no deadlock message, because `main` did not block. It returned. The runtime reports a deadlock only when every goroutine is blocked and none can proceed, including `main`. That is a different failure, and it shows up as soon as a channel has no partner.
+`never` is not printed. There is no deadlock message, because `main` did not block. It returned. The runtime reports a deadlock only when no goroutine can ever run again, `main` included. A goroutine sleeping in `time.Sleep`, or waiting on the network, still counts as alive. That is a different failure. It can show up when a channel has no partner, as the next lesson shows, but it can also come late, or never.
 
 For a server, the consequence is direct. `http.Server.ListenAndServe`, or a wait for a signal, has to hold `main` — or hold a goroutine that `main` itself waits for — for as long as the process should live. The pattern `go server()` followed by the end of `main` shuts the server down immediately. A `Sleep` at the end of `main` only postpones shutdown by a fixed amount of time.
 
@@ -475,11 +477,24 @@ At this point in the course, the fix is to know that the process dies with `main
 
 ## 4. `time.Sleep` as synchronization
 
-A second is "usually" enough on your machine. On a slower machine it is not. On a fast machine it only spends time. It does not order writes. In a test it produces a slow, flaky pass. It is acceptable only in an isolated example whose purpose is to keep the process from exiting before a print, and only with a sentence that says this is not how you wait for a goroutine.
+```go
+func work() {
+	time.Sleep(1500 * time.Millisecond) // stands in for real work
+	fmt.Println("work done")
+}
+
+func main() {
+	go work()
+	time.Sleep(time.Second) // "enough"
+	fmt.Println("main exits")
+}
+```
+
+`work done` never appears: `main` returns after one second, in the middle of the work. A second is "usually" enough on your machine. On a slower machine it is not. On a fast machine it only spends time. It does not order writes. In a test it produces a slow, flaky pass. It is acceptable only in an isolated example whose purpose is to keep the process from exiting before a print, and only with a sentence that says this is not how you wait for a goroutine. The fix is to wait for the event, not for a longer time. [Channels](02-channels.md) shows it with `<-done`.
 
 ## 5. Sharing a variable through a closure or a pointer
 
-The failure is not always "the program exited". Two goroutines write the same `int`, or the same map. A map can crash the process (`concurrent map writes`). A plain `int` can pass the test and still be a data race. `-race`, on a test that actually performs that access, reports it. A `Sleep` between the writes is not the fix.
+The failure is not always "the program exited". Two goroutines write the same `int`, or the same map. A map can crash the process with `fatal error: concurrent map writes`, which `recover` cannot catch. A plain `int` can pass the test and still be a data race. `-race`, on a test that actually performs that access, reports it. A `Sleep` between the writes is not the fix.
 
 ---
 
@@ -505,8 +520,8 @@ The failure is not always "the program exited". Two goroutines write the same `i
 - A goroutine is not a thread: the initial stack is smaller, the scheduler is different, and the count that makes sense is different.
 - `go f(x)` evaluates `x` immediately, queues the body, and does not wait for it. The statement is not an expression, and it has no return value.
 - The runtime creates the goroutine, gives it a stack, and leaves the scheduler to decide when a thread will run it.
-- The lifecycle is runnable, running, blocked, runnable again, and finished. There is no `kill`.
-- The initial stack is small (on the order of 2 KiB since Go 1.4) and it grows. The size is not part of the language specification.
+- The lifecycle is runnable, running, blocked, runnable again, and finished. There is no `kill`. An unrecovered panic in any goroutine ends the whole program.
+- The initial stack is small (at least 2 KiB since Go 1.4, adaptive since Go 1.19) and it grows. The size is not part of the language specification.
 - An anonymous goroutine is written `go func() { ... }()`, with the call `()` at the end.
 - When `main` returns, the process exits, including goroutines that have not yet been given a CPU.
 - The order of several `go` statements is not a contract. `Sleep` is not synchronization.
@@ -549,7 +564,7 @@ Run each program more than once. Where the exercise says the order is not a cont
 6. Start 10 goroutines. Each receives its own index as an argument and prints it. Check that both 0 and 9 appeared, not only the last value, and say which language version would break the version that passes no argument.
 7. Write a function that sleeps for 100 ms and then prints a name. Start three of them, sleeping 100 ms, 200 ms, and 50 ms. Explain why an output sorted by duration is not a contract, even when you often see that order.
 8. Remove every `Sleep` from `main`. Explain the output. Put one `Sleep` back into `main`, and write a comment that says why it is only a demo.
-9. Have a goroutine write a local `int` through a pointer, while `main` changes the same `int` with no wait between them. Predict what `-race` reports. Do not "fix" it with `Sleep`.
+9. Have a goroutine write a local `int` through a pointer, while `main` changes the same `int` with no wait between them. Predict what `-race` reports, then run it. `-race` reports only races that actually happen during the run, so if you see no report, check whether the goroutine ran at all. Do not "fix" it with `Sleep`.
 10. Write a `main` that starts a goroutine with `Sleep(time.Hour)` and returns immediately. Confirm that an hour does not elapse.
 
 ## Challenge
@@ -559,6 +574,6 @@ Run each program more than once. Where the exercise says the order is not a cont
 
 ---
 
-Check: start one goroutine that sends a value, and receive it in `main`. Do not use `Sleep`. A goroutine that only prints can still be running when `main` returns, and then you see nothing.
+Check, after lesson 2: start one goroutine that sends a value, and receive it in `main`. Do not use `Sleep`. A goroutine that only prints can still be running when `main` returns, and then you see nothing.
 
 Next lesson: [Channels](02-channels.md). It shows how two goroutines exchange a value so the caller actually waits, with no `Sleep`.
