@@ -50,6 +50,13 @@ This is not the integer `range` added in Go 1.22 (`for i := range n`). That loop
 
 `range` is legal on `chan T` and on `<-chan T`. It does not compile on `chan<- T`, because a `range` has to receive.
 
+The compiler says so in words. These are real messages from Go 1.27.3:
+
+```text
+range over ch (variable of type chan int) permits only one iteration variable
+cannot range over ch (variable of type chan<- int): receive from send-only channel chan<- int
+```
+
 ---
 
 <a id="why-it-exists"></a>
@@ -113,9 +120,9 @@ Here, `defer close` is the end of the stream. After 2, the next receive sees a c
 
 `close` does not discard what is already in the buffer. `range` reads the rest first, then stops. Closing is not "drop everything that has not been read."
 
-`close` does not interrupt a goroutine that is busy in the loop body. It completes the next receive, once the body is ready to receive again. If the body is in the middle of a long piece of work, that work finishes. The loop then tries the next receive and exits.
+`close` does not interrupt a goroutine that is busy in the loop body. If the body is in the middle of a long piece of work, that work finishes. The loop then receives again. If values are still queued, it takes them first. Once the queue is empty, the receive reports the close and the loop exits.
 
-If nobody closes, and nothing more is sent, `range` waits. The loop has not quietly finished. The goroutine blocked in that `range` is still alive. If that wait is the last thing the program is doing, the runtime reports a deadlock. If other work keeps running, the wait can stay invisible for as long as the process lives. That is a hole in the lifecycle. `range` will not decide, on its own, that it is time to stop.
+If nobody closes, and nothing more is sent, `range` waits. The loop has not quietly finished. The goroutine blocked in that `range` is still alive. If every goroutine in the program is blocked, the runtime reports a deadlock. If any other goroutine can still run, the wait can stay invisible for as long as the process lives. That is a hole in the lifecycle. `range` will not decide, on its own, that it is time to stop.
 
 ---
 
@@ -143,7 +150,7 @@ for v := range ch {
 }
 ```
 
-A loop that stops on `v == 0` does not stop because the stream is finished. It stops because it saw a 0, and 0 is also data. More values may follow, and `range` will not skip them.
+A loop that stops on `v == 0` does not stop because the stream is finished. It stops because it saw a 0, and 0 is also data. More values may follow, and the loop has abandoned them.
 
 A hand-written loop and `range` are the same mechanism. `range` is the shorter form of the same check. There are fewer places to forget `ok` and then spin forever, printing zeros from a closed channel.
 
@@ -162,7 +169,7 @@ It does not stop when:
 - `len` drops to 0 while the channel is still open
 - the body sees a zero value once
 
-The loop also stops when you leave it yourself, with `break`, `return`, or a `goto` to a label outside. That ends this reader. It does not end the stream. A sender still executing `ch <- v` can stay blocked, because nobody is receiving. Leaving the `range` does not cancel the producer.
+The loop also stops when you leave it yourself, with `break`, `return`, or a jump to a label outside the loop. That ends this reader. It does not end the stream. A sender still executing `ch <- v` can stay blocked, because nobody is receiving. Leaving the `range` does not cancel the producer.
 
 ```go
 for v := range ch {
@@ -172,7 +179,7 @@ for v := range ch {
 }
 ```
 
-After that `return`, the channel is still open. If this consumer can see a type on which `close` compiles, and it closes, the producer's next send panics. An early exit needs a signal traveling the other way. In this module, seeing the hole is enough. The tools that carry that signal come later: a `done` channel in a `select` in module 2, and `context` in module 3.
+After that `return`, the channel is still open. A consumer can call `close` at that point only if it holds `chan T` or `chan<- T`. If it does, the producer's next send panics. An early exit needs a signal traveling the other way. In this module, seeing the hole is enough. The tools that carry that signal come later: a `done` channel in a `select` in module 2, and `context` in module 3.
 
 ---
 
@@ -195,7 +202,7 @@ The program prints 10, then 20. `close` ran before the loop, and the loop still 
 
 Forget `close` on a full buffer, then `range` over it in the same goroutine, and the loop reads what is already queued. It then waits forever on the empty open channel. The buffer delayed the wait. It did not create an end.
 
-`cap` does not tell `range` how many iterations to run. A capacity of 2 and three values already sent are different stories: the third value could not enter until something received. `range` sees only what receive returns. It does not follow a plan based on capacity.
+`cap` does not tell `range` how many iterations to run. A capacity of 2 does not mean two iterations: a producer can send three values over time, as long as a receiver takes one out before the third send. `range` sees only what receive returns. It does not follow a plan based on capacity.
 
 ---
 
@@ -287,14 +294,14 @@ The loop stopped. The stream did not. The next send still needs a receiver.
 
 1. Write a `generate` that sends 1, 2, and 3, closes the channel, and returns `<-chan int`. In `main`, print every value with `range`. No `Sleep`.
 2. Remove the `close`. Run the program, without `-race`, and read the runtime's deadlock message. Put the `close` back.
-3. Send `0`, then `1`, then close. Confirm that the loop prints both numbers, including the zero.
+3. Send `0`, then `1`, then close. Do the sends from a goroutine, or into a buffer of 2. Confirm that the loop prints both numbers, including the zero.
 
 ## Medium
 
 4. Use `make(chan int, 3)`, send three values, `close`, then `range` in the same goroutine. Write down the output, and why the loop is legal without a second goroutine.
-5. Use the same buffer, skip `close`, and `range` in the same goroutine. Predict where it stops: after the third value, not before the first.
+5. Use the same buffer, skip `close`, and `range` in the same goroutine. Predict where it blocks: after the third value, never before the first. Run it without `-race`, so the runtime reports the deadlock.
 6. Write a hand-written loop with `ok` that prints the same output as `range`. Keep the two side by side until the outputs match.
-7. Run `range` in two goroutines on the same channel. One producer sends 0..9 and closes. Confirm that each number is printed exactly once, and that the split between the two loops is not part of the contract.
+7. Run `range` in two goroutines on the same channel. One producer sends 0..9 and closes. Confirm that each number is received exactly once, and that the split between the two loops is not part of the contract. You do not have `WaitGroup` yet: have each loop send its values on a result channel when its `range` ends, and have `main` receive both results. Do not use `Sleep`.
 
 ## Challenge
 
@@ -304,4 +311,4 @@ The loop stopped. The stream did not. The next send still needs a receiver.
 
 Check: send `0` and then `1`, close, and `range`. Both values arrive. Zero is data. `examples/module-1/pipeline` checks that, and the sum of `0..n-1`.
 
-Next lesson: [Closing Channels](07-close-channel.md).
+Next lesson: Closing Channels (`07-close-channel.md`).

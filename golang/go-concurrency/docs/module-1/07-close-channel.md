@@ -33,7 +33,7 @@
 
 After this lesson you can say what `close` is: a signal to receivers that no further values will be sent. You can also say what it is not. It does not delete the buffer, it does not stop a goroutine, it does not free memory as a separate step, and it is not cancellation.
 
-You can predict send, receive, and a second `close` on a `nil` channel, an open channel, and a closed channel, and you can name who is allowed to close.
+You can predict what send, receive, and `close` do on a `nil` channel, on an open channel, and on a closed channel, and you can name who is allowed to close.
 
 ---
 
@@ -51,7 +51,7 @@ close(ch)
 
 The call is on the channel, not on a goroutine. There is no `close(goroutine)`. There is no argument meaning "discard the buffer," and there is no result that tells you whether anyone is still blocked receiving.
 
-`close` is legal on `chan T` and on `chan<- T`. It does not compile on `<-chan T`. It panics on `nil`. A second `close` on the same channel panics.
+`close` is legal on `chan T` and on `chan<- T`. It does not compile on `<-chan T`: `invalid operation: cannot close receive-only channel in (variable of type <-chan int)`. It panics on a `nil` channel. A second `close` on the same channel panics.
 
 ---
 
@@ -74,10 +74,11 @@ A closed channel means sending is finished. It does not mean the channel was del
 After `close`:
 
 - a new send panics
+- a send that is blocked at that moment is woken, and it panics too
 - a second `close` panics
 - values already in the buffer are still received, in order, with `ok == true`
 - once the buffer is empty, receive returns immediately with the zero value and `ok == false`
-- every goroutine already blocked on receive is woken
+- every goroutine already blocked on receive is woken, and receives the zero value with `ok == false`
 
 The channel still exists as a value. The variable `ch` still refers to it. After `close`, `len` still reports whatever remains in the buffer, until those values are received.
 
@@ -100,7 +101,7 @@ If nobody is waiting, `close` still returns at once. The next receive observes a
 
 `close` does not wait for the buffer to drain. It returns while values are still queued. Later receives drain them.
 
-A send that has already found a receiver, or a free buffer slot, is not undone by a later `close`. Happens-before still ties that successful send to its receive. A send that is still blocked when `close` runs is a different case: it does not complete, it panics with `send on closed channel`. So does every send that starts after the channel is closed. `-race` also reports a `close` that is not ordered after a send on the same channel.
+A send that has already found a receiver, or a free buffer slot, is not undone by a later `close`. Happens-before still ties that successful send to its receive. The Go memory model also orders the close itself: it is synchronized before a receive that returns because the channel is closed. A send that is still blocked when `close` runs is a different case: it does not complete, it panics with `send on closed channel`. So does every send that starts after the channel is closed. `-race` also reports a `close` that is not ordered after a send on the same channel.
 
 ---
 
@@ -126,7 +127,7 @@ The first two receives are data. The third is the end. The fourth is the end aga
 
 If the channel is closed and the buffer still holds values, receive does not report the end. It returns the next value. The end arrives only after the queue is empty.
 
-Several receivers blocked on an empty closed channel all observe the end. That broadcasts the signal "there will be no more sends." It does not broadcast the last value. The last value is still delivered to exactly one receiver.
+Several receivers blocked on an open, empty channel all observe the end when it is closed, and every receive after that observes it too. That broadcasts the signal "there will be no more sends." It does not broadcast a value. Each value that was sent is still delivered to exactly one receiver.
 
 ---
 
@@ -210,14 +211,14 @@ The code that creates the channel chooses the closer. That is ownership. Ownersh
 <a id="closing-a-channel-more-than-once"></a>
 # Closing a channel more than once
 
-The second `close` panics. The message is `close of closed channel`. That panic is not a value `ok` can return. If nothing recovers it, the process exits.
+The second `close` panics. The message is `close of closed channel`. It is a runtime panic, not something `ok` can report. If nothing recovers it, the process exits.
 
 ```go
 close(ch)
 close(ch) // panic
 ```
 
-There is no "close if it is not already closed." Go has no `closed(ch) bool` check, and one would not be safe anyway: between the check and the `close`, another sender can close. You do not pick the closer by polling. You pick it in the structure of the program: exactly one place calls `close`.
+There is no "close if it is not already closed." Go has no `closed(ch) bool` check, and one would not be safe anyway: between the check and the `close`, another goroutine can close. You do not pick the closer by polling. You pick it in the structure of the program: exactly one place calls `close`.
 
 A `recover` around the second `close` hides a double close. It does not turn two closers into one correct protocol.
 
@@ -235,7 +236,7 @@ ch <- 1 // panic
 
 This is the same for a full channel and an empty one, buffered and unbuffered. What matters is that the channel is closed, not what `len` reports.
 
-The panic happens in the sender. The receiver that already took the earlier values is not the culprit on the stack. This bug is easy to misread: the goroutine that crashes is the one sending, and some other goroutine did the close.
+The panic happens in the sender. The stack trace points at the line with the send, not at the goroutine that called `close`. This bug is easy to misread: the goroutine that crashes is the one sending, and some other goroutine did the close.
 
 A send that entered the buffer before `close` is not a send on a closed channel. It already succeeded. The panic is for a send that starts after `close`, and for a send that was still blocked, waiting for a receiver or for a free slot, when `close` ran.
 
@@ -268,11 +269,11 @@ In a `select`, a `nil` channel is never chosen. That is useful later, when you w
 
 ## `close` as a way to stop a goroutine
 
-After `close`, the body keeps running until the next point where it waits to receive. `close` does not tear down the stack, and it does not interrupt a `Sleep` that is not a wait on this channel.
+`close(ch)` is a signal on `ch`, not on a goroutine. A goroutine that is running, sleeping, or waiting on something else carries on. Only a send or a receive on this channel observes the close. `close` does not tear down a stack, and it does not interrupt a `Sleep`.
 
 ## `close` as a way to clear the buffer
 
-The values stay, and the receiver sees them. If you wanted them dropped, read them and discard them. Do not close another goroutine's stream in place of a protocol that simply stops sending.
+The values stay, and the receiver sees them. If you want them dropped, receive them and discard them.
 
 ## The consumer calls `close`
 
@@ -280,7 +281,7 @@ The next send panics. A narrower type on the consumer side keeps that call from 
 
 ## Two producers, each with its own `defer close`
 
-The second close panics, often in whichever goroutine finishes second, so the crash looks random. There is one closer, and it runs after every send.
+The second close panics, or a send that comes after the first close panics. Which goroutine crashes, and when, depends on scheduling, so the crash looks random. There is one closer, and it runs after every send.
 
 ## A loop with no `ok` on a closed channel
 
@@ -299,7 +300,7 @@ This panics with `close of nil channel`. (The literal `close(nil)` does not even
 
 ## Treating `close` as an operation that frees memory
 
-`close` does not walk the buffer and hand it back to the runtime as part of your call. Values still in the buffer keep whatever they point at, until something receives them or the channel becomes unreachable and the garbage collector can reclaim it. A goroutine blocked on send still holds its stack. A leak is not fixed by a `close` from the side that will panic, and it is not fixed by a `close` that never runs because the send is already stuck.
+`close` does not walk the buffer and hand it back to the runtime as part of your call. Values still in the buffer keep whatever they point at, until something receives them or the channel becomes unreachable and the garbage collector can reclaim it. A goroutine blocked on send still holds its stack. A stuck sender is not fixed by a `close` from the consumer, because that makes the sender panic. It is not fixed by a `defer close` either, because that `defer` has not run while the send is stuck.
 
 ## Sending after `close` "to report one more value"
 
@@ -311,7 +312,7 @@ That send is not another element. It is a panic. The end of the stream is `close
 # Best practices
 
 - Close from the side that sends, once, when no sends remain.
-- In a single producer, write `defer close(ch)` immediately after `make` and before any send, so every return path from that function closes.
+- In a single producer, put `defer close(ch)` at the top of the producer function, before the first send, so every return path closes. `ch` must already be made at that line.
 - Do not close from the consumer. Give it a `<-chan T`.
 - With several producers, do not put `defer close` on the shared channel. One closer runs after all of them.
 - Read the end of the stream with `range` or with `ok`. Do not test `v == 0`.
@@ -340,7 +341,7 @@ That send is not another element. It is a panic. The end of the stream is `close
 1. What does `close` promise, in one sentence?
 2. After `ch <- 1`, `ch <- 2`, and `close(ch)` on a channel of capacity 2, what do the next three `v, ok := <-ch` return?
 3. How do you tell a zero that was sent from the zero you get because the channel is closed?
-4. Why is a second `close` still unsafe when you put it behind an `if` that checked first?
+4. Why is a second `close` still unsafe when you put it behind an `if` that checks a flag first?
 5. Which call panics: send on a closed channel, receive on a closed channel, or both?
 6. Why may several receivers wait on the same `close`, while several closers may not each call `close`?
 7. What does `defer close(ch)` fail to do while `ch <- v` is blocked?
@@ -361,17 +362,17 @@ That send is not another element. It is a panic. The end of the stream is `close
 ## Medium
 
 4. Write `generate(n int) <-chan int` with `defer close`. Have `main` sum every value with `range`. Try `n == 0`: the loop must not spin, and the program must not deadlock.
-5. Three goroutines each do `<-done` on the same `chan struct{}`. One `close(done)` unblocks all three. Compare that with three sends of `struct{}{}`: each send feeds exactly one receive. If you send only two, the third goroutine stays blocked. If you close, it does not.
-6. Two producers send on the same unbuffered channel, and both use `defer close`. Have each send one value, and have `main` receive twice and print both values. Predict the outcome, then run it many times, with and without `-race`. Usually the first `defer close` runs before the second value is sent: `main` prints a `0` that nobody sent, and the second producer panics with `send on closed channel`, often after `main` has already exited, so a plain run may show no panic at all. Under `-race` you see the report and the panic. Then leave `close` only in `main`, after `main` has received exactly two values. No `Sleep`.
+5. Three goroutines each do `<-done` on the same `chan struct{}`, then report on a second channel, `woke`. `main` receives three times from `woke`, with no `WaitGroup` and no `Sleep`. One `close(done)` unblocks all three. Compare that with sends of `struct{}{}` on `done`: each send feeds exactly one receive. If you send only two, the third goroutine stays blocked, and the runtime reports a deadlock. If you close, it does not.
+6. Two producers send on the same unbuffered channel, and both use `defer close`. Have each send one value, and have `main` receive twice and print both values. Predict the outcome, then run it many times, with and without `-race`. Usually the first `defer close` runs before the second value is sent: `main` prints a `0` that nobody sent, and the second producer panics with `send on closed channel`, often after `main` has already exited, so a plain run may show no panic at all. When the panic does show, a second line follows it, `close of closed channel`: while the first panic unwinds, that producer's own `defer close` runs. Under `-race` you see the race report and the panic. (On Go 1.27.3, linux/amd64, `main` printed the extra `0` in 20 of 20 plain runs, a panic was visible in only a few of them, and `-race` showed the race report in every run and the panic in nearly every run. Your counts will differ.) Then leave `close` only in `main`, after `main` has received exactly two values. No `Sleep`.
 7. Declare `var ch chan int` and `defer close(ch)` before `make`. Explain the panic. Move `make` above the `defer`.
 
 ## Challenge
 
 8. Use a buffer of capacity 2, send two values, `close`, then have a slow receiver do visible work after each receive. Confirm that both values arrive after `close`. In a comment, write what would be different if `close` emptied the buffer.
-9. The producer sends 100 values. The receiver returns after 10. Show that the producer's `defer close` has not run, because the send is stuck. Do not close the channel from the receiver. Name another channel that could carry a "stop" signal, and explain why that signal must not be `close` on the data channel.
+9. The producer sends 100 values. The receiver returns after 10. Show that the producer's `defer close` has not run, because the send is stuck: print from the deferred function, and print `runtime.NumGoroutine()` from `main` after a short wait. Do not close the channel from the receiver. Name another channel that could carry a "stop" signal, and explain why that signal must not be `close` on the data channel.
 
 ---
 
-Check: three goroutines blocked on `<-done`, then one `close(done)`. All three wake. A second `close` panics. `go test -race ./examples/module-1/pipeline` is the reference.
+Check: three goroutines blocked on `<-done`, then one `close(done)`. All three wake. A second `close` panics. `go test -race ./examples/module-1/pipeline` is the reference for the first, and for `Generate(0)`: `TestCloseWakesEveryWaiter` and `TestGenerateSum` check them.
 
-Next lesson: [Summary and Exercises](08-module-1-summary-and-exercises.md).
+Next lesson: Summary and Exercises (`08-module-1-summary-and-exercises.md`).

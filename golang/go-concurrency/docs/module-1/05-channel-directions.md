@@ -57,7 +57,7 @@ The element type is still `T`. Direction does not change what moves across the c
 <a id="why-do-they-exist"></a>
 # Why do they exist?
 
-A channel is both a mailbox and a lock. Code that holds a `chan T` may send, receive, and close. In producer-consumer code that is too much. A consumer that sends by accident, or a producer that reads its own value by accident, still compiles. The failure shows up only at run time.
+A channel carries values and synchronizes the goroutines on both ends. Code that holds a `chan T` may send, receive, and close. In producer-consumer code that is too much. A consumer that sends by accident, or a producer that reads its own value by accident, still compiles. The failure shows up only at run time.
 
 Direction cuts the signature down to the role:
 
@@ -111,7 +111,7 @@ func produce(out chan<- int) {
 
 `close(out)` compiles here. Send-only forbids receive. It does not forbid `close`. A function that takes `chan<- T` can still be the closer. One `defer close` in a single producer is fine. Two producers that are both given `chan<- T`, and that both call `close`, are not.
 
-`len` and `cap` work on a directional channel too. They are still not a lock. `len` followed by a send is still a check-then-act race, just as on a bidirectional channel.
+`len` and `cap` work on a directional channel too. They are still not a lock. `len` followed by a send is still a check-then-act race, just as on a bidirectional channel: a logic race, not a data race, as the buffered channels lesson showed.
 
 A send on a full channel, or on an unbuffered channel, still blocks. Direction does not change when the operation waits. It only decides whether you are allowed to write that operation.
 
@@ -162,7 +162,7 @@ func widen(in <-chan int) {
 }
 ```
 
-No conversion gets around that. `(chan int)(in)` is not a legal way to turn a receive-only channel into a `chan int`. If it were, direction would not be a contract: any consumer could give itself send and `close` again.
+No conversion in the language gets around that. `(chan int)(in)` is not a legal way to turn a receive-only channel into a `chan int`. If it were, direction would not be a contract: any consumer could give itself send and `close` again.
 
 A send-only channel does not convert to receive-only, and a receive-only channel does not convert to send-only. Those are two different permissions, each narrower than `chan T`.
 
@@ -200,7 +200,7 @@ func generate(n int) <-chan int {
 
 The caller gets a `<-chan int`. It cannot send, and it cannot close. The goroutine inside still sees `ch` as a `chan int`, because `ch` is declared in that function. The direction on the result says what the caller may do. It says nothing about what the code that created the channel may do.
 
-The promise ends there. `defer close(ch)` does not help if `ch <- i` blocks forever because the caller stopped reading. Direction does not unblock the sender when the receiver returns early. It only stops that receiver from calling `close` on someone else's stream, instead of sending a cancellation signal.
+The promise ends there. `defer close(ch)` does not help if `ch <- i` blocks forever because the caller stopped reading. Direction does not unblock the sender when the receiver returns early. It only stops the receiver from closing a stream it does not own. Telling the sender to stop takes a signal that travels the other way, and `close` from the consumer is not that signal.
 
 A `chan<- T` parameter means the function may send. It does not mean the function is the only sender in the program. Pass the same channel to two `produce` functions and both may send. Both may also call `close` if that is what you wrote. The compiler does not count closers.
 
@@ -213,11 +213,11 @@ At a package boundary, direction is documentation the compiler checks.
 
 `func Events() <-chan Event` says: you receive a stream, you do not push into it, and you do not close it. `func Publish(out chan<- Event)` says: this function is a sender. You can see the role without opening the body.
 
-In a library this removes a class of bugs: the client closes a channel the library is still sending on, or sends on a channel it was only supposed to read. The panic from `close`, or from a send on a closed channel, becomes a compile error, but only for code that no longer holds the wider type.
+In a library this removes a class of bugs: the client closes a channel the library is still sending on, or sends on a channel it was only supposed to read. For a client that holds only `<-chan T`, a `close` or a send is a compile error instead of a panic. That holds only for code that no longer holds the wider type.
 
 Inside a short `main`, where one function creates a channel and reads it a few lines later, a direction is often noise. Use one when the role crosses a function boundary and the wrong operation must be impossible to write.
 
-Direction does not make the program thread-safe by itself. Two receivers on the same `<-chan T` still share one queue: each value is delivered to exactly one receiver. Direction does not duplicate the message.
+Direction does not fan out. Two receivers on the same `<-chan T` still share one queue: each value is delivered to exactly one receiver. Direction does not duplicate the message.
 
 ---
 
@@ -237,6 +237,17 @@ assign chan<- T to <-chan T
 assign <-chan T to chan<- T
 ```
 
+The compiler says so in words. These are real messages from Go 1.27.3:
+
+```text
+invalid operation: cannot receive from send-only channel chan<- int out (variable of type chan<- int)
+cannot range over out (variable of type chan<- int): receive from send-only channel chan<- int
+invalid operation: cannot send to receive-only channel <-chan int in (variable of type <-chan int)
+invalid operation: cannot close receive-only channel in (variable of type <-chan int)
+cannot use in (variable of type <-chan int) as chan int value in variable declaration
+cannot convert in (variable of type <-chan int) to type chan int
+```
+
 These lines compile, and they behave as they do on an ordinary channel:
 
 ```text
@@ -250,7 +261,7 @@ assign chan T to chan<- T or to <-chan T
 
 There is no separate runtime object called a directional channel. After compilation it is the same channel. Direction does not make send faster, it does not change capacity, and it does not change happens-before. A send still happens-before the matching receive, as in the lessons on unbuffered and buffered channels.
 
-The check applies only while the code uses the narrow type. If the owner still holds a `chan T` and passes that same `chan T` to both the producer and the consumer, the compiler has nothing to reject. Direction protects the code that is given the narrow type.
+The check applies only to code whose declared type is narrow. If `produce` and `consume` both declare `chan T` parameters, the compiler has nothing to reject, even though one of them only sends. The owner's own variable stays `chan T`, so the owner's code is not restricted. Passing it to a function that declares a narrow parameter is what applies the check. Direction protects the code that is given the narrow type.
 
 ---
 
@@ -330,7 +341,7 @@ If the consumer sees a bidirectional channel, the compiler allows `close`. The p
 ## Medium
 
 4. Write `generate(n int) <-chan int` from the example in this lesson. In `main`, try to `close` the result and try to send on it. Both must fail at compile time. Then read every value with `range`.
-5. Create the output with `make(chan int, 2)`, so both sends fit without a reader, and pass it as `chan<- int` to two goroutines. Each sends one value and then calls `close`. `main` reads the output with `range`. Predict the outcome before you run the program, then run it several times, with and without `-race`. A plain run often prints only one value and shows no panic, because `main` exits before the second goroutine crashes. Under `-race` you see the report and the panic. A narrower type is not the fix. One closer, after both sends, is. If you do not have `WaitGroup` yet, have each goroutine report on a second channel after its send, have `main` receive both reports, close the output once, and only then read it with `range`. Do not use `Sleep`.
+5. Create the output with `make(chan int, 2)`, so both sends fit without a reader, and pass it as `chan<- int` to two goroutines. Each sends one value and then calls `close`. `main` reads the output with `range`. Predict the outcome before you run the program, then run it several times, with and without `-race`. A plain run usually prints only one value and shows no panic, because `main` exits before the second goroutine crashes. Under `-race` you see the report and the panic. A narrower type is not the fix. One closer, after both sends, is. If you do not have `WaitGroup` yet, have each goroutine report on a second channel after its send, have `main` receive both reports, close the output once, and only then read it with `range`. Do not use `Sleep`.
 6. Write `step(in <-chan int, out chan<- int)` that adds 1 to each value and forwards it. When `in` is closed and drained, `step` closes `out`. Wire `generate`, `step`, and `range` together in `main`.
 
 ## Challenge
@@ -341,4 +352,4 @@ If the consumer sees a bidirectional channel, the compiler allows `close`. The p
 
 Check: pass a `chan int` to a function that takes `chan<- int` and try to receive inside it. The compiler rejects the receive. Direction is a type, not a comment.
 
-Next lesson: [Range over a Channel](06-range-over-channels.md).
+Next lesson: Range over a Channel (`06-range-over-channels.md`).
