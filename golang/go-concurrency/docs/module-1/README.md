@@ -37,6 +37,7 @@ The lessons are complete examples. This page is the map: what each piece is, whe
 - [The receiver returns early](#the-receiver-returns-early)
 - [Concurrency is not the default](#concurrency-is-not-the-default)
 - [Concurrency and parallelism](#concurrency-and-parallelism)
+- [Practice](#practice)
 - [Module completion criteria](#module-completion-criteria)
 - [What comes next in module 2](#what-comes-next-in-module-2)
 
@@ -453,6 +454,32 @@ Concurrency is structure: several pieces of work are in progress. They do not ha
 Module 1 teaches the structure. A program with ten goroutines on one processor still obeys every channel rule. The bodies simply do not overlap on two cores. A race still exists if they share memory, because they interleave on a single processor too.
 
 Do not measure "a channel is slower than a mutex" with one microbenchmark in this module. You do not yet have a mutex as a tool, and you have not yet asked which state is shared. First make the program correct, with no `Sleep` and no race.
+
+---
+
+<a id="practice"></a>
+# Practice
+
+After each lesson, practise the same topic in the extras. Every track has seven levels, from beginner to senior+.
+
+| Track | What you do |
+| --- | --- |
+| [Interview questions](../extras/01-interview-questions/module-1/README.md) | Answer out loud, then compare with the model answer |
+| [Best practices](../extras/02-best-practices/module-1/README.md) | Spot the wrong snippet a code review should reject |
+| [Exercises](../extras/03-exercises/module-1/README.md) | Write small programs that must pass `go test -race`. Each exercise has a hint and a collapsed solution |
+| [Case studies](../extras/04-case-studies/module-1/README.md) | Diagnose one realistic incident and fix it |
+
+Which level after which lesson:
+
+| After lesson | Level |
+| --- | --- |
+| [01 Goroutines](01-goroutines.md) · [02 Channels](02-channels.md) · [03 Unbuffered channels](03-unbuffered-channels.md) | `01-beginner` |
+| [04 Buffered channels](04-buffered-channels.md) · [05 Channel directions](05-channel-directions.md) | `02-junior` |
+| [06 Range over a channel](06-range-over-channels.md) | `03-junior-to-medior` |
+| [07 Closing channels](07-close-channel.md) | `04-medior`, `05-medior-to-senior` |
+| [08 Summary and exercises](08-module-1-summary-and-exercises.md) | `06-senior`, `07-senior-plus` |
+
+Start each level with the interview file, then best practices, the exercise, and the case study. The reference package for this module is [`examples/module-1/pipeline`](../../examples/module-1/pipeline/). Run `go test -race ./examples/module-1/pipeline` from the `golang/go-concurrency` directory. Filenames use *medior* for *intermediate*.
 
 ---
 
