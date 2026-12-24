@@ -4,7 +4,7 @@
 >
 > **Pattern:** `extras/<track>/module-N` practices `docs/module-N`. The files inside that folder are seven levels over that module only.
 
-This directory is the practice beside the lessons. Module 1 is available now. Modules 2–4 will be added as they are published. Read the lesson first. Then open the same `module-N` in the track you are using, and pick the level file that matches how hard you want the practice to be.
+This directory is the practice beside the lessons. Modules 1 and 2 are available now. Modules 3 and 4 will be added as they are published. Read the lesson first. Then open the same `module-N` in the track you are using, and pick the level file that matches how hard you want the practice to be.
 
 ---
 
@@ -15,6 +15,7 @@ This directory is the practice beside the lessons. Module 1 is available now. Mo
 - [What module-N is](#what-module-n-is)
 - [What each filename is](#what-each-filename-is)
 - [Module 1 — channels](#module-1-channels)
+- [Module 2 — coordination](#module-2-coordination)
 - [Time and verification](#time-and-verification)
 - [Every file](#every-file)
 
@@ -34,7 +35,7 @@ docs/extras/<track>/module-N/<seniority>.md
 | `<seniority>.md` | The level of practice on that module's topics, from `01-beginner` (easiest) to `07-senior-plus` (hardest) |
 | `README.md` | The map of that one unit: which file is which seniority, and where the other three tracks sit for the same module |
 
-There are four tracks, one module so far, and eight markdown files in each module folder.
+There are four tracks, two modules so far, and eight markdown files in each module folder.
 
 ---
 
@@ -58,7 +59,8 @@ For one module and one seniority, read interview, then best practices, then the 
 | Folder | Practices | Beginner starts at | Senior+ ends at |
 | --- | --- | --- | --- |
 | `module-1` | [docs/module-1](../module-1/README.md) | `go`, `make`, a receive in `main` | what one channel, inside one process, cannot be |
-| Modules 2–4 | coming soon | | |
+| `module-2` | [docs/module-2](../module-2/README.md) | `select` with no `default` | backpressure and a fan-in that can be stopped with `done` |
+| Modules 3–4 | coming soon | | |
 
 A senior+ file in `module-1` is the hardest channel question. It is not a lesson on the tools of later modules.
 
@@ -106,6 +108,28 @@ The case studies, in that order: the receipt channel was never made; the third b
 
 ---
 
+<a id="module-2-coordination"></a>
+## Module 2 — coordination
+
+Lessons: `select`, `default`, `WaitGroup`, worker pool, pipeline, fan-out, fan-in.
+
+| File | Topics |
+| --- | --- |
+| `README.md` | Map for module 2 only. Sibling links stay on `module-2` of the other tracks. |
+| `01-beginner.md` | `select` waits, runs one ready case, and does not rank cases by source order. A `break` inside a case leaves only the `select`. No `default`. |
+| `02-junior.md` | `default` is a poll, not a timeout. A loop on it spins. A nil case never fires. `select{}` blocks forever. A closed channel is always ready. |
+| `03-junior-to-medior.md` | `Add` before `go`. `Done` in `defer`. `Wait` carries no error and does not make a shared slice safe. `WaitGroup.Go` needs Go 1.25 and re-panics without `Done`. |
+| `04-medior.md` | N workers. The producer closes `jobs`. One closer closes `results`. Every worker closing `results` panics, though not on every run. Failures travel as values. |
+| `05-medior-to-senior.md` | A stage closes only its own output, uses directional types, starts its goroutine and returns, stops on `done`, and sends failures down the stream. |
+| `06-senior.md` | Fan-out is not a broadcast. Fan-in takes `done`, keeps the order within one input, and turns a finished input off with `ch = nil`. Producers stop on `done` too. |
+| `07-senior-plus.md` | A huge buffer hides the block. Every sender and receiver of a stream watches `done`. Join before you count goroutines. `time.After` in a loop is a per-iteration timeout. |
+
+The case studies, in that order: the first case is not the winner; the poll that occupied a processor; `Wait` returned and the slice was short; every worker closes results; the stage closed its input; fan-in without `done`; the queue that hid the block.
+
+[`examples/module-2/waitgroup`](../../examples/module-2/waitgroup/), [`examples/module-2/pipeline`](../../examples/module-2/pipeline/) and [`examples/module-2/fanin`](../../examples/module-2/fanin/) are the checks for `WaitGroup.Go`, a pipeline that stops on `done`, and a merge that stops when `done` closes. `examples/module-1/pipeline` is the plain stage chain. Run `go test -race ./examples/module-2/...` from the `golang/go-concurrency` directory.
+
+---
+
 <a id="time-and-verification"></a>
 ## Time and verification
 
@@ -139,6 +163,14 @@ Each row is one file. The role is the track's job, at that seniority, on that mo
 | `01-interview-questions/module-1/05-medior-to-senior.md` | Interview: who may close, and what an early `range` return blocks. |
 | `01-interview-questions/module-1/06-senior.md` | Interview: deadlock versus leak from one missing `close`. |
 | `01-interview-questions/module-1/07-senior-plus.md` | Hardest module-1 interview: what a channel is not. |
+| `01-interview-questions/module-2/README.md` | Level map for interview questions on course module 2. |
+| `01-interview-questions/module-2/01-beginner.md` | Easiest interview: `select`, one case, no priority, no `default`. |
+| `01-interview-questions/module-2/02-junior.md` | Junior interview: `default`, a nil case, `select{}`. |
+| `01-interview-questions/module-2/03-junior-to-medior.md` | Interview: `WaitGroup` order, and `WaitGroup.Go`. |
+| `01-interview-questions/module-2/04-medior.md` | Interview: N workers and one closer of results. |
+| `01-interview-questions/module-2/05-medior-to-senior.md` | Interview: a stage closes only its output; an early exit needs `done` in every stage. |
+| `01-interview-questions/module-2/06-senior.md` | Interview: fan-out is not a broadcast; fan-in needs `done`. |
+| `01-interview-questions/module-2/07-senior-plus.md` | Hardest module-2 interview: backpressure, still without context as the stop. |
 | `02-best-practices/module-1/README.md` | Level map for channel rules. |
 | `02-best-practices/module-1/01-beginner.md` | Rules: wait on a receive, `make` the channel. |
 | `02-best-practices/module-1/02-junior.md` | Rules: capacity and direction. |
@@ -147,6 +179,14 @@ Each row is one file. The role is the track's job, at that seniority, on that mo
 | `02-best-practices/module-1/05-medior-to-senior.md` | Rules: do not close an input you were given. |
 | `02-best-practices/module-1/06-senior.md` | Rules: name deadlock and leak from the same missing `close`. |
 | `02-best-practices/module-1/07-senior-plus.md` | Rules: do not ask a channel to be a bus, a journal, or exactly-once. |
+| `02-best-practices/module-2/README.md` | Level map for coordination rules. |
+| `02-best-practices/module-2/01-beginner.md` | Rules: one `select`, no case priority, no `default` yet. |
+| `02-best-practices/module-2/02-junior.md` | Rules: `default` is not a wait; nil turns a case off. |
+| `02-best-practices/module-2/03-junior-to-medior.md` | Rules: `Add` before `go`; `Wait` is not an error. |
+| `02-best-practices/module-2/04-medior.md` | Rules: one closer of the results channel. |
+| `02-best-practices/module-2/05-medior-to-senior.md` | Rules: what a stage closes, its signature, when it starts, how it stops, and how it reports a failure. |
+| `02-best-practices/module-2/06-senior.md` | Rules: fan-out competes; fan-in has `done`. |
+| `02-best-practices/module-2/07-senior-plus.md` | Rules: keep the buffer small enough that backpressure is real. |
 | `03-exercises/module-1/README.md` | How "done" works for the channel exercises. |
 | `03-exercises/module-1/01-beginner.md` | Exercises: receive before `main` returns; `make`. |
 | `03-exercises/module-1/02-junior.md` | Exercises: fill a buffer; direction in the signature. |
@@ -155,6 +195,14 @@ Each row is one file. The role is the track's job, at that seniority, on that mo
 | `03-exercises/module-1/05-medior-to-senior.md` | Exercises: do not close the input; an early return blocks the sender; merge two sorted streams. |
 | `03-exercises/module-1/06-senior.md` | Exercises: both symptoms of a missing `close`; prove a race with `-race`; prove and fix a leak. |
 | `03-exercises/module-1/07-senior-plus.md` | Exercises: send to each handler that must see the value; measure capacity; a capstone pipeline with N producers. |
+| `03-exercises/module-2/README.md` | How "done" works for the coordination exercises. |
+| `03-exercises/module-2/01-beginner.md` | Exercises: one ready `select`, two ready cases, no `default`. |
+| `03-exercises/module-2/02-junior.md` | Exercises: `default` returns immediately; a nil case never runs. |
+| `03-exercises/module-2/03-junior-to-medior.md` | Exercises: `WaitGroup` ordering, a channel for results, and `WaitGroup.Go`. |
+| `03-exercises/module-2/04-medior.md` | Exercises: a pool of N and one results closer. |
+| `03-exercises/module-2/05-medior-to-senior.md` | Exercises: pipeline ownership, an early exit with `done`, errors in the stream, a bounded stage, backpressure. |
+| `03-exercises/module-2/06-senior.md` | Exercises: fan-out delivers once; fan-in stops on `done`. |
+| `03-exercises/module-2/07-senior-plus.md` | Exercises: a huge buffer hides the block; a full shutdown with `done` and a join. |
 | `04-case-studies/module-1/README.md` | How to read a channel incident. |
 | `04-case-studies/module-1/01-beginner.md` | Incident: the receipt channel was never made. |
 | `04-case-studies/module-1/02-junior.md` | Incident: the third barcode does not fit. |
@@ -163,3 +211,11 @@ Each row is one file. The role is the track's job, at that seniority, on that mo
 | `04-case-studies/module-1/05-medior-to-senior.md` | Incident: the discount stage closed the inlet. |
 | `04-case-studies/module-1/06-senior.md` | Incident: one missing close, two symptoms. |
 | `04-case-studies/module-1/07-senior-plus.md` | Incident: the order channel was asked to be a bus. |
+| `04-case-studies/module-2/README.md` | How to read a coordination incident. |
+| `04-case-studies/module-2/01-beginner.md` | Incident: the first case is not the winner. |
+| `04-case-studies/module-2/02-junior.md` | Incident: the poll that occupied a processor. |
+| `04-case-studies/module-2/03-junior-to-medior.md` | Incident: `Wait` returned and the slice was short. |
+| `04-case-studies/module-2/04-medior.md` | Incident: every worker closes results. |
+| `04-case-studies/module-2/05-medior-to-senior.md` | Incident: the stage closed its input. |
+| `04-case-studies/module-2/06-senior.md` | Incident: fan-in without `done`. |
+| `04-case-studies/module-2/07-senior-plus.md` | Incident: the queue that hid the block. |
