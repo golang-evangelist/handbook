@@ -42,6 +42,11 @@ def main() -> None:
                       if (overlap) bad.push('overlap ' + (kids[i].id || kids[i].className) + ' / ' + (kids[j].id || kids[j].className));
                     }
                   }
+                  scene.querySelectorAll('.card, .panel, .call, .code, .mini, .fact, .choice, .form').forEach((el) => {
+                    if (el.scrollHeight > el.clientHeight + 3 || el.scrollWidth > el.clientWidth + 3) {
+                      bad.push('clip ' + (el.id || el.className));
+                    }
+                  });
                   return bad.slice(0, 12);
                 }"""
             )

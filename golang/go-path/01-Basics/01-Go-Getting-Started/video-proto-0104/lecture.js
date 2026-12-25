@@ -24,7 +24,7 @@ const CUES = [
   [39.5, 47.5, "Keep asking the same question for each one."],
   [47.5, 54.0, "We start with the array, then spend most of the time on the slice."],
   [54.2, 62.0, "var a [3]int creates three slots, each holding zero."],
-  [62.0, 70.5, "The length is written into the type. [3]int is not the same type as [4]int."],
+  [62.0, 70.5, "The length is written into the type. A [3]int always has three slots."],
   [70.5, 82.5, "Assignment copies every element. Changing the copy leaves the original alone."],
   [82.5, 94.0, "Use an array when length is the contract, like a 32-byte hash."],
   [94.0, 97.0, "Predict: can [3]int and [4]int be assigned to each other?"],
@@ -59,8 +59,9 @@ const CUES = [
   [394.0, 412.0, "This is the shared shelf trap."],
   [412.2, 424.0, "When you need independence, copy the elements onto a new shelf."],
   [424.0, 438.0, "copy writes into a destination that already has length. Changing the copy leaves the source alone."],
-  [438.0, 452.0, "A full slice expression can lock capacity: base[:3:3]."],
-  [452.0, 466.0, "Length three, capacity three. The next append must allocate."],
+  [438.0, 446.0, "A full slice expression can lock capacity: base[:3:3]."],
+  [446.0, 454.0, "The third index locks capacity. Length and capacity are both three."],
+  [454.0, 466.0, "The next append allocates. 111 lands on the new shelf. base stays untouched."],
   [466.0, 475.0, "Predict: a is [1 2 3 4]. b is a[:2:2]. We append 9 to b. What are a and b?"],
   [475.0, 480.0, "Pause and predict."],
   [480.0, 490.0, "a stays [1 2 3 4]. b becomes [1 2 9]."],
@@ -429,7 +430,7 @@ function build() {
         <div id="slice-code">${codeBlock("slices.go", [
           `s := make([]<span class="kw">int</span>, <span class="nm">3</span>, <span class="nm">8</span>)   <span class="cm">// len=3, cap=8</span>`,
           `s[<span class="nm">0</span>], s[<span class="nm">1</span>], s[<span class="nm">2</span>] = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>`,
-          `t := s[<span class="nm">1</span>:<span class="nm">3</span>]               <span class="cm">// len=2, cap=7, same shelf</span>`,
+          `t := s[<span class="nm">1</span>:<span class="nm">3</span>]               <span class="cm" id="slice-window-cm">// a new window</span>`,
           `t[<span class="nm">0</span>] = <span class="nm">9</span>                    <span class="cm" id="slice-write-cm">// write through t</span>`,
         ])}</div>
         <div class="steps" id="slice-steps">
@@ -502,10 +503,10 @@ function build() {
             `fmt.Println(s)`,
           ])}</div>
           <div class="steps" id="append-steps">
-            <div class="step"><b>1</b><span>Start empty, with capacity 4. len is 0.</span></div>
-            <div class="step"><b>2</b><span>Each append writes the next free slot. The shelf stays put.</span></div>
-            <div class="step"><b>3</b><span>After 40, len equals cap. There is no spare slot.</span></div>
-            <div class="step"><b>4</b><span>The fifth append allocates, copies, writes 50, returns a new header.</span></div>
+            <div class="step"><b>1</b><span id="append-step1">Start empty, with capacity 4. len is 0.</span></div>
+            <div class="step"><b>2</b><span id="append-step2">Each append writes the next free slot. The shelf stays put.</span></div>
+            <div class="step"><b>3</b><span id="append-step3">After 40, len equals cap. There is no spare slot.</span></div>
+            <div class="step"><b>4</b><span id="append-step4">The fifth append allocates, copies, writes 50, returns a new header.</span></div>
           </div>
           <div class="call" id="append-answer">${ico("truck", "emo")}<div><h3>Moving house</h3><p>A bigger shelf at a new address. The old header still points at the old shelf until the variable receives the new header.</p></div></div>
           <div class="panel fill">
@@ -536,15 +537,15 @@ function build() {
           </div>
           <p class="muted" id="append-note" style="margin-top:8px">Values drop into the next empty slot. The old slots do not move.</p>
           <div class="grid2" style="margin-top:10px" id="append-side">
-            <div class="card fact"><b>VARIABLE</b><span id="append-var">nums holds the returned header</span><small>The assignment is what keeps the new length.</small></div>
-            <div class="card fact"><b>OLD SHELF</b><span id="append-old">still at the first address</span><small>After growth, the previous header is stale unless replaced.</small></div>
+            <div class="card fact"><b>VARIABLE</b><span id="append-var">nums holds the returned header</span><small id="append-var-note">The assignment is what keeps the new length.</small></div>
+            <div class="card fact"><b>OLD SHELF</b><span id="append-old">still at the first address</span><small id="append-old-note">After growth, the previous header is stale unless replaced.</small></div>
           </div>
           <div class="call" style="margin-top:10px">${ico("lock", "emo")}<div><h3>The spec does not promise 2×</h3><p>Growth often doubles a small shelf. Do not write code that depends on the exact new capacity.</p></div></div>
         </div>
         <div class="grid3" style="grid-column: 1 / -1">
-          <div class="card fact"><b>IN PLACE</b><span>len &lt; cap</span><small>append writes the next slot and returns a header with a longer length.</small></div>
-          <div class="card fact"><b>REALLOCATE</b><span>len == cap</span><small>Go builds a bigger shelf, copies the old values, then writes the new one.</small></div>
-          <div class="card fact"><b>KEEP IT</b><span>nums = append(...)</span><small>append returns a new header. The variable is not updated by itself.</small></div>
+          <div class="card fact"><b>IN PLACE</b><span id="append-rule-a">len &lt; cap</span><small id="append-rule-a-note">append writes the next slot and returns a header with a longer length.</small></div>
+          <div class="card fact"><b>REALLOCATE</b><span id="append-rule-b">len == cap</span><small id="append-rule-b-note">Go builds a bigger shelf, copies the old values, then writes the new one.</small></div>
+          <div class="card fact"><b>KEEP IT</b><span id="append-rule-c">nums = append(...)</span><small id="append-rule-c-note">append returns a new header. The variable is not updated by itself.</small></div>
         </div>
       </div>
     </section>
@@ -588,14 +589,14 @@ function build() {
           </div>
           <div class="grid2" style="margin-top:12px">
             <div class="card fact"><b>HEAD WINDOW</b><span id="trap-head-win">indices 0..2, cap 5</span><small id="trap-head-note">len is 3. cap is 5. The next index is still on this shelf.</small></div>
-            <div class="card fact"><b>TAIL WINDOW</b><span>indices 3..4</span><small>tail[0] is the same slot as base[3].</small></div>
+            <div class="card fact"><b>TAIL WINDOW</b><span>indices 3..4</span><small id="trap-tail-note">tail starts at index 3. Read what it sees before you guess.</small></div>
           </div>
           <div class="kicker" style="margin-top:12px">THE TWO WINDOWS</div>
           <div class="views">
             <div><div class="shelf-label">head</div><div class="shelf-wrap">${cells([10, 20, 30, null], "trap-head", true)}</div></div>
             <div><div class="shelf-label">tail</div><div class="shelf-wrap">${cells([40, 50], "trap-tail", true)}</div></div>
           </div>
-          <p class="muted" id="trap-window-note">tail[0] is the same slot as base[3].</p>
+          <p class="muted" id="trap-window-note">Two windows. One shelf. Predict where 111 lands.</p>
         </div>
         <div class="call" id="trap-view" style="grid-column: 1 / -1">${ico("ask", "emo")}<div><h3>A view is not a copy</h3><p>Returning base[:3] from a function hands the caller a window onto your buffer. Predict what an append on that window can touch.</p></div></div>
       </div>
@@ -625,10 +626,10 @@ function build() {
           <div class="shelf-label" style="margin-top:8px">dst · second shelf</div>
           <div class="shelf-wrap">${cells([null, null, null, null], "dst-shelf")}</div>
           <p class="muted">copy writes min(len(dst), len(src)) elements. dst must already have length.</p>
-          <div class="steps" style="margin-top:10px">
+          <div class="steps" id="safe-copy-steps" style="margin-top:10px">
             <div class="step on"><b>1</b><span>dst is a new slice with its own shelf.</span></div>
-            <div class="step"><b>2</b><span>copy moves the four values across.</span></div>
-            <div class="step"><b>3</b><span>dst[0] = 99 stays on the second shelf.</span></div>
+            <div class="step"><b>2</b><span id="safe-copy-step2">copy moves values onto that shelf.</span></div>
+            <div class="step"><b>3</b><span id="safe-copy-step3">Then change one slot on the copy.</span></div>
           </div>
           <div class="card fact" style="margin-top:10px"><b>NOT A SLICE ASSIGNMENT</b><span>dst := src would share the shelf</span><small>copy is the operation that builds independence. Assignment only copies the header.</small></div>
         </div>
@@ -638,16 +639,16 @@ function build() {
           <div class="shelf-wrap">${cells([10, 20, 30, 40, 50], "safe-base")}</div>
           <div class="shelf-label" style="margin-top:8px" id="safe-head-lb">head · capacity locked</div>
           <div class="shelf-wrap">${cells([10, 20, 30, null], "safe-head")}</div>
-          <p class="muted">The third index forces cap to 3. The next append must allocate.</p>
-          <div class="steps" style="margin-top:10px">
-            <div class="step on"><b>1</b><span>head still points at base, but cap is 3.</span></div>
-            <div class="step"><b>2</b><span>append sees len == cap, so it allocates.</span></div>
-            <div class="step"><b>3</b><span>111 lands on the new shelf. base[3] stays 40.</span></div>
+          <p class="muted" id="safe-limit-note">Watch the third index. It can change how far this window may grow.</p>
+          <div class="steps" id="safe-limit-steps" style="margin-top:10px">
+            <div class="step on"><b>1</b><span id="safe-limit-step1">head := base[:3:3] builds a shorter window.</span></div>
+            <div class="step"><b>2</b><span id="safe-limit-step2">Read len and cap after the third index.</span></div>
+            <div class="step"><b>3</b><span id="safe-limit-step3">Then append 111 and watch base[3].</span></div>
           </div>
-          <div class="card fact" style="margin-top:10px"><b>WITHOUT THE THIRD INDEX</b><span>base[:3] keeps cap 5</span><small>Then append can write 111 into base[3], the same trap as the previous scene.</small></div>
+          <div class="card fact" style="margin-top:10px"><b>WITHOUT THE THIRD INDEX</b><span id="safe-without-cap">base[:3] keeps the old capacity</span><small id="safe-without-note">Compare that window with base[:3:3] before the append runs.</small></div>
         </div>
-        <div class="call good">${ico("check", "emo")}<div><h3>copy leaves src alone</h3><p>dst[0] = 99 does not touch src[0]. The two shelves are independent.</p></div></div>
-        <div class="call">${ico("lock", "emo")}<div><h3>Locked capacity protects base</h3><p>append on head reallocates. 111 is not written into base[3].</p></div></div>
+        <div class="call good" id="safe-copy-call">${ico("check", "emo")}<div><h3>copy leaves src alone</h3><p>Watch whether a write on dst can reach src.</p></div></div>
+        <div class="call" id="safe-lock-call">${ico("lock", "emo")}<div><h3>Locked capacity</h3><p>After the third index, see whether append still writes into base.</p></div></div>
       </div>
       <div class="board" id="safe-predict" style="display:none; grid-template-columns: 1.05fr 0.95fr; grid-template-rows: auto 1fr">
         <div>${codeBlock("predict.go", [
@@ -656,9 +657,9 @@ function build() {
           `b = append(b, <span class="nm">9</span>)`,
           `fmt.Println(a, b)`,
         ])}</div>
-        <div class="call" id="safe-answer">${ico("think", "emo")}<div><h3>What are a and b?</h3><p>b starts as a window with capacity locked to 2.</p></div></div>
-        <div class="panel"><div class="shelf-label">a</div><div class="shelf-wrap">${cells([1, 2, 3, 4], "pred-a")}</div><p class="muted" id="pred-a-note">a owns the original four elements.</p><div class="steps" style="margin-top:12px" id="safe-pred-steps"><div class="step on"><b>1</b><span>a owns four elements. Its capacity is 4.</span></div><div class="step"><b>2</b><span>b := a[:2:2] shows two elements and locks cap at 2.</span></div><div class="step"><b>3</b><span id="safe-pred-step3">What happens to a when b grows?</span></div></div><div class="kicker" style="margin-top:12px">IF THE LOCK WERE MISSING</div><div class="shelf-label">a[:2] keeps capacity 4</div><div class="shelf-wrap">${cells([1, 2, 3, 4], "pred-trap")}</div><p class="muted" id="pred-trap-note">Compare this with a plain a[:2]. What would append be allowed to touch?</p></div>
-        <div class="panel"><div class="shelf-label" id="pred-b-lb">b · before append</div><div class="shelf-wrap">${cells([1, 2, null], "pred-b")}</div><p class="muted" id="pred-b-note">b shows two elements. Capacity is locked to 2.</p><div class="call" id="pred-why" style="margin-top:12px">${ico("lock", "emo")}<div><h3>Why the third index matters</h3><p>a[:2] and a[:2:2] do not set the same capacity. Decide what append can touch.</p></div></div><div class="grid2" style="margin-top:12px"><div class="card fact"><b>a[:2]</b><span id="pred-plain-cap">cap is not locked</span><small id="pred-plain-note">The window is short. The shelf may continue.</small></div><div class="card fact"><b>a[:2:2]</b><span id="pred-lock-cap">cap equals len</span><small id="pred-lock-note">The third index sets the capacity.</small></div></div><div class="card fact" style="margin-top:12px"><b>KEEP THE RESULT</b><span>b = append(b, 9)</span><small id="pred-keep-note">The code assigns the result back to b. Predict both printed slices.</small></div></div>
+        <div class="call" id="safe-answer">${ico("think", "emo")}<div><h3>What are a and b?</h3><p>Read the slice expression, then predict both printed slices.</p></div></div>
+        <div class="panel"><div class="shelf-label">a</div><div class="shelf-wrap">${cells([1, 2, 3, 4], "pred-a")}</div><p class="muted" id="pred-a-note">a owns the original four elements.</p><div class="steps" style="margin-top:12px" id="safe-pred-steps"><div class="step on"><b>1</b><span>a owns four elements.</span></div><div class="step"><b>2</b><span>b := a[:2:2] shows two elements.</span></div><div class="step"><b>3</b><span id="safe-pred-step3">What happens to a when b grows?</span></div></div><div class="kicker" style="margin-top:12px">COMPARE WITH A PLAIN SLICE</div><div class="shelf-label">a[:2]</div><div class="shelf-wrap">${cells([1, 2, 3, 4], "pred-trap")}</div><p class="muted" id="pred-trap-note">Compare this with a plain a[:2]. What would append be allowed to touch?</p></div>
+        <div class="panel"><div class="shelf-label" id="pred-b-lb">b · before append</div><div class="shelf-wrap">${cells([1, 2, null], "pred-b")}</div><p class="muted" id="pred-b-note">b shows two elements. Predict what append does next.</p><div class="call" id="pred-why" style="margin-top:12px">${ico("lock", "emo")}<div><h3>Why the third index matters</h3><p>a[:2] and a[:2:2] are not the same expression. Decide what append can touch.</p></div></div><div class="grid2" style="margin-top:12px"><div class="card fact"><b>a[:2]</b><span id="pred-plain-cap">read the capacity</span><small id="pred-plain-note">The window is short. Check how far the shelf continues.</small></div><div class="card fact"><b>a[:2:2]</b><span id="pred-lock-cap">read the third index</span><small id="pred-lock-note">Decide whether this window can grow in place.</small></div></div><div class="card fact" style="margin-top:12px"><b>KEEP THE RESULT</b><span>b = append(b, 9)</span><small id="pred-keep-note">The code assigns the result back to b. Predict both printed slices.</small></div></div>
       </div>
     </section>
 
@@ -680,7 +681,7 @@ function build() {
             <div class="nilbox flex1" id="map-nil">nil map · no cloakroom</div>
             <div class="okbox flex1" id="map-made">make · writes are safe</div>
           </div>
-          <div class="steps" style="margin-top:12px">
+          <div class="steps" id="map-steps" style="margin-top:12px">
             <div class="step on"><b>1</b><span>m["Bob"] is missing, so the read returns 0, false.</span></div>
             <div class="step"><b>2</b><span>delete removes a key. A missing key is a no-op.</span></div>
             <div class="step"><b>3</b><span>var ages map[...] is nil. A read is safe. A write panics.</span></div>
@@ -812,17 +813,16 @@ function build() {
           <div class="panel fill" style="width:560px">
             <div class="kicker">A GUEST LIST</div>
             <div class="pair" id="set-row"><div class="ticket">"u1"</div><div class="arrow">→</div><div class="coat" id="set-len">len 1</div></div>
-            <p class="muted" style="margin-top:10px">On the list or not. Writing a name twice changes nothing. The empty struct uses no memory for the value.</p>
-            <div class="steps" style="margin-top:10px">
+            <p class="muted" style="margin-top:8px">Writing a name twice changes nothing. The empty struct stores presence only.</p>
+            <div class="steps" style="margin-top:8px">
               <div class="step on"><b>1</b><span>First write inserts "u1". Length becomes 1.</span></div>
               <div class="step" id="set-step2"><b>2</b><span>Second write finds the same key. Length stays 1.</span></div>
             </div>
-            <div class="card" style="margin-top:12px">
+            <div class="card" style="margin-top:8px">
               <div class="kicker">WHY struct{}{}</div>
-              <p>The key is the set member. The value carries no data, so the map stores presence only.</p>
+              <p>The key is the set member. The value carries no data.</p>
               <div class="mini-shelf"><i>"u1"</i><i>"u2"</i><i>"u1"</i></div>
-              <p class="muted" style="margin-top:8px">Input length 3. Set length 2.</p>
-              <p class="muted" style="margin-top:8px">A slice would keep both copies of "u1". The set does not.</p>
+              <p class="muted" style="margin-top:6px">Input length 3. Set length 2. A slice would keep both copies of "u1".</p>
             </div>
           </div>
         </div>
@@ -982,6 +982,8 @@ function updateSlice(local) {
   if (shared) filled[1] = 9;
   const writeCm = document.getElementById("slice-write-cm");
   if (writeCm) writeCm.textContent = shared ? "// s[1] becomes 9 too" : "// write through t";
+  const windowCm = document.getElementById("slice-window-cm");
+  if (windowCm) windowCm.textContent = local > 52 ? "// len=2, cap=7, same shelf" : "// a new window";
   paintShelf("slice-shelf", local < 8 ? [null, null, null, null, null, null, null, null] : filled, shared ? 1 : n === 3 ? 0 : Math.max(0, n - 1));
   if (n > 0 && n < 3 && local < 22) dropInto("slice-shelf", n - 1, span(local, 8 + (n - 1) * 2.4, 9.8 + (n - 1) * 2.4));
   if (shared) dropInto("slice-shelf", 1, span(local, 86, 88.2));
@@ -1027,6 +1029,8 @@ function updateAppend(local) {
   const showNew = local > 52 && !pred;
   document.getElementById("append-new").style.opacity = String(pred ? 0 : span(local, 52, 55));
   document.getElementById("append-arrows").style.opacity = String(pred ? 0 : span(local, 52, 55));
+  const headerName = document.querySelector("#hdr-n .name");
+  if (headerName) headerName.childNodes[0].textContent = pred ? "s" : "nums";
   if (pred) {
     const answered = local > 100;
     setHeader("hdr-n", "element 0", 2, 2);
@@ -1041,8 +1045,10 @@ function updateAppend(local) {
     document.getElementById("append-note").textContent = answered
       ? "Println shows [1 2]. The append result was never stored."
       : "s still shows two slots. What does Println print?";
-    document.getElementById("append-var").textContent = answered ? "s still holds [1 2]" : "the assignment line is missing";
+    document.getElementById("append-var").textContent = answered ? "s still holds [1 2]" : "what does s hold after this line?";
     document.getElementById("append-old").textContent = answered ? "the new header was discarded" : "where did the new header go?";
+    document.getElementById("append-var-note").textContent = answered ? "The assignment is what keeps the new length." : "Read the second line before you guess.";
+    document.getElementById("append-old-note").textContent = answered ? "After growth, the previous header is stale unless replaced." : "Compare the header s holds with what append produced.";
     highlight("append-predict", local < 94 ? 0 : local < 100 ? 1 : 2);
   } else if (!showNew) {
     setHeader("hdr-n", filled ? "element 0" : "nil", filled, 4);
@@ -1055,6 +1061,8 @@ function updateAppend(local) {
     document.getElementById("append-note").textContent = "Values drop into the next empty slot. The old slots do not move.";
     document.getElementById("append-var").textContent = "nums holds the returned header";
     document.getElementById("append-old").textContent = "still at the first address";
+    document.getElementById("append-var-note").textContent = "The assignment is what keeps the new length.";
+    document.getElementById("append-old-note").textContent = "After growth, the previous header is stale unless replaced.";
   } else {
     paintShelf("append-shelf", [10, 20, 30, 40]);
     const grown = [null, null, null, null, null, null, null, null];
@@ -1075,6 +1083,8 @@ function updateAppend(local) {
     document.getElementById("append-note").textContent = "The old values fly to the new shelf. Then 50 is written. Keep the new header.";
     document.getElementById("append-var").textContent = "nums now points at the new shelf";
     document.getElementById("append-old").textContent = "the old shelf is left behind";
+    document.getElementById("append-var-note").textContent = "The assignment is what keeps the new length.";
+    document.getElementById("append-old-note").textContent = "After growth, the previous header is stale unless replaced.";
   }
   if (!pred) {
     if (!showNew) addLink(document.getElementById("hdr-n"), document.querySelector('#append-shelf .cell[data-i="0"]'), "#32C7B0", 0, "dock");
@@ -1084,8 +1094,24 @@ function updateAppend(local) {
   }
   const teachLine = local < 22 ? 0 : local < 40 ? 1 : local < 52 ? 2 : 3;
   document.getElementById("append-teach").querySelectorAll(".ln").forEach((ln) => ln.classList.toggle("on", Number(ln.dataset.ln) === teachLine));
-  const step = pred ? 3 : local < 22 ? 0 : local < 40 ? 1 : local < 52 ? 2 : 3;
+  const step = pred ? (local > 100 ? 3 : 2) : local < 22 ? 0 : local < 40 ? 1 : local < 52 ? 2 : 3;
   setSteps("append-steps", step);
+  if (pred && local > 100) {
+    document.getElementById("append-step1").textContent = "s starts as [1 2].";
+    document.getElementById("append-step2").textContent = "append returns a new header with 3.";
+    document.getElementById("append-step3").textContent = "Nobody stores that header.";
+    document.getElementById("append-step4").textContent = "Println still shows [1 2].";
+  } else if (pred) {
+    document.getElementById("append-step1").textContent = "s starts as [1 2].";
+    document.getElementById("append-step2").textContent = "The next line calls append(s, 3).";
+    document.getElementById("append-step3").textContent = "Read what the second line does with the result.";
+    document.getElementById("append-step4").textContent = "Predict what Println shows.";
+  } else {
+    document.getElementById("append-step1").textContent = "Start empty, with capacity 4. len is 0.";
+    document.getElementById("append-step2").textContent = "Each append writes the next free slot. The shelf stays put.";
+    document.getElementById("append-step3").textContent = "After 40, len equals cap. There is no spare slot.";
+    document.getElementById("append-step4").textContent = "The fifth append allocates, copies, writes 50, returns a new header.";
+  }
   const trace = document.getElementById("append-trace");
   if (pred) {
     const answered = local > 100;
@@ -1112,8 +1138,15 @@ function updateAppend(local) {
   setBeat("append-beat", pred ? "Predict, then check the kept header." : beats[step]);
   const ans = document.getElementById("append-answer");
   if (pred && local > 100) ans.innerHTML = `${ico("check", "emo")}<div><h3>Answer</h3><p>Println shows [1 2]. append returned a new header, and nobody kept it.</p></div>`;
-  else if (pred) ans.innerHTML = `${ico("think", "emo")}<div><h3>What happens?</h3><p>Predict before the timer ends. The code does not assign the result of append.</p></div>`;
+  else if (pred) ans.innerHTML = `${ico("think", "emo")}<div><h3>What happens?</h3><p>Predict before the timer ends. Read the three lines, then say what Println shows.</p></div>`;
   else ans.innerHTML = `${ico("truck", "emo")}<div><h3>Moving house</h3><p>A bigger shelf at a new address. The old header still points at the old shelf until the variable receives the new header.</p></div>`;
+  const hideRules = pred && local <= 100;
+  document.getElementById("append-rule-a").textContent = hideRules ? "did this write stay put?" : "len < cap";
+  document.getElementById("append-rule-a-note").textContent = hideRules ? "Read len and cap on s before you guess." : "append writes the next slot and returns a header with a longer length.";
+  document.getElementById("append-rule-b").textContent = hideRules ? "did the shelf have to move?" : "len == cap";
+  document.getElementById("append-rule-b-note").textContent = hideRules ? "A full shelf and a short shelf do not behave the same." : "Go builds a bigger shelf, copies the old values, then writes the new one.";
+  document.getElementById("append-rule-c").textContent = hideRules ? "was the result stored?" : "nums = append(...)";
+  document.getElementById("append-rule-c-note").textContent = hideRules ? "Look at the second line. Predict what Println can still see." : "append returns a new header. The variable is not updated by itself.";
   pulseHot("append-shelf", local);
   pulseHot("append-shelf2", local);
 }
@@ -1129,7 +1162,10 @@ function updateTrap(local) {
     : "Where does append write 111?";
   document.getElementById("trap-window-note").textContent = wrote
     ? "head grew to [10 20 30 111]. tail now starts at 111."
-    : "tail[0] is the same slot as base[3].";
+    : "Two windows. One shelf. Predict where 111 lands.";
+  document.getElementById("trap-tail-note").textContent = wrote
+    ? "tail[0] is the same slot as base[3], and that slot is now 111."
+    : "tail starts at index 3. Read what it sees before you guess.";
   if (wrote) dropInto("trap-shelf", 3, span(local, 35, 37.2));
   placeBracket("head-br", "trap-shelf", 0, wrote ? 3 : 2);
   placeBracket("tail-br", "trap-shelf", 3, 4);
@@ -1161,8 +1197,8 @@ function updateTrap(local) {
     document.getElementById("trap-after").textContent = "waiting for the append";
     document.getElementById("trap-after-note").textContent = "Predict where 111 will land.";
     document.getElementById("trap-head-win").textContent = "indices 0..2, cap 5";
-    document.getElementById("trap-head-note").textContent = "len is 3. cap is 5. The next index is still on this shelf.";
-    document.getElementById("trap-danger").innerHTML = `${ico("ask", "emo")}<div><h3>Read the spare room</h3><p>head can grow before a new shelf appears. Decide where the next write lands.</p></div>`;
+    document.getElementById("trap-head-note").textContent = "len is 3. cap is 5. Compare those two numbers before you guess.";
+    document.getElementById("trap-danger").innerHTML = `${ico("ask", "emo")}<div><h3>Read len and cap</h3><p>head shows length 3 and capacity 5. Decide where the next write lands.</p></div>`;
     document.getElementById("trap-view").innerHTML = `${ico("ask", "emo")}<div><h3>A view is not a copy</h3><p>Returning base[:3] from a function hands the caller a window onto your buffer. Predict what an append on that window can touch.</p></div>`;
   }
   pulseHot("trap-shelf", local);
@@ -1175,16 +1211,16 @@ function updateSafe(local) {
     const copiedN = local < 14 ? 0 : Math.min(4, Math.floor(span(local, 14, 26) * 4 + 0.001));
     const dst = [null, null, null, null];
     for (let i = 0; i < copiedN; i++) dst[i] = i + 1;
-    if (local > 28) dst[0] = 99;
+    if (local >= 28) dst[0] = 99;
     paintShelf("src-shelf", [1, 2, 3, 4]);
-    paintShelf("dst-shelf", dst, local > 28 ? 0 : copiedN ? copiedN - 1 : -1);
+    paintShelf("dst-shelf", dst, local >= 28 ? 0 : copiedN ? copiedN - 1 : -1);
     if (copiedN > 0 && copiedN <= 4 && local < 27) {
       const i = copiedN - 1;
       fly(String(i + 1), document.querySelector(`#src-shelf .cell[data-i="${i}"]`), document.querySelector(`#dst-shelf .cell[data-i="${i}"]`), span(local, 14 + i * 2.4, 15.8 + i * 2.4));
     }
-    if (local > 28) dropInto("dst-shelf", 0, span(local, 28, 30));
-    const locked = local > 34;
-    const allocated = local > 42;
+    if (local >= 28) dropInto("dst-shelf", 0, span(local, 28, 30));
+    const locked = local >= 34;
+    const allocated = local >= 42;
     paintShelf("safe-base", [10, 20, 30, 40, 50]);
     if (!allocated) {
       paintShelf("safe-head", locked ? [10, 20, 30, null] : [null, null, null, null], locked ? 2 : -1);
@@ -1205,7 +1241,30 @@ function updateSafe(local) {
     }
     highlight("safe-copy-code", local < 12 ? 0 : local < 20 ? 2 : 3);
     highlight("safe-limit-code", local < 34 ? -1 : local < 42 ? 1 : 2);
-    setBeat("safe-beat", local < 28 ? "copy writes onto a second shelf." : local < 42 ? "base[:3:3] locks capacity to 3." : "append had to allocate. base is untouched.");
+    setSteps("safe-copy-steps", local < 14 ? 0 : local < 28 ? 1 : 2);
+    document.getElementById("safe-copy-step2").textContent = local >= 14 ? "copy moves the four values across." : "copy moves values onto that shelf.";
+    document.getElementById("safe-copy-step3").textContent = local >= 28 ? "dst[0] = 99 stays on the second shelf." : "Then change one slot on the copy.";
+    document.getElementById("safe-copy-call").innerHTML = local >= 28
+      ? `${ico("check", "emo")}<div><h3>copy leaves src alone</h3><p>dst[0] = 99 does not touch src[0]. The two shelves are independent.</p></div>`
+      : `${ico("check", "emo")}<div><h3>copy leaves src alone</h3><p>Watch whether a write on dst can reach src.</p></div>`;
+    const limitStep = local < 34 ? 0 : local < 42 ? 1 : 2;
+    setSteps("safe-limit-steps", limitStep);
+    document.getElementById("safe-limit-note").textContent = local < 34
+      ? "Watch the third index. It can change how far this window may grow."
+      : local < 42
+        ? "The third index forces cap to 3. Length and capacity now match."
+        : "append had to allocate. 111 is on the new shelf. base[3] stays 40.";
+    document.getElementById("safe-limit-step1").textContent = local >= 34 ? "head still points at base, but cap is 3." : "head := base[:3:3] builds a shorter window.";
+    document.getElementById("safe-limit-step2").textContent = local >= 42 ? "append sees len == cap, so it allocates." : "Read len and cap after the third index.";
+    document.getElementById("safe-limit-step3").textContent = local >= 49 ? "111 lands on the new shelf. base[3] stays 40." : "Then append 111 and watch base[3].";
+    document.getElementById("safe-without-cap").textContent = local >= 42 ? "base[:3] keeps cap 5" : "base[:3] keeps the old capacity";
+    document.getElementById("safe-without-note").textContent = local >= 42
+      ? "Then append can write 111 into base[3], the same trap as the previous scene."
+      : "Compare that window with base[:3:3] before the append runs.";
+    document.getElementById("safe-lock-call").innerHTML = local >= 49
+      ? `${ico("lock", "emo")}<div><h3>Locked capacity protects base</h3><p>append on head reallocates. 111 is not written into base[3].</p></div>`
+      : `${ico("lock", "emo")}<div><h3>Locked capacity</h3><p>After the third index, see whether append still writes into base.</p></div>`;
+    setBeat("safe-beat", local < 34 ? "copy writes onto a second shelf." : local < 42 ? "base[:3:3] locks capacity to 3." : "append had to allocate. base is untouched.");
     pulseHot("dst-shelf", local);
     pulseHot("safe-head", local);
   } else {
@@ -1224,22 +1283,22 @@ function updateSafe(local) {
       : "a owns the original four elements.";
     document.getElementById("pred-b-note").textContent = answered
       ? "Capacity 2 means the next append must build a new shelf."
-      : "b shows two elements. Capacity is locked to 2.";
+      : "b shows two elements. Predict what append does next.";
     document.getElementById("pred-why").innerHTML = answered
       ? `${ico("lock", "emo")}<div><h3>Why the third index matters</h3><p>a[:2] would keep capacity 4. Then append(b, 9) could overwrite a[2]. The full expression a[:2:2] closes that door.</p></div>`
-      : `${ico("lock", "emo")}<div><h3>Why the third index matters</h3><p>a[:2] and a[:2:2] do not set the same capacity. Decide what append can touch.</p></div>`;
-    document.getElementById("pred-plain-cap").textContent = answered ? "cap may be 4" : "cap is not locked";
-    document.getElementById("pred-plain-note").textContent = answered ? "append can write into a[2]." : "The window is short. The shelf may continue.";
-    document.getElementById("pred-lock-cap").textContent = answered ? "cap is 2" : "cap equals len";
-    document.getElementById("pred-lock-note").textContent = answered ? "append must allocate a new shelf." : "The third index sets the capacity.";
+      : `${ico("lock", "emo")}<div><h3>Why the third index matters</h3><p>a[:2] and a[:2:2] are not the same expression. Decide what append can touch.</p></div>`;
+    document.getElementById("pred-plain-cap").textContent = answered ? "cap may be 4" : "read the capacity";
+    document.getElementById("pred-plain-note").textContent = answered ? "append can write into a[2]." : "The window is short. Check how far the shelf continues.";
+    document.getElementById("pred-lock-cap").textContent = answered ? "cap is 2" : "read the third index";
+    document.getElementById("pred-lock-note").textContent = answered ? "append must allocate a new shelf." : "Decide whether this window can grow in place.";
     document.getElementById("pred-keep-note").textContent = answered ? "b received the new header. a was left alone." : "The code assigns the result back to b. Predict both printed slices.";
-    document.getElementById("pred-b-lb").textContent = answered ? "b · new shelf after append" : "b · capacity locked to 2";
+    document.getElementById("pred-b-lb").textContent = answered ? "b · new shelf after append" : "b · before append";
     const ans = document.getElementById("safe-answer");
     if (answered) {
       ans.innerHTML = `${ico("check", "emo")}<div><h3>a stays [1 2 3 4]</h3><p>b becomes [1 2 9] on a new shelf. The original was not overwritten.</p></div>`;
       dropInto("pred-b", 2, span(local, 68, 70));
     } else {
-      ans.innerHTML = `${ico("think", "emo")}<div><h3>What are a and b?</h3><p>b starts as a window with capacity locked to 2.</p></div>`;
+      ans.innerHTML = `${ico("think", "emo")}<div><h3>What are a and b?</h3><p>Read the slice expression, then predict both printed slices.</p></div>`;
     }
     setBeat("safe-beat", answered ? "a is unchanged. b grew on a new shelf." : "Predict a and b before the timer ends.");
     pulseHot("pred-b", local);
@@ -1263,6 +1322,7 @@ function updateMap(local) {
   ];
   const step = local < 12 ? 0 : local < 26 ? 1 : local < 38 ? 2 : local < 50 ? 3 : 4;
   setBeat("map-beat", beats[step]);
+  setSteps("map-steps", Math.min(3, step));
   if (local > 52) {
     const order = Math.floor(local * 1.7) % 3;
     const rows = [...document.querySelectorAll("#map-rows .pair")];
