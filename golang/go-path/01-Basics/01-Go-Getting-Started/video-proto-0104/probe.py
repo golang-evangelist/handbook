@@ -54,10 +54,10 @@ def main() -> None:
                 }"""
             )
             early = {
-                "array-zero": ["#copy-code", "#array-copy", "#array-predict", "#array-lock", "#array-now", "#array-types"],
-                "array-contract": ["#array-zero-panel", "#array-copy", "#array-predict", "#copy-code"],
-                "array-predict": ["#array-zero-panel", "#array-copy", "#array-lock", "#copy-code"],
-                "array-answer": ["#array-types", "#copy-code", "#array-zero-panel", "#array-lock"],
+                "array-zero": ["#copy-code", "#ask-code", "#array-copy", "#array-predict", "#array-lock", "#array-now", "#array-types"],
+                "array-contract": ["#array-zero-panel", "#array-copy", "#array-predict", "#copy-code", "#ask-code"],
+                "array-predict": ["#array-zero-panel", "#array-copy", "#array-lock", "#copy-code", "#array-code"],
+                "array-answer": ["#array-types", "#copy-code", "#array-zero-panel", "#array-lock", "#array-code"],
                 "slice-header": ["#hdr-t-wrap", "#slice-make", "#slice-note", "#slice-words", "#slice-now"],
                 "slice-cap": ["#slice-diagram", "#slice-steps", "#slice-note"],
                 "map": ["#map-order", "#map-ok", "#map-nil-row", "#map-nil-call"],
@@ -72,13 +72,15 @@ def main() -> None:
                 "append-grow": ["#append-trace-panel", "#append-spec", "#append-rule-keep", "#append-rules", "#append-steps", "#append-side"],
                 "append-answer": ["#append-steps", "#append-side", "#append-trace-panel"],
                 "recap": ["#recap-list", "#recap-shelf-panel", "#recap-checks", "#recap-body"],
+                "recap-append": ["#recap-body", "#recap-shelf-panel"],
                 "recap-rest": ["#recap-body", "#recap-shelf-panel"],
                 "recap-shelf": ["#recap-cards", "#recap-list"],
-                "choose-set": ["#choose-four", "#choose-table", "#choose-session", "#set-steps", "#set-note"],
+                "choose-set": ["#choose-four", "#choose-table", "#choose-session", "#set-why", "#set-note"],
             }
             future_lines = {
                 "array-zero": ("#array-code", 1),
                 "slice-header": ("#slice-code", 1),
+                "slice-cap": ("#slice-code", 0),
                 "map": ("#map-code", 0),
                 "map-nil": ("#map-code", 7),
                 "struct": ("#struct-code", 4),
@@ -140,6 +142,30 @@ def main() -> None:
                 )
                 if dim:
                     overflow = overflow + ["dim " + ", ".join(dim)]
+            if probe["name"] == "recap-append":
+                recap_cards = page.evaluate(
+                    """() => [...document.querySelectorAll('#recap-cards .recap-card')]
+                      .filter((card) => !card.hidden)
+                      .map((card) => card.querySelector('h3')?.textContent || card.className)"""
+                )
+                if recap_cards != ["append"]:
+                    overflow = overflow + ["recap-append-visible " + ", ".join(recap_cards)]
+            if probe["name"] == "recap-rest":
+                recap_cards = page.evaluate(
+                    """() => [...document.querySelectorAll('#recap-cards .recap-card')]
+                      .filter((card) => !card.hidden)
+                      .map((card) => card.querySelector('h3')?.textContent || card.className)"""
+                )
+                if recap_cards != ["Struct"]:
+                    overflow = overflow + ["recap-rest-visible " + ", ".join(recap_cards)]
+            if probe["name"] == "map":
+                map_rows = page.evaluate(
+                    """() => [...document.querySelectorAll('#map-rows .pair')]
+                      .filter((row) => !row.hidden)
+                      .map((row) => row.textContent.replace(/\\s+/g, ' ').trim())"""
+                )
+                if len(map_rows) != 1 or "Ana" not in map_rows[0]:
+                    overflow = overflow + ["map-visible " + ", ".join(map_rows)]
             if probe["name"] == "recap":
                 recap_cards = page.evaluate(
                     """() => [...document.querySelectorAll('#recap-cards .recap-card')]
@@ -154,7 +180,7 @@ def main() -> None:
                       .filter((card) => !card.hidden)
                       .map((card) => card.querySelector('h3')?.textContent || card.className)"""
                 )
-                if len(early_cards) != 2:
+                if early_cards != ["Slice []T"]:
                     overflow = overflow + ["roadmap-visible " + ", ".join(early_cards)]
             if probe["name"] in ("open-first", "choose-first"):
                 sel = "#open-cards > .card" if probe["name"] == "open-first" else "#choose-four > .card"

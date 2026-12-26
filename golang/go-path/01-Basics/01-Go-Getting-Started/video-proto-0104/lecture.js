@@ -83,7 +83,9 @@ const CUES = [
   [656.0, 670.0, "A set is map[T]struct{}. Writing the same key twice does not grow the length."],
   [670.0, 688.0, "Before a third collection, ask whether you need order, lookup, or uniqueness."],
   [688.2, 700.0, "The vital few: a slice is a header over a shared array."],
-  [700.0, 710.0, "Keep the result of append. Make a map before you write. A struct copy is shallow."],
+  [700.0, 702.4, "Keep the result of append."],
+  [702.4, 704.8, "Make a map before you write."],
+  [704.8, 710.0, "A struct copy is shallow."],
   [710.0, 719.6, "In review, ask two things: is the append result saved, and what is shared?"],
 ];
 
@@ -379,6 +381,10 @@ function build() {
             `copied[<span class="nm">0</span>] = <span class="nm">99</span>`,
             `<span class="cm" id="array-copy-cm">// change only the copy</span>`,
           ])}</div>
+          <div id="ask-code">${codeBlock("assign.go", [
+            `fixed := [<span class="nm">3</span>]<span class="kw">int</span>{<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>}`,
+            `<span class="kw">var</span> other [<span class="nm">4</span>]<span class="kw">int</span> = fixed  <span class="cm" id="array-ask-cm">// can these types be assigned?</span>`,
+          ])}</div>
           <div class="steps" id="array-steps">
             <div class="step"><b>1</b><span>The type [3]int means exactly three ints.</span></div>
             <div class="step"><b>2</b><span>No initializer, so each slot gets the zero value 0.</span></div>
@@ -408,7 +414,7 @@ function build() {
           <div class="panel fill roomy" id="array-predict">
             <div class="kicker" id="array-ask-kicker">PREDICT</div>
             <h3 id="array-ask-title">Can [3]int and [4]int be assigned?</h3>
-            <p class="stage-note" id="array-ask-text">Decide before the timer ends. Length is written into the type.</p>
+            <p class="stage-note" id="array-ask-text">Decide before the timer ends.</p>
           </div>
           <div class="call trap" id="array-types">${ico("ban", "emo")}<div><h3>Two array types</h3><p>Is [3]int the same type as [4]int? The answer waits for the predict.</p></div></div>
         </div>
@@ -471,7 +477,7 @@ function build() {
             <div class="shelf-wrap">${cells([0, 0, 0], "make-len", true)}</div>
             <div class="shelf-label" style="margin-top:6px">b := make([]int, 0, 3) · len 0, cap 3</div>
             <div class="shelf-wrap">${cells([null, null, null], "make-cap", true)}</div>
-            <p class="muted">append adds after the current length. a becomes [0 0 0 9]. b becomes [9].</p>
+            <p class="muted">len is how many you may read. cap is how far the shelf continues.</p>
           </div>
         </div>
         <div class="call" id="slice-note" style="grid-column: 1 / -1">${ico("slice", "emo")}<div><h3>Two headers, one shelf</h3><p>s[1:3] copies ptr, len, and cap. The elements stay on the same backing array.</p></div></div>
@@ -897,8 +903,10 @@ function updateRoadmap(local) {
     "A map is a cloakroom.",
     "A struct is a form with named boxes.",
   ];
+  const roadGather = local >= 31.5;
+  const roadNow = local > 23.5 ? 3 : local > 15.5 ? 2 : local > 7.5 ? 1 : local > 0.4 ? 0 : -1;
   document.querySelectorAll("#road-cards > .card").forEach((card, i) => {
-    const on = local > [0.4, 7.5, 15.5, 23.5][i];
+    const on = roadGather ? local > [0.4, 7.5, 15.5, 23.5][i] : i === roadNow;
     card.hidden = !on;
     card.style.opacity = "1";
     card.style.transform = "none";
@@ -910,7 +918,8 @@ function updateRoadmap(local) {
   const lit = [...document.querySelectorAll("#road-cards > .card")].filter((card) => !card.hidden).length;
   document.getElementById("road-cards").style.gridTemplateColumns = `repeat(${Math.max(1, lit)}, 1fr)`;
   document.getElementById("road-cards").dataset.lit = String(Math.max(1, lit));
-  shown("road-call", local >= 30);
+  if (local >= 31.5) setBeat("road-beat", "We start with the array, then the slice.");
+  shown("road-call", local >= 31.5);
 }
 function updateArray(local) {
   const zeros = [null, null, null];
@@ -925,8 +934,9 @@ function updateArray(local) {
   const contractBeat = local >= 29 && local < 40;
   const predictBeat = local >= 40;
   const teachBeat = !copyBeat && !contractBeat && !predictBeat;
-  shown("array-code", !copyBeat);
+  shown("array-code", !copyBeat && !predictBeat);
   shown("copy-code", copyBeat);
+  shown("ask-code", predictBeat);
   shown("array-zero-panel", teachBeat);
   shown("array-copy", copyBeat);
   shown("array-lock", contractBeat);
@@ -973,7 +983,11 @@ function updateArray(local) {
   document.getElementById("array-ask-title").textContent = answered ? "No. Length is part of the type." : "Can [3]int and [4]int be assigned?";
   document.getElementById("array-ask-text").textContent = answered
     ? "[3]int and [4]int are different types, so the compiler rejects the assignment."
-    : "Decide before the timer ends. Length is written into the type.";
+    : "Decide before the timer ends.";
+  const askCm = document.getElementById("array-ask-cm");
+  if (askCm) askCm.textContent = answered ? "// compiler rejects this" : "// can these types be assigned?";
+  highlight("ask-code", 1);
+  waitLines("ask-code", 1);
   const types = document.getElementById("array-types");
   if (local >= 48) types.innerHTML = `${ico("ban", "emo")}<div><h3>[3]int is not [4]int</h3><p>Different types. They cannot be assigned to each other. The compiler rejects <code>var other [4]int = fixed</code>.</p></div>`;
   else types.innerHTML = `${ico("ban", "emo")}<div><h3>Two array types</h3><p>Is [3]int the same type as [4]int? The answer waits for the predict.</p></div>`;
@@ -1014,8 +1028,8 @@ function updateSlice(local) {
   placeBracket("cap-br", "slice-shelf", tWindow ? 1 : 0, 7);
   document.getElementById("len-br-lb").textContent = tWindow ? "s len = 3 · t starts at index 1, len 2" : "len = 3";
   document.getElementById("cap-br-lb").textContent = tWindow ? "t cap = 7 · same backing array" : "cap = 8 · the backing array";
-  highlight("slice-code", local < 10 ? 0 : local < 50 ? 1 : local < 86 ? 2 : 3);
-  waitLines("slice-code", local < 10 ? 0 : local < 50 ? 1 : local < 86 ? 2 : 3);
+  highlight("slice-code", makeBeat ? 0 : local < 10 ? 0 : local < 50 ? 1 : local < 86 ? 2 : 3);
+  waitLines("slice-code", makeBeat ? 0 : local < 10 ? 0 : local < 50 ? 1 : local < 86 ? 2 : 3);
   if (!makeBeat && local > 10) addLink(document.getElementById("hdr-s"), document.querySelector('#slice-shelf .cell[data-i="0"]'), "#32C7B0", -40);
   if (!makeBeat && sliceBeat) addLink(document.getElementById("hdr-t"), document.querySelector('#slice-shelf .cell[data-i="1"]'), "#a78bfa", 40);
   const step = local < 22 ? 0 : local < 36 ? 1 : local < 50 ? 2 : local < 86 ? 3 : 4;
@@ -1345,7 +1359,7 @@ function updateSafe(local) {
 }
 function updateMap(local) {
   document.querySelectorAll("#map-rows .pair").forEach((row, i) => {
-    const ready = local >= 1.2 + i * 2.4;
+    const ready = local >= 50 ? local >= 50.4 + i * 0.4 : i === 0 && local >= 1.2;
     row.hidden = !ready;
     row.style.opacity = "1";
     row.style.transform = "";
@@ -1460,11 +1474,13 @@ function updateChoose(local) {
   document.getElementById("set-len").style.transform = `scale(${local > 8 ? pulse : 1})`;
   highlight("set-code", local < 16 ? 0 : local < 20 ? 1 : local < 24 ? 2 : local < 32 ? 3 : 4);
   waitLines("set-code", local < 16 ? 0 : local < 20 ? 1 : local < 24 ? 2 : local < 32 ? 3 : 4);
-  revealSteps("set-steps", local > 16 ? 1 : 0);
-  shown("set-steps", local < 22);
-  shown("set-note", local < 22);
+  revealSteps("set-steps", local >= 20 ? 1 : 0);
+  shown("set-steps", true);
+  shown("set-note", false);
   shown("choose-session", false);
-  shown("set-why", local >= 22);
+  shown("set-why", false);
+  const setLen = document.getElementById("set-len");
+  if (setLen) setLen.textContent = local < 16 ? "len 0" : "len 1";
   document.querySelectorAll("#choose-table .choice").forEach((row, i) => {
     row.hidden = local < 26 + Math.max(0, i - 1) * 2.2;
   });
@@ -1479,8 +1495,9 @@ function updateRecap(local) {
   paintShelf("recap-shelf", [1, 9, 3, null, null], local > 22 ? 1 : -1);
   shown("recap-cards", sliceBeat || restBeat);
   shown("recap-body", reviewBeat);
+  const restNow = local < 14.4 ? 1 : local < 16.8 ? 2 : 3;
   document.querySelectorAll("#recap-cards .recap-card").forEach((card, i) => {
-    const on = sliceBeat ? i === 0 : restBeat && i > 0 && local >= 12 + (i - 1) * 2.4;
+    const on = sliceBeat ? i === 0 : restBeat && i === restNow;
     card.hidden = !on;
     card.style.opacity = "1";
     card.style.transform = "none";
@@ -1575,6 +1592,7 @@ function boot() {
     { name: "choose-set", t: 666 },
     { name: "choose-table", t: 680 },
     { name: "recap", t: 698 },
+    { name: "recap-append", t: 701 },
     { name: "recap-rest", t: 708 },
     { name: "recap-shelf", t: 714 },
   ]);
