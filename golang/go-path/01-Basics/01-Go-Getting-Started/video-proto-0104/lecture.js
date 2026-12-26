@@ -906,7 +906,7 @@ function modeClass(mode) {
 }
 
 function updateOpen(local) {
-  document.querySelectorAll("#open-cards .card").forEach((card, i) => {
+  document.querySelectorAll("#open-cards > .card").forEach((card, i) => {
     const p = span(local, 1.2 + i * 0.7, 2.4 + i * 0.7);
     card.style.opacity = String(0.25 + 0.75 * p);
     card.style.transform = `translateY(${lerp(16, 0, p)}px)`;
@@ -919,7 +919,7 @@ function updateRoadmap(local) {
     "A map is a cloakroom.",
     "A struct is a form with named boxes.",
   ];
-  document.querySelectorAll("#road-cards .card").forEach((card, i) => {
+  document.querySelectorAll("#road-cards > .card").forEach((card, i) => {
     const on = local > 1.5 + i * 7;
     card.style.opacity = on ? "1" : "0.42";
     card.style.transform = `translateY(${on ? 0 : 8}px)`;
@@ -1425,6 +1425,7 @@ function boot() {
   window.PROBES = () => ([
     { name: "open", t: 8 },
     { name: "roadmap", t: 36 },
+    { name: "roadmap-lit", t: 50 },
     { name: "array-zero", t: 64 },
     { name: "array-copy", t: 88 },
     { name: "array-predict", t: 99 },

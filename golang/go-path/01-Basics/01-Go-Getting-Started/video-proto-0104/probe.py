@@ -50,6 +50,14 @@ def main() -> None:
                   return bad.slice(0, 12);
                 }"""
             )
+            if probe["name"] == "roadmap-lit":
+                dim = page.evaluate(
+                    """() => [...document.querySelectorAll('#road-cards > .card')]
+                      .filter((card) => Number(card.style.opacity) < 0.99)
+                      .map((card) => card.querySelector('h3')?.textContent || card.className)"""
+                )
+                if dim:
+                    overflow = overflow + ["dim " + ", ".join(dim)]
             print(probe["name"], "overflow", overflow)
         browser.close()
 
