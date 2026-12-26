@@ -156,6 +156,16 @@ def main() -> None:
                 )
                 if len(early_cards) != 2:
                     overflow = overflow + ["roadmap-visible " + ", ".join(early_cards)]
+            if probe["name"] in ("open-first", "choose-first"):
+                sel = "#open-cards > .card" if probe["name"] == "open-first" else "#choose-four > .card"
+                early_cards = page.evaluate(
+                    """(sel) => [...document.querySelectorAll(sel)]
+                      .filter((card) => !card.hidden)
+                      .map((card) => card.querySelector('h3')?.textContent || card.className)""",
+                    sel,
+                )
+                if len(early_cards) != 1:
+                    overflow = overflow + [probe["name"] + "-visible " + ", ".join(early_cards)]
             print(probe["name"], "overflow", overflow)
         browser.close()
 

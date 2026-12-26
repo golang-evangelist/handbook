@@ -20,12 +20,12 @@ const CUES = [
   [10.6, 16.0, "What is copied, and what is shared?"],
   [16.2, 23.5, "An array is a fixed carton. The length is part of the type."],
   [23.5, 31.5, "A slice is a small header. It points at a shelf of data."],
-  [31.5, 39.5, "A map is a cloakroom. A struct is a form with named boxes."],
-  [39.5, 47.5, "Keep asking the same question for each one."],
+  [31.5, 39.5, "A map is a cloakroom. Hand over a key and get the value back."],
+  [39.5, 47.5, "A struct is a form with named boxes."],
   [47.5, 54.0, "We start with the array, then spend most of the time on the slice."],
   [54.2, 62.0, "var a [3]int creates three slots, each holding zero."],
-  [62.0, 70.5, "The length is written into the type. A [3]int always has three slots."],
-  [70.5, 82.5, "Assignment copies every element. Changing the copy leaves the original alone."],
+  [62.0, 70.0, "The length is written into the type. A [3]int always has three slots."],
+  [70.0, 82.5, "Assignment copies every element. Changing the copy leaves the original alone."],
   [82.5, 94.0, "Use an array when length is the contract, like a 32-byte hash."],
   [94.0, 97.0, "Predict: can [3]int and [4]int be assigned to each other?"],
   [97.0, 102.0, "Pause and predict."],
@@ -76,7 +76,10 @@ const CUES = [
   [598.0, 610.0, "Assignment copies the fields. Price is independent."],
   [610.0, 624.0, "A slice field copies only the header. Both structs still share the tags."],
   [624.0, 644.0, "Changing alias.Tags[0] also changes p.Tags[0]."],
-  [644.2, 656.0, "Growing list: slice. Lookup: map. Fixed width: array. Schema: struct."],
+  [644.2, 645.7, "Growing list: slice."],
+  [645.7, 647.1, "Lookup: map."],
+  [647.1, 648.5, "Fixed width: array."],
+  [648.5, 656.0, "Growing list: slice. Lookup: map. Fixed width: array. Schema: struct."],
   [656.0, 670.0, "A set is map[T]struct{}. Writing the same key twice does not grow the length."],
   [670.0, 688.0, "Before a third collection, ask whether you need order, lookup, or uniqueness."],
   [688.2, 700.0, "The vital few: a slice is a header over a shared array."],
@@ -882,6 +885,9 @@ function updateOpen(local) {
     card.style.opacity = String(p);
     card.style.transform = `translateY(${lerp(16, 0, p)}px)`;
   });
+  const lit = [...document.querySelectorAll("#open-cards > .card")].filter((card) => !card.hidden).length;
+  document.getElementById("open-cards").style.gridTemplateColumns = `repeat(${Math.max(1, lit)}, 1fr)`;
+  document.getElementById("open-cards").dataset.lit = String(Math.max(1, lit));
   shown("open-call", local >= 10);
 }
 function updateRoadmap(local) {
@@ -892,7 +898,7 @@ function updateRoadmap(local) {
     "A struct is a form with named boxes.",
   ];
   document.querySelectorAll("#road-cards > .card").forEach((card, i) => {
-    const on = local > 1.2 + i * 7;
+    const on = local > [0.4, 7.5, 15.5, 23.5][i];
     card.hidden = !on;
     card.style.opacity = "1";
     card.style.transform = "none";
@@ -1447,6 +1453,7 @@ function updateChoose(local) {
   });
   const chooseLit = [...document.querySelectorAll("#choose-four > .card")].filter((card) => !card.hidden).length;
   document.getElementById("choose-four").style.gridTemplateColumns = `repeat(${Math.max(1, chooseLit)}, 1fr)`;
+  document.getElementById("choose-four").dataset.lit = String(Math.max(1, chooseLit));
   const chooseBoard = document.getElementById("choose-board");
   chooseBoard.style.gridTemplateRows = "1fr";
   const pulse = 0.92 + 0.08 * Math.sin(local * 2.2);
@@ -1534,6 +1541,7 @@ function boot() {
   window.DURATION = DURATION;
   window.render = render;
   window.PROBES = () => ([
+    { name: "open-first", t: 2 },
     { name: "open", t: 8 },
     { name: "open-question", t: 13 },
     { name: "roadmap", t: 28 },
@@ -1562,6 +1570,7 @@ function boot() {
     { name: "map-range", t: 562 },
     { name: "struct", t: 582 },
     { name: "struct-copy", t: 620 },
+    { name: "choose-first", t: 645 },
     { name: "choose", t: 650 },
     { name: "choose-set", t: 666 },
     { name: "choose-table", t: 680 },

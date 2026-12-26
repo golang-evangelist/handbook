@@ -164,17 +164,25 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; 
   padding: 36px 22px; font-size: 28px; min-height: 220px;
   display: flex; align-items: center; justify-content: center;
 }
+#open-cards[data-lit="1"] .card, #open-cards[data-lit="2"] .card,
 #road-cards[data-lit="1"] .card, #road-cards[data-lit="2"] .card,
+#choose-four[data-lit="1"] .card, #choose-four[data-lit="2"] .card,
 #recap-cards[data-lit="1"] .recap-card, #recap-cards[data-lit="2"] .recap-card,
 #recap-cards[data-lit="3"] .recap-card {
   align-items: center;
   text-align: center;
 }
+#open-cards[data-lit="1"] h3, #open-cards[data-lit="2"] h3,
 #road-cards[data-lit="1"] h3, #road-cards[data-lit="2"] h3,
+#choose-four[data-lit="1"] h3, #choose-four[data-lit="2"] h3,
 #recap-cards[data-lit="1"] .recap-card h3 { font-size: 40px; }
+#open-cards[data-lit="1"] p, #open-cards[data-lit="2"] p,
 #road-cards[data-lit="1"] p, #road-cards[data-lit="2"] p,
+#choose-four[data-lit="1"] p, #choose-four[data-lit="2"] p,
 #recap-cards[data-lit="1"] .recap-card p { font-size: 24px; line-height: 1.35; }
-#road-cards[data-lit="1"] .mini-shelf i, #road-cards[data-lit="2"] .mini-shelf i {
+#open-cards[data-lit="1"] .mini-shelf i, #open-cards[data-lit="2"] .mini-shelf i,
+#road-cards[data-lit="1"] .mini-shelf i, #road-cards[data-lit="2"] .mini-shelf i,
+#choose-four[data-lit="1"] .mini-shelf i, #choose-four[data-lit="2"] .mini-shelf i {
   width: 68px; height: 68px; font-size: 20px;
 }
 #road-cards[data-lit="1"] .rule, #road-cards[data-lit="2"] .rule { font-size: 18px; }
@@ -199,7 +207,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; 
 #recap-list { font-size: 22px; }
 #recap-list li { margin: 10px 0; }
 #map-nil-row { width: 100%; }
-#road-cards, #choose-four { min-height: 100%; }
+#open-cards, #road-cards, #choose-four { min-height: 100%; }
 #choose-table .choice { padding: 14px 16px; font-size: 20px; }
 #append-rules { display: flex; }
 #append-rules .card { flex: 1; }
