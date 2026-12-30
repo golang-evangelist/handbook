@@ -1,0 +1,11 @@
+.venv/
+build/speech_cache/
+build/audio/
+build/video/
+build/keyframes/
+build/*.wav
+build/*.m4a
+build/module_timeline.json
+output/
+__pycache__/
+*.pyc

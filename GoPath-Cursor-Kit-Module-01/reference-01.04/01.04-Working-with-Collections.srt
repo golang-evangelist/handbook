@@ -1,0 +1,654 @@
+1
+00:00:00,571 --> 00:00:04,773
+Lesson 01.04: Working with Collections.
+
+2
+00:00:04,773 --> 00:00:11,091
+Arrays, slices, maps, structs —
+and how Go shares memory under the hood.
+
+3
+00:00:12,904 --> 00:00:18,284
+Almost every Go program gathers data
+into one of four built-in containers.
+
+4
+00:00:18,284 --> 00:00:24,096
+An array is an egg carton: fixed length
+baked into its type, copied in full.
+
+5
+00:00:24,096 --> 00:00:29,863
+A slice is a movable window over a
+shared shelf. It is your daily workhorse.
+
+6
+00:00:29,863 --> 00:00:35,569
+A map is a cloakroom: hand over a key,
+get back a value in constant time.
+
+7
+00:00:35,569 --> 00:00:41,095
+And a struct is a printed form with named,
+typed boxes for a single record.
+
+8
+00:00:41,095 --> 00:00:46,552
+Know which ones copy data and which ones
+share memory, and subtle bugs vanish.
+
+9
+00:00:48,196 --> 00:00:53,938
+Start with an array. Picture a three-slot
+egg carton sitting directly in memory.
+
+10
+00:00:53,938 --> 00:00:59,840
+On the left, fixed holds three
+integers: 10, 20, and 30.
+
+11
+00:00:59,840 --> 00:01:06,423
+When you assign copied equals fixed, Go
+copies the entire carton, element by element.
+
+12
+00:01:06,423 --> 00:01:09,653
+Now change copied slot zero to 99.
+
+13
+00:01:09,653 --> 00:01:16,432
+Watch the right: copied updates to 99,
+while fixed slot zero stays untouched at 10.
+
+14
+00:01:16,432 --> 00:01:19,843
+One crucial rule: length is part of the type.
+
+15
+00:01:19,843 --> 00:01:24,735
+A three-int array and a four-int
+array are completely different types.
+
+16
+00:01:24,735 --> 00:01:28,705
+Because arrays cannot grow
+and always copy everything,
+
+17
+00:01:28,705 --> 00:01:31,204
+you rarely use them directly in Go.
+
+18
+00:01:32,821 --> 00:01:36,887
+When you see the 80/20 tag,
+lock this screen into memory.
+
+19
+00:01:36,887 --> 00:01:42,442
+A slice is not the elements themselves.
+It is a tiny three-field header.
+
+20
+00:01:42,442 --> 00:01:48,979
+Look at the header on the right: a pointer
+to a backing array, a length, and a capacity.
+
+21
+00:01:48,979 --> 00:01:56,965
+Here, make allocates a six-slot shelf, with
+three active slots filled: 10, 20, and 30.
+
+22
+00:01:56,965 --> 00:02:01,932
+The turquoise bracket shows length:
+three elements you can read right now.
+
+23
+00:02:01,932 --> 00:02:05,133
+The dashed amber bracket shows capacity:
+
+24
+00:02:05,133 --> 00:02:09,496
+six total slots before Go
+must allocate a bigger shelf.
+
+25
+00:02:09,496 --> 00:02:13,662
+Now slice it: t equals s
+from index one to three.
+
+26
+00:02:13,662 --> 00:02:17,029
+Notice what happens: t gets its own header,
+
+27
+00:02:17,029 --> 00:02:20,290
+pointing into slot one
+of the exact same shelf.
+
+28
+00:02:20,290 --> 00:02:26,253
+Finally, a nil slice has no backing shelf,
+while an empty literal is non-nil —
+
+29
+00:02:26,253 --> 00:02:29,453
+both have length zero, work with append,
+
+30
+00:02:29,453 --> 00:02:34,775
+and marshal to null versus empty
+brackets in standard encoding/json.
+
+31
+00:02:36,404 --> 00:02:40,500
+What happens when you append to a
+slice whose shelf is already full?
+
+32
+00:02:40,500 --> 00:02:46,690
+Here, s has length four and capacity four.
+Every slot on the shelf is taken.
+
+33
+00:02:46,690 --> 00:02:49,981
+Now we call s equals append s, 50.
+
+34
+00:02:49,981 --> 00:02:55,567
+Go cannot stretch the old array
+in place. Instead, it moves house.
+
+35
+00:02:55,567 --> 00:03:01,364
+First, it allocates a bigger backing
+array — roughly double for small slices,
+
+36
+00:03:01,364 --> 00:03:08,414
+tapering toward 1.25x as slices grow
+large. Here, four slots grow to eight.
+
+37
+00:03:08,414 --> 00:03:16,249
+Next, it copies 10, 20, 30, and 40
+across, and drops 50 into slot four.
+
+38
+00:03:16,249 --> 00:03:20,899
+Finally, append returns an updated
+header pointing to the new shelf,
+
+39
+00:03:20,899 --> 00:03:23,692
+with length five and capacity eight.
+
+40
+00:03:23,692 --> 00:03:29,708
+That is why you must always assign
+the result back: s equals append s, x.
+
+41
+00:03:31,321 --> 00:03:35,704
+Time for another active
+prediction. Trace this carefully.
+
+42
+00:03:35,704 --> 00:03:41,728
+We start with base: five integers,
+10 through 50, on one backing shelf.
+
+43
+00:03:41,728 --> 00:03:46,558
+Line two takes a subslice:
+head equals base up to index three.
+
+44
+00:03:46,558 --> 00:03:50,136
+Pause and check two things:
+what is head's capacity,
+
+45
+00:03:50,136 --> 00:03:56,032
+and when line three appends 999 to head,
+what does base slot three print?
+
+46
+00:04:00,696 --> 00:04:06,498
+head had capacity five — two spare
+slots! So append did not move house.
+
+47
+00:04:06,498 --> 00:04:09,804
+Watch the right: head's length grows to four,
+
+48
+00:04:09,804 --> 00:04:14,862
+and append writes 999 right
+over base's 40 in place.
+
+49
+00:04:14,862 --> 00:04:18,764
+That is why base slot three prints 999.
+
+50
+00:04:20,404 --> 00:04:25,240
+So how do you stop a subslice from
+silently corrupting your original data?
+
+51
+00:04:25,240 --> 00:04:29,150
+Go gives you three tools —
+and one critical distinction.
+
+52
+00:04:29,150 --> 00:04:36,276
+First, the full slice expression: base colon
+three colon three caps capacity at three,
+
+53
+00:04:36,276 --> 00:04:38,510
+forcing append to move house.
+
+54
+00:04:38,510 --> 00:04:41,741
+Careful: it protects only against append!
+
+55
+00:04:41,741 --> 00:04:48,952
+Writing head slot zero equals 777 still
+changes base slot zero because slots zero
+
+56
+00:04:48,952 --> 00:04:50,889
+to two are still shared.
+
+57
+00:04:50,889 --> 00:04:53,003
+For full element isolation,
+
+58
+00:04:53,003 --> 00:04:58,875
+allocate a fresh slice with make and copy
+the elements explicitly with built-in copy.
+
+59
+00:04:58,875 --> 00:05:02,468
+Or in modern Go, call slices.Clone —
+
+60
+00:05:02,468 --> 00:05:06,122
+one crisp line that allocates
+a brand-new backing array.
+
+61
+00:05:06,122 --> 00:05:14,063
+Just remember: slices.Clone is a shallow copy.
+For slices of pointers or nested slices,
+
+62
+00:05:14,063 --> 00:05:16,214
+inner targets are still shared.
+
+63
+00:05:17,863 --> 00:05:22,286
+One more slice trap that trips
+up almost every Go newcomer:
+
+64
+00:05:22,286 --> 00:05:25,310
+ranging over a slice to update elements.
+
+65
+00:05:25,310 --> 00:05:29,306
+Look at the first loop on the
+left: for underscore, it equals
+
+66
+00:05:29,306 --> 00:05:33,025
+range items, it.Price times-equals two.
+
+67
+00:05:33,025 --> 00:05:38,354
+Each iteration copies the element into
+a detached temporary variable called it.
+
+68
+00:05:38,354 --> 00:05:42,988
+Watch the right: you are doubling
+the price on that temporary copy —
+
+69
+00:05:42,988 --> 00:05:45,887
+the real slot on the shelf never changes!
+
+70
+00:05:45,887 --> 00:05:50,325
+Now look at the second loop:
+for i equals range items,
+
+71
+00:05:50,325 --> 00:05:53,299
+items of i dot Price times-equals two.
+
+72
+00:05:53,299 --> 00:05:58,789
+Indexing directly into items reaches
+straight into the backing shelf and mutates
+
+73
+00:05:58,789 --> 00:06:01,135
+the original element in place.
+
+74
+00:06:01,135 --> 00:06:05,452
+Same core rule as always:
+range values are copies;
+
+75
+00:06:05,452 --> 00:06:08,147
+index into the slice when you want to mutate.
+
+76
+00:06:09,779 --> 00:06:16,351
+Next up: maps. Think of a map as a cloakroom
+where every key is a ticket to a hook.
+
+77
+00:06:16,351 --> 00:06:22,103
+Look at line one: var m map of
+string to int. Its zero value is nil.
+
+78
+00:06:22,103 --> 00:06:29,153
+Reading from a nil map is actually safe:
+Go simply hands back the zero value, zero.
+
+79
+00:06:29,153 --> 00:06:34,573
+But try to write m of go equals one
+into a nil map — instant runtime panic.
+
+80
+00:06:34,573 --> 00:06:37,970
+There is no cloakroom rack
+yet to hang that coat on.
+
+81
+00:06:37,970 --> 00:06:42,257
+Always initialize a map first
+with make or a map literal.
+
+82
+00:06:42,257 --> 00:06:48,379
+Once the rack exists, writing m of go equals
+one hangs the ticket cleanly and safely.
+
+83
+00:06:50,029 --> 00:06:53,869
+Four vital map rules will
+save you hours of debugging.
+
+84
+00:06:53,869 --> 00:06:58,821
+First: a missing key returns
+the value type's zero value,
+
+85
+00:06:58,821 --> 00:07:02,083
+so missing looks identical to a stored zero.
+
+86
+00:07:02,083 --> 00:07:09,789
+Use comma-ok: v, ok equals m of go. Now ok
+is false when missing, true when present.
+
+87
+00:07:09,789 --> 00:07:16,643
+To remove an entry, call delete m, key —
+completely safe even when the key is missing.
+
+88
+00:07:16,643 --> 00:07:20,905
+Second: map keys must be
+comparable with double equals.
+
+89
+00:07:20,905 --> 00:07:26,279
+Arrays work only if their element
+type T is comparable; slices, maps,
+
+90
+00:07:26,279 --> 00:07:28,616
+and functions fail to compile.
+
+91
+00:07:28,616 --> 00:07:33,070
+Third: map iteration order
+is intentionally randomized —
+
+92
+00:07:33,070 --> 00:07:37,096
+even between two range
+loops in the exact same run.
+
+93
+00:07:37,096 --> 00:07:45,843
+Need deterministic order? In Go 1.23 and
+later, call slices.Sorted over maps.Keys of m.
+
+94
+00:07:45,843 --> 00:07:50,477
+Fourth: a standard Go map is
+not safe for concurrent writes —
+
+95
+00:07:50,477 --> 00:07:57,143
+concurrent writes crash with a fatal runtime
+error; use a mutex or sync.Map later.
+
+96
+00:07:58,821 --> 00:08:05,529
+Our fourth container is the struct:
+a printed form with fixed, named, typed boxes.
+
+97
+00:08:05,529 --> 00:08:10,299
+Here is our Account record, still
+storing money safely in integer cents.
+
+98
+00:08:10,299 --> 00:08:16,549
+Unlike a map, the compiler checks every field
+name and type before your code ever runs.
+
+99
+00:08:16,549 --> 00:08:22,060
+On line seven, we build an Account with
+a composite literal using named fields.
+
+100
+00:08:22,060 --> 00:08:29,140
+Watch the form on the right fill in:
+ID one, Owner Marko, BalanceCents 2500.
+
+101
+00:08:29,140 --> 00:08:31,706
+Notice what we left out: Active.
+
+102
+00:08:31,706 --> 00:08:36,930
+Go automatically fills any omitted
+field with its zero value, false.
+
+103
+00:08:36,930 --> 00:08:40,925
+Always prefer named fields in
+struct literals so reordering
+
+104
+00:08:40,925 --> 00:08:43,490
+fields later never breaks callers.
+
+105
+00:08:45,113 --> 00:08:51,566
+Second active prediction. Structs are
+values, so assignment copies every field.
+
+106
+00:08:51,566 --> 00:08:56,499
+Look at Order on the left:
+its Items field is a slice of strings.
+
+107
+00:08:56,499 --> 00:09:01,006
+We create order a holding book,
+then assign b equals a.
+
+108
+00:09:01,006 --> 00:09:05,495
+Next, line four sets b.Items slot zero to pen.
+
+109
+00:09:05,495 --> 00:09:11,541
+What does fmt.Println of a.Items
+slot zero print? Pause and predict.
+
+110
+00:09:16,238 --> 00:09:20,741
+It prints pen! Copying a
+struct copies its slice header,
+
+111
+00:09:20,741 --> 00:09:25,598
+so both a and b still point to
+the exact same backing array.
+
+112
+00:09:25,598 --> 00:09:31,073
+Watch the right: changing b.Items slot
+zero overwrites book with pen for both
+
+113
+00:09:31,073 --> 00:09:33,571
+structs — a shallow copy.
+
+114
+00:09:33,571 --> 00:09:39,542
+When you need full independence, explicitly
+clone the inner slice with slices.Clone.
+
+115
+00:09:41,196 --> 00:09:46,476
+One bonus idiom before we choose:
+Go has no built-in Set type.
+
+116
+00:09:46,476 --> 00:09:50,884
+Use a map to an empty struct:
+seen equals map of string to struct
+
+117
+00:09:50,884 --> 00:09:53,943
+empty braces — zero-byte values.
+
+118
+00:09:53,943 --> 00:09:59,076
+Insert a member with seen of go equals
+struct empty braces empty braces,
+
+119
+00:09:59,076 --> 00:10:03,783
+and test membership with underscore,
+ok equals seen of go.
+
+120
+00:10:03,783 --> 00:10:08,049
+Now, four rules for picking the
+right container in real code.
+
+121
+00:10:08,049 --> 00:10:14,049
+Fixed size known at compile time,
+like a 32-byte hash? Reach for an Array.
+
+122
+00:10:14,049 --> 00:10:16,455
+Dynamic ordered list of items?
+
+123
+00:10:16,455 --> 00:10:20,636
+Slice is your default choice
+ninety-nine percent of the time.
+
+124
+00:10:20,636 --> 00:10:25,411
+Fast lookup by key or
+membership in a set? Use a Map.
+
+125
+00:10:25,411 --> 00:10:30,265
+Fixed group of named fields for
+one entity? Always define a Struct.
+
+126
+00:10:31,904 --> 00:10:36,544
+Let's lock in Lesson 01.04
+with our three-column recap.
+
+127
+00:10:36,544 --> 00:10:43,655
+The vital few: arrays copy everything; slices
+are three-field headers over a shared shelf,
+
+128
+00:10:43,655 --> 00:10:46,091
+and range values are copies.
+
+129
+00:10:46,091 --> 00:10:52,794
+Always assign append back, initialize maps
+before writing, check presence with comma-ok,
+
+130
+00:10:52,794 --> 00:10:55,291
+and model records with structs.
+
+131
+00:10:55,291 --> 00:10:59,156
+Classic mistakes to dodge:
+writing to a nil map,
+
+132
+00:10:59,156 --> 00:11:04,002
+appending to a slice parameter inside
+a function without returning it,
+
+133
+00:11:04,002 --> 00:11:07,398
+and uncapped subslices overwriting base.
+
+134
+00:11:07,398 --> 00:11:12,168
+Also watch mutating a range
+loop copy, assuming map order,
+
+135
+00:11:12,168 --> 00:11:14,971
+or forgetting shallow struct copies.
+
+136
+00:11:14,971 --> 00:11:19,832
+Safe to postpone for now: custom
+sorting, struct memory padding,
+
+137
+00:11:19,832 --> 00:11:23,851
+concurrent sync.Map, and struct embedding.
+
+138
+00:11:23,851 --> 00:11:31,261
+Collections mastered. Next up: Lesson
+01.05, Creating Functions and Methods.
+

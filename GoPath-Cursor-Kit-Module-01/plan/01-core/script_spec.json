@@ -1,0 +1,664 @@
+{
+ "lesson": "01.01",
+ "lessonContext": "Introduction",
+ "moduleLabel": "BASIC / MODULE.01 · 01 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "01-core",
+ "part": "core",
+ "accent": "#39C6F4",
+ "lessonNumber": 1,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "01-core.divider",
+   "title": "Introduction",
+   "phaseTag": "LESSON DIVIDER",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.divider.c0",
+     "text": "Lesson 01.01: Introduction.",
+     "subtitle": "Lesson 01.01: Introduction."
+    },
+    {
+     "id": "01-core.divider.c1",
+     "text": "Why Go exists, how a program starts, and what happens before it runs.",
+     "subtitle": "Why Go exists, how a program starts, and what happens before it runs."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "01-core.why",
+   "title": "The problem Go was built for",
+   "phaseTag": "WHY IT MATTERS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.why.c0",
+     "text": "Imagine your team runs the servers behind an online shop.",
+     "subtitle": "Imagine your team runs the servers behind an online shop."
+    },
+    {
+     "id": "01-core.why.c1",
+     "text": "The code base is huge, builds are slow, and many customers arrive at once.",
+     "subtitle": "The code base is huge, builds are slow, and many customers arrive at once."
+    },
+    {
+     "id": "01-core.why.c2",
+     "text": "C and C++ are like a race car. Very fast, but hard to keep on the road.",
+     "subtitle": "C and C++ are like a race car. Very fast, but hard to keep on the road."
+    },
+    {
+     "id": "01-core.why.c3",
+     "text": "Java is a cargo ship. It carries a lot, with a large runtime and plenty of complexity.",
+     "subtitle": "Java is a cargo ship. It carries a lot, with a large runtime and plenty of complexity."
+    },
+    {
+     "id": "01-core.why.c4",
+     "text": "Python is a bicycle. Quick to start, but production can cost you later.",
+     "subtitle": "Python is a bicycle. Quick to start, but production can cost you later."
+    },
+    {
+     "id": "01-core.why.c5",
+     "text": "Go was built as a delivery van. Fast enough, simple enough, and good at many jobs at once.",
+     "subtitle": "Go was built as a delivery van. Fast enough, simple enough, and good at many jobs at once."
+    },
+    {
+     "id": "01-core.why.c6",
+     "text": "None of these languages is the loser. Each one makes a different trade.",
+     "subtitle": "None of these languages is the loser. Each one makes a different trade."
+    },
+    {
+     "id": "01-core.why.c7",
+     "text": "It started at Google around 2007, and went public in 2009.",
+     "subtitle": "It started at Google around 2007, and went public in 2009."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "01-core.design",
+   "title": "Fewer decisions, on purpose",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.design.c0",
+     "text": "Go deliberately narrows your choices. Think of a workshop where each tool has one marked spot.",
+     "subtitle": "Go deliberately narrows your choices. Think of a workshop where each tool has one marked spot."
+    },
+    {
+     "id": "01-core.design.c1",
+     "text": "There is one standard way to format code. A tool does it for you.",
+     "subtitle": "There is one standard way to format code. A tool does it for you."
+    },
+    {
+     "id": "01-core.design.c2",
+     "text": "There is one main way to ship a program: a single binary file.",
+     "subtitle": "There is one main way to ship a program: a single binary file."
+    },
+    {
+     "id": "01-core.design.c3",
+     "text": "There is one built-in model for doing many things at once.",
+     "subtitle": "There is one built-in model for doing many things at once."
+    },
+    {
+     "id": "01-core.design.c4",
+     "text": "The language is small. Much of the power lives in the standard library.",
+     "subtitle": "The language is small. Much of the power lives in the standard library."
+    },
+    {
+     "id": "01-core.design.c5",
+     "text": "And Go prefers the explicit over the magical. Failures are visible in the code.",
+     "subtitle": "And Go prefers the explicit over the magical. Failures are visible in the code."
+    },
+    {
+     "id": "01-core.design.c6",
+     "text": "The payoff is that code written by a stranger looks familiar.",
+     "subtitle": "The payoff is that code written by a stranger looks familiar."
+    },
+    {
+     "id": "01-core.design.c7",
+     "text": "Do not worry about the details yet. We will meet each of these again.",
+     "subtitle": "Do not worry about the details yet. We will meet each of these again."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "01-core.compile",
+   "title": "From source to a running process",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.compile.c0",
+     "text": "This is a vital few screen. Go is compiled, not interpreted line by line.",
+     "subtitle": "This is a vital few screen. Go is compiled, not interpreted line by line."
+    },
+    {
+     "id": "01-core.compile.c1",
+     "text": "An interpreter is like a translator reading a recipe aloud while you cook.",
+     "subtitle": "An interpreter is like a translator reading a recipe aloud while you cook."
+    },
+    {
+     "id": "01-core.compile.c2",
+     "text": "Go is more like a cookbook translated and printed in advance.",
+     "subtitle": "Go is more like a cookbook translated and printed in advance."
+    },
+    {
+     "id": "01-core.compile.c3",
+     "text": "The compiler checks your source and turns it into machine code.",
+     "subtitle": "The compiler checks your source and turns it into machine code."
+    },
+    {
+     "id": "01-core.compile.c4",
+     "text": "If a name is misspelled or a type is wrong, the build stops here.",
+     "subtitle": "If a name is misspelled or a type is wrong, the build stops here."
+    },
+    {
+     "id": "01-core.compile.c5",
+     "text": "The linker packs in the library code you need, plus the Go runtime.",
+     "subtitle": "The linker packs in the library code you need, plus the Go runtime."
+    },
+    {
+     "id": "01-core.compile.c6",
+     "text": "The operating system then starts that file as a process.",
+     "subtitle": "The operating system then starts that file as a process."
+    },
+    {
+     "id": "01-core.compile.c7",
+     "text": "Inside it, the runtime manages memory and schedules concurrent work.",
+     "subtitle": "Inside it, the runtime manages memory and schedules concurrent work."
+    },
+    {
+     "id": "01-core.compile.c8",
+     "text": "The user runs real machine code, so programs start quickly.",
+     "subtitle": "The user runs real machine code, so programs start quickly."
+    },
+    {
+     "id": "01-core.compile.c9",
+     "text": "That is why deployment is often simple. Copy one file to the server and run it.",
+     "subtitle": "That is why deployment is often simple. Copy one file to the server and run it."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "01-core.hello",
+   "title": "Your first Go program",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.hello.c0",
+     "text": "Let us open our shop with the smallest useful Go program.",
+     "subtitle": "Let us open our shop with the smallest useful Go program."
+    },
+    {
+     "id": "01-core.hello.c1",
+     "text": "Every Go file belongs to one package. The name main marks a program you can run.",
+     "subtitle": "Every Go file belongs to one package. The name main marks a program you can run."
+    },
+    {
+     "id": "01-core.hello.c2",
+     "text": "A library uses a different package name, such as pricing.",
+     "subtitle": "A library uses a different package name, such as pricing."
+    },
+    {
+     "id": "01-core.hello.c3",
+     "text": "Next, we import the standard formatting package. It lets us print text.",
+     "subtitle": "Next, we import the standard formatting package. It lets us print text."
+    },
+    {
+     "id": "01-core.hello.c4",
+     "text": "The main function is the entry point. It takes nothing and returns nothing.",
+     "subtitle": "The main function is the entry point. It takes nothing and returns nothing."
+    },
+    {
+     "id": "01-core.hello.c5",
+     "text": "The runtime sets itself up first, and only then calls main.",
+     "subtitle": "The runtime sets itself up first, and only then calls main."
+    },
+    {
+     "id": "01-core.hello.c6",
+     "text": "Inside, we call a print function from that package.",
+     "subtitle": "Inside, we call a print function from that package."
+    },
+    {
+     "id": "01-core.hello.c7",
+     "text": "It writes our message to the terminal, followed by a new line.",
+     "subtitle": "It writes our message to the terminal, followed by a new line."
+    },
+    {
+     "id": "01-core.hello.c8",
+     "text": "When main returns, the program ends with exit code zero, which means success.",
+     "subtitle": "When main returns, the program ends with exit code zero, which means success."
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "01-core.imports",
+   "title": "Imports must be explicit",
+   "phaseTag": "TRAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.imports.c0",
+     "text": "Go never imports a package behind your back.",
+     "subtitle": "Go never imports a package behind your back."
+    },
+    {
+     "id": "01-core.imports.c1",
+     "text": "Remove the import, keep the call, and the build stops.",
+     "subtitle": "Remove the import, keep the call, and the build stops."
+    },
+    {
+     "id": "01-core.imports.c2",
+     "text": "The reverse is also an error. Import a package and never use it.",
+     "subtitle": "The reverse is also an error. Import a package and never use it."
+    },
+    {
+     "id": "01-core.imports.c3",
+     "text": "The compiler rejects that too. It is not a warning.",
+     "subtitle": "The compiler rejects that too. It is not a warning."
+    },
+    {
+     "id": "01-core.imports.c4",
+     "text": "The same strictness applies to unused local variables.",
+     "subtitle": "The same strictness applies to unused local variables."
+    },
+    {
+     "id": "01-core.imports.c5",
+     "text": "It feels picky at first, but it keeps every file's dependencies honest.",
+     "subtitle": "It feels picky at first, but it keeps every file's dependencies honest."
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "01-core.predict-types",
+   "title": "Predict: adding two values",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.predict-types.c0",
+     "text": "Time to predict. Look at these three lines.",
+     "subtitle": "Time to predict. Look at these three lines."
+    },
+    {
+     "id": "01-core.predict-types.c1",
+     "text": "The first holds the number three. The second holds the text items.",
+     "subtitle": "The first holds the number three. The second holds the text items."
+    },
+    {
+     "id": "01-core.predict-types.c2",
+     "text": "The third adds them together. Does this compile, and if so, what prints?",
+     "subtitle": "The third adds them together. Does this compile, and if so, what prints?"
+    },
+    {
+     "id": "01-core.predict-types.c3",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "01-core.predict-types.c4",
+     "text": "It does not compile. Go will not add an integer and a string.",
+     "subtitle": "It does not compile. Go will not add an integer and a string."
+    },
+    {
+     "id": "01-core.predict-types.c5",
+     "text": "Static typing works like airport security. The problem is caught at the gate.",
+     "subtitle": "Static typing works like airport security. The problem is caught at the gate."
+    },
+    {
+     "id": "01-core.predict-types.c6",
+     "text": "A mistake found now costs seconds. The same mistake in production costs far more.",
+     "subtitle": "A mistake found now costs seconds. The same mistake in production costs far more."
+    },
+    {
+     "id": "01-core.predict-types.c7",
+     "text": "To join them, say exactly what you want. Here we format both into one string.",
+     "subtitle": "To join them, say exactly what you want. Here we format both into one string."
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "01-core.runbuild",
+   "title": "go run versus go build",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.runbuild.c0",
+     "text": "There are two everyday ways to use the compiler.",
+     "subtitle": "There are two everyday ways to use the compiler."
+    },
+    {
+     "id": "01-core.runbuild.c1",
+     "text": "The go run command is a rehearsal. It compiles your code and runs it right away.",
+     "subtitle": "The go run command is a rehearsal. It compiles your code and runs it right away."
+    },
+    {
+     "id": "01-core.runbuild.c2",
+     "text": "Nothing new is left in your folder.",
+     "subtitle": "Nothing new is left in your folder."
+    },
+    {
+     "id": "01-core.runbuild.c3",
+     "text": "That makes it perfect for quick experiments.",
+     "subtitle": "That makes it perfect for quick experiments."
+    },
+    {
+     "id": "01-core.runbuild.c4",
+     "text": "The go build command is the recorded album. It writes a binary file that stays.",
+     "subtitle": "The go build command is the recorded album. It writes a binary file that stays."
+    },
+    {
+     "id": "01-core.runbuild.c5",
+     "text": "You can run that file again, without compiling and without Go installed.",
+     "subtitle": "You can run that file again, without compiling and without Go installed."
+    },
+    {
+     "id": "01-core.runbuild.c6",
+     "text": "The other machine only needs the same operating system and architecture.",
+     "subtitle": "The other machine only needs the same operating system and architecture."
+    },
+    {
+     "id": "01-core.runbuild.c7",
+     "text": "Both use the same compiler. Rehearse while learning, and build when you ship.",
+     "subtitle": "Both use the same compiler. Rehearse while learning, and build when you ship."
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "01-core.gc",
+   "title": "Memory cleans itself up",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.gc.c0",
+     "text": "In C, you free memory by hand. In Go, a garbage collector does that for you.",
+     "subtitle": "In C, you free memory by hand. In Go, a garbage collector does that for you."
+    },
+    {
+     "id": "01-core.gc.c1",
+     "text": "Picture a library. As long as someone holds a book, it stays out.",
+     "subtitle": "Picture a library. As long as someone holds a book, it stays out."
+    },
+    {
+     "id": "01-core.gc.c2",
+     "text": "When nobody refers to an object anymore, it becomes eligible for cleanup.",
+     "subtitle": "When nobody refers to an object anymore, it becomes eligible for cleanup."
+    },
+    {
+     "id": "01-core.gc.c3",
+     "text": "Later, the collector reclaims that memory. You never call free.",
+     "subtitle": "Later, the collector reclaims that memory. You never call free."
+    },
+    {
+     "id": "01-core.gc.c4",
+     "text": "This removes a whole family of bugs, like freeing the same memory twice.",
+     "subtitle": "This removes a whole family of bugs, like freeing the same memory twice."
+    },
+    {
+     "id": "01-core.gc.c5",
+     "text": "Most of this work overlaps with your program, which keeps pauses short.",
+     "subtitle": "Most of this work overlaps with your program, which keeps pauses short."
+    },
+    {
+     "id": "01-core.gc.c6",
+     "text": "Memory still has a cost. For now, just write code and let the runtime clean up.",
+     "subtitle": "Memory still has a cost. For now, just write code and let the runtime clean up."
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "01-core.goroutines",
+   "title": "Goroutines: many tasks, few threads",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.goroutines.c0",
+     "text": "Go makes concurrent work cheap. Put the word go before a call, and it runs concurrently.",
+     "subtitle": "Go makes concurrent work cheap. Put the word go before a call, and it runs concurrently."
+    },
+    {
+     "id": "01-core.goroutines.c1",
+     "text": "That lightweight unit of work is called a goroutine.",
+     "subtitle": "That lightweight unit of work is called a goroutine."
+    },
+    {
+     "id": "01-core.goroutines.c2",
+     "text": "Think of a restaurant. There are many tables, but only a few waiters.",
+     "subtitle": "Think of a restaurant. There are many tables, but only a few waiters."
+    },
+    {
+     "id": "01-core.goroutines.c3",
+     "text": "The Go scheduler moves goroutines across a small pool of operating system threads.",
+     "subtitle": "The Go scheduler moves goroutines across a small pool of operating system threads."
+    },
+    {
+     "id": "01-core.goroutines.c4",
+     "text": "So one goroutine is not one thread. You can have thousands of them.",
+     "subtitle": "So one goroutine is not one thread. You can have thousands of them."
+    },
+    {
+     "id": "01-core.goroutines.c5",
+     "text": "Each one starts with a very small stack, which grows only when needed.",
+     "subtitle": "Each one starts with a very small stack, which grows only when needed."
+    },
+    {
+     "id": "01-core.goroutines.c6",
+     "text": "Concurrency means juggling tasks. Parallelism means doing them at the same instant.",
+     "subtitle": "Concurrency means juggling tasks. Parallelism means doing them at the same instant."
+    },
+    {
+     "id": "01-core.goroutines.c7",
+     "text": "One waiter switching between tables is concurrent. Several waiters serving together are parallel.",
+     "subtitle": "One waiter switching between tables is concurrent. Several waiters serving together are parallel."
+    },
+    {
+     "id": "01-core.goroutines.c8",
+     "text": "Channels and safe sharing come later in the course.",
+     "subtitle": "Channels and safe sharing come later in the course."
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "01-core.predict-go",
+   "title": "Predict: two print calls",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.predict-go.c0",
+     "text": "Here is another prediction. The first print runs in a new goroutine.",
+     "subtitle": "Here is another prediction. The first print runs in a new goroutine."
+    },
+    {
+     "id": "01-core.predict-go.c1",
+     "text": "The second print runs in main, and then main ends.",
+     "subtitle": "The second print runs in main, and then main ends."
+    },
+    {
+     "id": "01-core.predict-go.c2",
+     "text": "Is the receipt message guaranteed to appear?",
+     "subtitle": "Is the receipt message guaranteed to appear?"
+    },
+    {
+     "id": "01-core.predict-go.c3",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "01-core.predict-go.c4",
+     "text": "No. Starting a goroutine does not wait for it.",
+     "subtitle": "No. Starting a goroutine does not wait for it."
+    },
+    {
+     "id": "01-core.predict-go.c5",
+     "text": "When main returns, the whole program exits.",
+     "subtitle": "When main returns, the whole program exits."
+    },
+    {
+     "id": "01-core.predict-go.c6",
+     "text": "It is like the owner locking the shop. Everyone inside stops working.",
+     "subtitle": "It is like the owner locking the shop. Everyone inside stops working."
+    },
+    {
+     "id": "01-core.predict-go.c7",
+     "text": "Sometimes the message may slip through. Without coordination, nothing is promised.",
+     "subtitle": "Sometimes the message may slip through. Without coordination, nothing is promised."
+    },
+    {
+     "id": "01-core.predict-go.c8",
+     "text": "Later you will learn proper tools for waiting until the work is done.",
+     "subtitle": "Later you will learn proper tools for waiting until the work is done."
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "01-core.seeds",
+   "title": "Three ideas you will meet again",
+   "phaseTag": "ROADMAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.seeds.c0",
+     "text": "Before we finish, here are three ideas that keep coming back.",
+     "subtitle": "Before we finish, here are three ideas that keep coming back."
+    },
+    {
+     "id": "01-core.seeds.c1",
+     "text": "One: every variable starts with a zero value. An unset integer is zero.",
+     "subtitle": "One: every variable starts with a zero value. An unset integer is zero."
+    },
+    {
+     "id": "01-core.seeds.c2",
+     "text": "Two: a capital first letter exports a name to other packages.",
+     "subtitle": "Two: a capital first letter exports a name to other packages."
+    },
+    {
+     "id": "01-core.seeds.c3",
+     "text": "That is why the print function starts with a capital P.",
+     "subtitle": "That is why the print function starts with a capital P."
+    },
+    {
+     "id": "01-core.seeds.c4",
+     "text": "Three: Go reports ordinary failure as an error value that you check.",
+     "subtitle": "Three: Go reports ordinary failure as an error value that you check."
+    },
+    {
+     "id": "01-core.seeds.c5",
+     "text": "If nothing went wrong, that error is nil.",
+     "subtitle": "If nothing went wrong, that error is nil."
+    },
+    {
+     "id": "01-core.seeds.c6",
+     "text": "Here the count is five: four letters plus the newline.",
+     "subtitle": "Here the count is five: four letters plus the newline."
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "01-core.parts",
+   "title": "Building blocks, not family trees",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.parts.c0",
+     "text": "If you come from Java, one thing will feel missing.",
+     "subtitle": "If you come from Java, one thing will feel missing."
+    },
+    {
+     "id": "01-core.parts.c1",
+     "text": "Go has no classes and no inheritance between types.",
+     "subtitle": "Go has no classes and no inheritance between types."
+    },
+    {
+     "id": "01-core.parts.c2",
+     "text": "Instead, you describe data with structs and behavior with functions.",
+     "subtitle": "Instead, you describe data with structs and behavior with functions."
+    },
+    {
+     "id": "01-core.parts.c3",
+     "text": "Larger things are assembled from smaller parts.",
+     "subtitle": "Larger things are assembled from smaller parts."
+    },
+    {
+     "id": "01-core.parts.c4",
+     "text": "Shared behavior is described by small interfaces, which types satisfy automatically.",
+     "subtitle": "Shared behavior is described by small interfaces, which types satisfy automatically."
+    },
+    {
+     "id": "01-core.parts.c5",
+     "text": "You will build your first example in lesson five.",
+     "subtitle": "You will build your first example in lesson five."
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "01-core.recap",
+   "title": "Lesson recap",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "01-core.recap.c0",
+     "text": "Let us lock in the first lesson.",
+     "subtitle": "Let us lock in the first lesson."
+    },
+    {
+     "id": "01-core.recap.c1",
+     "text": "Go compiles to one binary, and checks types before the program runs.",
+     "subtitle": "Go compiles to one binary, and checks types before the program runs."
+    },
+    {
+     "id": "01-core.recap.c2",
+     "text": "A program starts in package main, in the main function.",
+     "subtitle": "A program starts in package main, in the main function."
+    },
+    {
+     "id": "01-core.recap.c3",
+     "text": "Avoid unused imports, and do not expect main to wait for goroutines.",
+     "subtitle": "Avoid unused imports, and do not expect main to wait for goroutines."
+    },
+    {
+     "id": "01-core.recap.c4",
+     "text": "Also, do not treat a goroutine as an operating system thread.",
+     "subtitle": "Also, do not treat a goroutine as an operating system thread."
+    },
+    {
+     "id": "01-core.recap.c5",
+     "text": "Safe to postpone: history, formatting, cross-compiling, and where Go fits best.",
+     "subtitle": "Safe to postpone: history, formatting, cross-compiling, and where Go fits best."
+    },
+    {
+     "id": "01-core.recap.c6",
+     "text": "Next, we turn a single file into a real project.",
+     "subtitle": "Next, we turn a single file into a real project."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "lesson": "01.06",
+ "lessonContext": "Controlling Program Flow",
+ "moduleLabel": "BASIC / MODULE.01 · 06 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "16-deep",
+ "part": "deep",
+ "accent": "#70B7E8",
+ "lessonNumber": 6,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "16-deep.more-flow",
+   "title": "Less common flow tools",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "16-deep.more-flow.c0",
+     "text": "For a loop that must run at least once, check the condition at the bottom.",
+     "subtitle": "For a loop that must run at least once, check the condition at the bottom."
+    },
+    {
+     "id": "16-deep.more-flow.c1",
+     "text": "The fallthrough keyword runs the next case body without checking it.",
+     "subtitle": "The fallthrough keyword runs the next case body without checking it."
+    },
+    {
+     "id": "16-deep.more-flow.c2",
+     "text": "It has to be the final statement of its case.",
+     "subtitle": "It has to be the final statement of its case."
+    },
+    {
+     "id": "16-deep.more-flow.c3",
+     "text": "It is rarely needed. Listing several values in one case is usually clearer.",
+     "subtitle": "It is rarely needed. Listing several values in one case is usually clearer."
+    },
+    {
+     "id": "16-deep.more-flow.c4",
+     "text": "The compiler will not warn you about endless loops or ignored errors. Reviews and tests must.",
+     "subtitle": "The compiler will not warn you about endless loops or ignored errors. Reviews and tests must."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "16-deep.machine",
+   "title": "A tiny state machine",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "16-deep.machine.c0",
+     "text": "A loop around a switch makes a simple state machine.",
+     "subtitle": "A loop around a switch makes a simple state machine."
+    },
+    {
+     "id": "16-deep.machine.c1",
+     "text": "The loop drives progress, and the switch decides the next state.",
+     "subtitle": "The loop drives progress, and the switch decides the next state."
+    },
+    {
+     "id": "16-deep.machine.c2",
+     "text": "Once the order ships, the loop condition ends it.",
+     "subtitle": "Once the order ships, the loop condition ends it."
+    },
+    {
+     "id": "16-deep.machine.c3",
+     "text": "When the states multiply, a map of handler functions often scales better.",
+     "subtitle": "When the states multiply, a map of handler functions often scales better."
+    },
+    {
+     "id": "16-deep.machine.c4",
+     "text": "Two last details on panics. Panicking with nil still panics in modern Go.",
+     "subtitle": "Two last details on panics. Panicking with nil still panics in modern Go."
+    },
+    {
+     "id": "16-deep.machine.c5",
+     "text": "And recovering too eagerly can hide real bugs, so log what you catch.",
+     "subtitle": "And recovering too eagerly can hide real bugs, so log what you catch."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "16-deep.habits",
+   "title": "Habits from other languages",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "16-deep.habits.c0",
+     "text": "If you come from another language, here is a quick translation.",
+     "subtitle": "If you come from another language, here is a quick translation."
+    },
+    {
+     "id": "16-deep.habits.c1",
+     "text": "A while loop becomes a for with just a condition.",
+     "subtitle": "A while loop becomes a for with just a condition."
+    },
+    {
+     "id": "16-deep.habits.c2",
+     "text": "A for-each loop becomes range.",
+     "subtitle": "A for-each loop becomes range."
+    },
+    {
+     "id": "16-deep.habits.c3",
+     "text": "There is no ternary operator. Use a plain if.",
+     "subtitle": "There is no ternary operator. Use a plain if."
+    },
+    {
+     "id": "16-deep.habits.c4",
+     "text": "Try and catch become an error result and a guard.",
+     "subtitle": "Try and catch become an error result and a guard."
+    },
+    {
+     "id": "16-deep.habits.c5",
+     "text": "Keep each case body short by moving longer work into functions.",
+     "subtitle": "Keep each case body short by moving longer work into functions."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "16-deep.scope2",
+   "title": "Loop variables and shadowing",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "16-deep.scope2.c0",
+     "text": "Watch out for shadowing. A short declaration inside a block creates a new variable.",
+     "subtitle": "Watch out for shadowing. A short declaration inside a block creates a new variable."
+    },
+    {
+     "id": "16-deep.scope2.c1",
+     "text": "The outer total never changes.",
+     "subtitle": "The outer total never changes."
+    },
+    {
+     "id": "16-deep.scope2.c2",
+     "text": "Since Go 1.22, each loop iteration also gets its own variable.",
+     "subtitle": "Since Go 1.22, each loop iteration also gets its own variable."
+    },
+    {
+     "id": "16-deep.scope2.c3",
+     "text": "So closures created in the loop each remember their own value.",
+     "subtitle": "So closures created in the loop each remember their own value."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "16-deep.review",
+   "title": "Four questions for any review",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "16-deep.review.c0",
+     "text": "When reviewing control flow, ask four questions.",
+     "subtitle": "When reviewing control flow, ask four questions."
+    },
+    {
+     "id": "16-deep.review.c1",
+     "text": "Is any error being dropped along the way?",
+     "subtitle": "Is any error being dropped along the way?"
+    },
+    {
+     "id": "16-deep.review.c2",
+     "text": "Would a switch be clearer than this chain of conditions?",
+     "subtitle": "Would a switch be clearer than this chain of conditions?"
+    },
+    {
+     "id": "16-deep.review.c3",
+     "text": "Is it obvious how every loop ends?",
+     "subtitle": "Is it obvious how every loop ends?"
+    },
+    {
+     "id": "16-deep.review.c4",
+     "text": "And is a panic standing where an error belongs?",
+     "subtitle": "And is a panic standing where an error belongs?"
+    }
+   ]
+  }
+ ]
+}

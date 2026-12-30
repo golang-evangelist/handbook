@@ -1,0 +1,38 @@
+{
+ "lesson": "01",
+ "lessonContext": "Deep Dive",
+ "moduleLabel": "BASIC / MODULE.01",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "10-deep",
+ "part": "deep",
+ "accent": "#38BDF8",
+ "lessonNumber": 0,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "10-deep.divider",
+   "title": "Deep dive: the remaining material",
+   "phaseTag": "LESSON DIVIDER",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "10-deep.divider.c0",
+     "text": "Welcome to the deep dive.",
+     "subtitle": "Welcome to the deep dive."
+    },
+    {
+     "id": "10-deep.divider.c1",
+     "text": "We will revisit all six lessons and fill in what we postponed.",
+     "subtitle": "We will revisit all six lessons and fill in what we postponed."
+    },
+    {
+     "id": "10-deep.divider.c2",
+     "text": "Treat this part as a reference. Jump to any lesson using the chapters.",
+     "subtitle": "Treat this part as a reference. Jump to any lesson using the chapters."
+    }
+   ]
+  }
+ ]
+}

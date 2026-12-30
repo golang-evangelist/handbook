@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>GoPath 01.04 — Working with Collections</title>
+<style id="bundled-fonts">
+  /* Bundled fonts (loaded locally so the layout is identical on every computer). */
+  /* Match system-installed fonts: no automatic optical sizing (as when Inter is installed on the OS). */
+  * { font-optical-sizing: none; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter-Italic-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+  @font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Italic-Variable.ttf") format("truetype"); font-weight: 100 800; font-style: italic; }
+  @font-face { font-family: "Fira Code"; src: url("fonts/FiraCode-Variable.ttf") format("truetype"); font-weight: 300 700; font-style: normal; }
+  @font-face { font-family: "DejaVu Sans"; src: url("fonts/DejaVuSans.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "DejaVu Sans"; src: url("fonts/DejaVuSans-Bold.ttf") format("truetype"); font-weight: 700 900; font-style: normal; }
+  @font-face { font-family: "DejaVu Sans Mono"; src: url("fonts/DejaVuSansMono.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "DejaVu Sans Mono"; src: url("fonts/DejaVuSansMono-Bold.ttf") format("truetype"); font-weight: 700 900; font-style: normal; }
+  @font-face { font-family: "GoPath Mono Fallback"; src: url("fonts/DejaVuSansMono.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "GoPath Mono Fallback"; src: url("fonts/DejaVuSansMono-Bold.ttf") format("truetype"); font-weight: 700 900; font-style: normal; }
+</style>
+<style>
+  :root {
+    --bg: #0B1220;
+    --bg-light: #101B2E;
+    --bg-deep: #080E1A;
+    --surface: #121D2D;
+    --surface-2: #1A2A40;
+    --text: #EDF4FF;
+    --muted: #A3B4CA;
+    --border: #2B3D55;
+    --code-hl: #67E8F9;
+    --module-accent: #38BDF8;
+    --accent: #32C7B0;
+    --accent-soft: rgba(50, 199, 176, 0.14);
+    --accent-border: rgba(50, 199, 176, 0.48);
+    --coral: #FF6B6B;
+    --coral-soft: rgba(255, 107, 107, 0.14);
+    --amber: #F59E0B;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --emerald: #22C55E;
+    --emerald-soft: rgba(34, 197, 94, 0.14);
+    --violet: #A78BFA;
+    --violet-soft: rgba(167, 139, 250, 0.14);
+    --yellow: #FFD700;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "DejaVu Sans", "Liberation Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px; height: 1080px;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(50, 199, 176, 0.08), transparent 44%),
+      radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.06), transparent 45%),
+      radial-gradient(ellipse at 50% 40%, var(--bg-light) 0%, var(--bg) 62%, var(--bg-deep) 100%);
+    overflow: hidden;
+  }
+
+  #stage::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(163, 180, 202, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  /* Persistent Top-Right Brand Lockup */
+  #brand-lockup {
+    position: absolute;
+    top: 34px; right: 56px;
+    display: flex; align-items: center; gap: 18px;
+    z-index: 40;
+  }
+
+  .lesson-dots {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(18, 29, 45, 0.72);
+    border: 1px solid rgba(50, 199, 176, 0.25);
+  }
+  .lesson-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(50, 199, 176, 0.45);
+    background: rgba(50, 199, 176, 0.10);
+  }
+  .lesson-dot.active {
+    width: 12px; height: 12px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(50, 199, 176, 0.85), 0 0 4px #32C7B0;
+  }
+
+  .brand-handle {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    text-shadow: 0 0 14px rgba(50, 199, 176, 0.25);
+  }
+
+  .brand-logo-wrap {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 2.5px solid var(--accent);
+    overflow: hidden;
+    background: #0F172A;
+    box-shadow: 0 0 12px rgba(50, 199, 176, 0.35);
+    flex-shrink: 0;
+  }
+  .brand-logo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Slide Header (Scenes 1..12) */
+  #slide-header {
+    position: absolute;
+    top: 32px; left: 64px; right: 560px;
+    z-index: 30;
+    transition: none;
+  }
+  .header-pills {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .lesson-pill {
+    display: inline-flex; align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 14px 3px 4px;
+    font-size: 18px; font-weight: 600; color: var(--muted);
+    gap: 10px;
+  }
+  .lesson-pill .num {
+    background: var(--accent);
+    color: #06131A;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+  .phase-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 16px; font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    background: rgba(50, 199, 176, 0.10);
+  }
+  .phase-tag.vital {
+    border-color: var(--accent);
+    background: rgba(50, 199, 176, 0.18);
+    color: #67F5DF;
+    box-shadow: 0 0 12px rgba(50, 199, 176, 0.25);
+  }
+  .phase-tag.predict {
+    border-color: var(--amber);
+    color: #FCD34D;
+    background: rgba(245, 158, 11, 0.14);
+  }
+  .phase-tag.recap {
+    border-color: var(--module-accent);
+    color: #7DD3FC;
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .slide-title {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .title-underline {
+    width: 78px; height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), rgba(50, 199, 176, 0.15));
+    margin-top: 10px;
+  }
+
+  /* Scene Containers */
+  #scene-layer {
+    position: absolute; inset: 0;
+    z-index: 10;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+   .scene-body {
+    position: absolute;
+    top: 162px; left: 64px; right: 64px; bottom: 172px;
+  }
+
+  /* Cards & Code */
+  .card {
+    background: rgba(18, 29, 45, 0.90);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+  .card.accent-border { border-color: var(--accent-border); }
+  .card.coral-border { border-color: rgba(255, 107, 107, 0.55); background: rgba(38, 20, 30, 0.85); }
+  .card.amber-border { border-color: rgba(245, 158, 11, 0.55); }
+  .card.emerald-border { border-color: rgba(34, 197, 94, 0.55); }
+
+  .code-panel {
+    background: #0D1626;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .code-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 18px;
+    background: #132036;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  .code-dots { display: flex; gap: 7px; }
+  .code-dots span { width: 10px; height: 10px; border-radius: 50%; background: #2B3D55; }
+  .code-dots span:nth-child(1) { background: #EF4444; opacity: 0.75; }
+  .code-dots span:nth-child(2) { background: #F59E0B; opacity: 0.75; }
+  .code-dots span:nth-child(3) { background: #22C55E; opacity: 0.75; }
+
+  .code-lines {
+    padding: 18px 0;
+    font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
+    font-size: 30px;
+    line-height: 1.55;
+  }
+  .code-line {
+    display: flex; align-items: baseline;
+    padding: 3px 22px;
+    border-left: 3.5px solid transparent;
+    transition: none;
+  }
+  .code-line .ln {
+    width: 34px; flex-shrink: 0;
+    color: #8FA6C4; font-size: 20px; user-select: none;
+  }
+  .code-line.dim { opacity: 0.82; }
+  .code-line.active {
+    background: rgba(50, 199, 176, 0.13);
+    border-left-color: var(--accent);
+    opacity: 1;
+  }
+  .code-line.active-coral {
+    background: rgba(255, 107, 107, 0.15);
+    border-left-color: var(--coral);
+    opacity: 1;
+  }
+  .code-line.active-amber {
+    background: rgba(245, 158, 11, 0.15);
+    border-left-color: var(--amber);
+    opacity: 1;
+  }
+  .kw { color: #C084FC; font-weight: 700; }
+  .ty { color: #38BDF8; }
+  .fn { color: #67E8F9; }
+  .str { color: #86EFAC; }
+  .num { color: #FBBF24; }
+  .cm { color: #B8C7DA; font-style: italic; }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 28px;
+    height: 100%;
+    align-items: stretch;
+  }
+  .split-wide-right {
+    display: grid;
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+    gap: 28px;
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .diagram-panel {
+    background: rgba(18, 29, 45, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    height: 750px;
+    max-height: 750px;
+    min-height: 0;
+  }
+  .diagram-panel > svg {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .panel-label {
+    font-size: 19px; font-weight: 800; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+   .callout {
+    margin-top: 16px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: rgba(26, 42, 64, 0.92);
+    border: 1px solid var(--accent-border);
+    font-size: 25px; font-weight: 600; color: var(--text);
+    line-height: 1.4;
+  }
+  .callout strong { color: var(--accent); }
+  .callout.coral { border-color: rgba(255, 107, 107, 0.6); background: rgba(58, 20, 30, 0.85); }
+  .callout.coral strong { color: var(--coral); }
+  .callout.amber { border-color: rgba(245, 158, 11, 0.6); background: rgba(56, 38, 14, 0.85); }
+  .callout.amber strong { color: #FCD34D; }
+
+  .terminal-box {
+    margin-top: 16px;
+    background: #070C16;
+    border: 1.5px solid var(--coral);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 21px;
+  }
+  .terminal-box .term-lbl {
+    font-size: 16px; font-weight: 800; letter-spacing: 0.08em;
+    color: var(--coral); text-transform: uppercase; margin-bottom: 6px;
+  }
+
+  /* Countdown Widget */
+  .countdown-widget {
+    position: absolute;
+    right: 26px; bottom: 22px;
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(11, 18, 32, 0.94);
+    border: 1.5px solid var(--amber);
+    border-radius: 999px;
+    padding: 10px 22px 10px 12px;
+    box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);
+    z-index: 25;
+  }
+  .countdown-widget .cd-text {
+    font-size: 18px; font-weight: 800; color: #FCD34D; letter-spacing: 0.04em;
+  }
+
+  /* Subtitles */
+  #subtitle-wrap {
+    position: absolute;
+    left: 110px; right: 110px;
+    bottom: 40px;
+    min-height: 82px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    z-index: 50;
+    pointer-events: none;
+  }
+  #subtitle-text {
+    font-size: 33px;
+    font-weight: 800;
+    line-height: 1.28;
+    color: var(--yellow);
+    -webkit-text-stroke: 1.6px #060A12;
+    paint-order: stroke fill;
+    text-shadow:
+      0 3px 0 #050911,
+      0 0 14px rgba(0, 0, 0, 0.95),
+      2px 2px 6px rgba(0, 0, 0, 0.95),
+      -2px -2px 6px rgba(0, 0, 0, 0.95);
+    max-width: 1620px;
+  }
+
+  /* Bottom Progress Bar */
+  #progress-track {
+    position: absolute;
+    left: 0; right: 0; bottom: 0; height: 5px;
+    background: rgba(43, 61, 85, 0.55);
+    z-index: 60;
+  }
+  #progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #32C7B0, #67E8F9);
+  }
+
+  /* Scene 0 Divider */
+  .divider-wrap {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding-bottom: 60px;
+    text-align: center;
+  }
+  .divider-eyebrow {
+    font-size: 19px; font-weight: 800; letter-spacing: 0.22em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .divider-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 30px;
+    border-radius: 999px;
+    background: rgba(50, 199, 176, 0.16);
+    border: 2px solid var(--accent);
+    color: #67F5DF;
+    font-size: 32px; font-weight: 900; letter-spacing: 0.06em;
+    margin-bottom: 22px;
+    box-shadow: 0 0 30px rgba(50, 199, 176, 0.25);
+  }
+  .divider-title {
+    font-size: 76px; font-weight: 900; letter-spacing: -0.03em;
+    color: var(--text); margin-bottom: 18px;
+  }
+  .divider-sub {
+    font-size: 28px; font-weight: 500; color: var(--muted);
+    max-width: 1100px; margin-bottom: 38px;
+  }
+  .divider-pills {
+    display: flex; gap: 18px;
+  }
+  .divider-pill {
+    padding: 10px 22px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 20px; font-weight: 700; color: var(--text);
+  }
+  .divider-pill span { color: var(--accent); margin-right: 8px; }
+
+  /* Scene 1 Roadmap Grid */
+  .roadmap-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 24px; height: 590px;
+  }
+  .rm-card {
+    background: rgba(18, 29, 45, 0.90);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 30px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .rm-card.highlight { border-color: var(--accent); background: rgba(20, 40, 56, 0.92); }
+  .rm-top { display: flex; align-items: center; justify-content: space-between; }
+  .rm-name { font-size: 32px; font-weight: 800; color: var(--text); }
+  .rm-type {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 22px; font-weight: 700;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--surface-2); color: var(--code-hl); border: 1px solid var(--border);
+  }
+  .rm-metaphor { font-size: 26px; font-weight: 700; color: var(--accent); margin-top: 10px; }
+  .rm-desc { font-size: 24px; color: var(--muted); line-height: 1.45; margin-top: 8px; }
+  .rm-badge-row { display: flex; gap: 10px; margin-top: 14px; }
+  .mini-pill {
+    font-size: 18px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    background: rgba(50, 199, 176, 0.14); color: var(--accent); border: 1px solid rgba(50, 199, 176, 0.4);
+  }
+  .mini-pill.amber { background: var(--amber-soft); color: #FCD34D; border-color: rgba(245, 158, 11, 0.45); }
+  .mini-pill.coral { background: var(--coral-soft); color: #FCA5A5; border-color: rgba(255, 107, 107, 0.45); }
+  .mini-pill.blue { background: rgba(56, 189, 248, 0.14); color: #7DD3FC; border-color: rgba(56, 189, 248, 0.45); }
+
+  /* Scene 6 Three Isolation Tools */
+  .tools-stack {
+    display: flex; flex-direction: column; gap: 22px; height: 100%;
+  }
+  .tool-row {
+    flex: 1;
+    display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 24px; align-items: center;
+    background: rgba(18, 29, 45, 0.90);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 28px;
+  }
+  .tool-row.active-card { border-color: var(--accent); box-shadow: 0 0 20px rgba(50, 199, 176, 0.12); }
+  .tool-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: #06131A; font-weight: 900; font-size: 18px;
+    margin-right: 12px;
+  }
+  .tool-title { font-size: 30px; font-weight: 800; color: var(--text); display: flex; align-items: center; margin-bottom: 10px; }
+  .tool-code {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 26px; line-height: 1.48;
+    background: #0D1626; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; color: var(--code-hl);
+  }
+  .tool-note { font-size: 25px; color: var(--muted); line-height: 1.45; }
+  .tool-note strong { color: var(--accent); }
+
+  /* Scene 8 Three Rules */
+  .rules-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px; flex: 1; min-height: 0;
+  }
+  .rule-col {
+    background: rgba(18, 29, 45, 0.90);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 26px;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .rule-col .rule-item, .rule-col .rule-code { margin-bottom: 0; }
+  .rule-col .rule-item { padding: 16px 18px; }
+  .rule-col .rule-code { padding: 16px 18px; }
+  .rule-col.active-card { border-color: var(--accent); }
+  .rule-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .rule-title { font-size: 31px; font-weight: 800; color: var(--text); }
+  .rule-code {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 25px; line-height: 1.55;
+    background: #0D1626; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 15px; margin-bottom: 12px;
+  }
+  .rule-item {
+    padding: 11px 14px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 26px; color: var(--text); margin-bottom: 10px; line-height: 1.4;
+  }
+  .rule-item.ok { border-color: rgba(34, 197, 94, 0.5); background: rgba(20, 48, 36, 0.65); }
+  .rule-item.bad { border-color: rgba(255, 107, 107, 0.5); background: rgba(54, 22, 30, 0.65); }
+
+  /* Scene 11 Set + Decision Table */
+  .set-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(20, 38, 54, 0.92);
+    border: 1.5px solid var(--accent-border);
+    border-radius: 14px;
+    padding: 18px 28px;
+    margin-bottom: 24px;
+  }
+  .dec-table {
+    width: 100%; border-collapse: separate; border-spacing: 0 18px;
+  }
+  .dec-table th {
+    text-align: left; font-size: 19px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); padding: 6px 20px;
+  }
+  .dec-table td {
+    background: rgba(18, 29, 45, 0.92);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 22px;
+    font-size: 29px;
+  }
+  .dec-table td:first-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; font-weight: 700; color: var(--text); }
+  .dec-table td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; color: var(--muted); }
+  .dec-table tr.row-hl td { background: rgba(22, 44, 62, 0.96); border-color: var(--accent); }
+  .dec-mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-weight: 800; color: var(--accent); font-size: 28px; }
+
+  /* Scene 12 Recap */
+  .recap-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px; height: 625px;
+  }
+  .recap-col {
+    background: rgba(18, 29, 45, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 26px;
+    display: flex; flex-direction: column;
+  }
+  .recap-col.col-vital { border-top: 5px solid var(--accent); }
+  .recap-col.col-trap { border-top: 5px solid var(--coral); }
+  .recap-col.col-later { border-top: 5px solid var(--amber); }
+  .recap-col h3 { font-size: 30px; font-weight: 800; margin-bottom: 18px; }
+  .recap-col.col-vital h3 { color: var(--accent); }
+  .recap-col.col-trap h3 { color: var(--coral); }
+  .recap-col.col-later h3 { color: #FCD34D; }
+  .recap-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .recap-list li {
+    padding: 13px 16px; border-radius: 10px;
+    background: rgba(26, 42, 64, 0.78);
+    border: 1px solid var(--border);
+    font-size: 24px; line-height: 1.38; color: var(--text);
+  }
+  .next-banner {
+    margin-top: 22px;
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    padding: 16px 28px; border-radius: 14px;
+    background: rgba(50, 199, 176, 0.14);
+    border: 1.5px solid var(--accent);
+    font-size: 27px; font-weight: 800; color: var(--text);
+  }
+  .next-banner span { color: var(--accent); }
+
+  /* Animation utility */
+  .rev { opacity: 0; transform: translateY(12px) scale(0.985); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Persistent Top-Right Brand Lockup -->
+  <div id="brand-lockup">
+    <div class="lesson-dots" aria-label="Lesson 4 of 6">
+      <div class="lesson-dot"></div>
+      <div class="lesson-dot"></div>
+      <div class="lesson-dot"></div>
+      <div class="lesson-dot active"></div>
+      <div class="lesson-dot"></div>
+      <div class="lesson-dot"></div>
+    </div>
+    <div class="brand-handle">@go_evangelist</div>
+    <div class="brand-logo-wrap">
+      <img src="data:image/png;base64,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" alt="@go_evangelist logo" />
+    </div>
+  </div>
+
+  <!-- Slide Header (hidden on Scene 0 Divider) -->
+  <div id="slide-header" style="opacity:0">
+    <div class="header-pills">
+      <div class="lesson-pill"><span class="num">01.04</span><span>Working with Collections</span></div>
+      <div id="hdr-phase" class="phase-tag">ROADMAP</div>
+    </div>
+    <div id="hdr-title" class="slide-title">Four containers, four contracts</div>
+    <div class="title-underline"></div>
+  </div>
+
+  <!-- Scene Layer -->
+  <div id="scene-layer">
+    <div id="scene-0" class="scene">
+      <div class="divider-wrap">
+        <div class="divider-eyebrow">BASIC / MODULE.01 &nbsp;·&nbsp; LESSON 04 / 06</div>
+        <div class="divider-badge">01.04</div>
+        <div class="divider-title">Working with Collections</div>
+        <div class="divider-sub" id="s0-sub">Arrays, slices, maps, structs — and how Go shares memory.</div>
+        <div class="divider-pills" id="s0-pills">
+          <div class="divider-pill"><span>[N]T</span>Array</div>
+          <div class="divider-pill"><span>[]T</span>Slice</div>
+          <div class="divider-pill"><span>map[K]V</span>Map</div>
+          <div class="divider-pill"><span>struct{}</span>Struct</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 1: ROADMAP -->
+    <div id="scene-1" class="scene">
+      <div class="scene-body">
+        <div class="roadmap-grid">
+          <div class="rm-card rev" id="s1-c1">
+            <div>
+              <div class="rm-top"><div class="rm-name">Array</div><div class="rm-type">[3]int</div></div>
+              <div class="rm-metaphor">The Egg Carton</div>
+              <div class="rm-desc">Fixed length baked into its type. Assignment copies every single element in full.</div>
+            </div>
+            <div class="rm-badge-row"><span class="mini-pill blue">Value semantics</span><span class="mini-pill amber">Fixed size</span></div>
+          </div>
+          <div class="rm-card highlight rev" id="s1-c2">
+            <div>
+              <div class="rm-top"><div class="rm-name">Slice</div><div class="rm-type">[]int</div></div>
+              <div class="rm-metaphor">Window Over a Shared Shelf</div>
+              <div class="rm-desc">Tiny 3-field header (ptr, len, cap) viewing a backing array. Your daily Go workhorse.</div>
+            </div>
+            <div class="rm-badge-row"><span class="mini-pill">80/20 Default</span><span class="mini-pill coral">Shares backing array</span></div>
+          </div>
+          <div class="rm-card rev" id="s1-c3">
+            <div>
+              <div class="rm-top"><div class="rm-name">Map</div><div class="rm-type">map[K]V</div></div>
+              <div class="rm-metaphor">The Cloakroom</div>
+              <div class="rm-desc">Key-to-value lookup by hash. Fast O(1) access, zero-value is nil, random iteration order.</div>
+            </div>
+            <div class="rm-badge-row"><span class="mini-pill">Reference handle</span><span class="mini-pill amber">Must make() before write</span></div>
+          </div>
+          <div class="rm-card rev" id="s1-c4">
+            <div>
+              <div class="rm-top"><div class="rm-name">Struct</div><div class="rm-type">struct { ... }</div></div>
+              <div class="rm-metaphor">Form With Named Boxes</div>
+              <div class="rm-desc">Fixed set of named, typed fields for one cohesive record. Checked at compile time.</div>
+            </div>
+            <div class="rm-badge-row"><span class="mini-pill blue">Value copy (shallow!)</span><span class="mini-pill">Type-safe fields</span></div>
+          </div>
+        </div>
+        <div class="callout rev" id="s1-banner" style="margin-top:22px; text-align:center;">
+          <strong>Core Mental Model:</strong> Know what <strong>copies values</strong> vs. what <strong>shares memory</strong> — and subtle Go bugs vanish.
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 2: ARRAY -->
+    <div id="scene-2" class="scene">
+      <div class="scene-body split">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>array_copy.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s2-l1"><span class="ln">1</span><span>fixed := [<span class="num">3</span>]<span class="ty">int</span>{<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>}</span></div>
+              <div class="code-line" id="s2-l2"><span class="ln">2</span><span>copied := fixed <span class="cm">// full value copy!</span></span></div>
+              <div class="code-line" id="s2-l3"><span class="ln">3</span><span>copied[<span class="num">0</span>] = <span class="num">99</span></span></div>
+              <div class="code-line" id="s2-l4"><span class="ln">4</span><span>fmt.<span class="fn">Println</span>(fixed[<span class="num">0</span>], copied[<span class="num">0</span>])</span></div>
+              <div class="code-line" id="s2-l5"><span class="ln">5</span><span><span class="cm">// Output: 10  99</span></span></div>
+            </div>
+          </div>
+          <div class="callout amber rev" id="s2-type-note">
+            <strong>Length is part of the type:</strong> <code>[3]int</code> and <code>[4]int</code> are completely different, incompatible types.
+          </div>
+          <div class="callout rev" id="s2-summary">
+            Because arrays can't grow and copy every element on assignment, you'll use <strong>slices</strong> 95% of the time.
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label">MEMORY MODEL — EGG CARTON VALUE COPY</div>
+          <svg viewBox="0 0 880 610" width="100%" height="100%">
+            <defs>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#32C7B0"/>
+              </marker>
+            </defs>
+            <!-- fixed carton -->
+            <g id="s2-svg-fixed" opacity="0">
+              <text x="50" y="65" fill="#EDF4FF" font-size="29.5" font-weight="800">fixed</text>
+              <text x="140" y="65" fill="#38BDF8" font-size="24.5" font-family='GoPath Mono Fallback, monospace'>[3]int</text>
+              <rect x="40" y="84" width="790" height="122" rx="18" fill="#162438" stroke="#32C7B0" stroke-width="2.5"/>
+              <g transform="translate(70,104)">
+                <rect x="0" y="0" width="210" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+                <text x="16" y="24" fill="#A3B4CA" font-size="19" font-family='GoPath Mono Fallback, monospace'>[0]</text>
+                <text x="105" y="58" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>10</text>
+                <rect x="260" y="0" width="210" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+                <text x="276" y="24" fill="#A3B4CA" font-size="19" font-family='GoPath Mono Fallback, monospace'>[1]</text>
+                <text x="365" y="58" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>20</text>
+                <rect x="520" y="0" width="210" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+                <text x="536" y="24" fill="#A3B4CA" font-size="19" font-family='GoPath Mono Fallback, monospace'>[2]</text>
+                <text x="625" y="58" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>30</text>
+              </g>
+            </g>
+            <!-- copy arrows -->
+            <g id="s2-svg-arrow" opacity="0">
+              <path d="M 435 212 L 435 296" stroke="#32C7B0" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arr-teal)"/>
+              <rect x="462" y="232" width="275" height="38" rx="19" fill="rgba(50,199,176,0.16)" stroke="#32C7B0" stroke-width="1.5"/>
+              <text x="600" y="257" text-anchor="middle" fill="#67F5DF" font-size="21" font-weight="800">COPIES ENTIRE CARTON</text>
+            </g>
+            <!-- copied carton -->
+            <g id="s2-svg-copied" opacity="0">
+              <text x="50" y="348" fill="#EDF4FF" font-size="29.5" font-weight="800">copied</text>
+              <text x="155" y="348" fill="#38BDF8" font-size="24.5" font-family='GoPath Mono Fallback, monospace'>[3]int (independent)</text>
+              <rect x="40" y="366" width="790" height="122" rx="18" fill="#162438" stroke="#38BDF8" stroke-width="2.5"/>
+              <g transform="translate(70,386)">
+                <rect id="s2-c0-box" x="0" y="0" width="210" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+                <text x="16" y="24" fill="#A3B4CA" font-size="19" font-family='GoPath Mono Fallback, monospace'>[0]</text>
+                <text id="s2-c0-val" x="105" y="58" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>10</text>
+                <rect x="260" y="0" width="210" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+                <text x="276" y="24" fill="#A3B4CA" font-size="19" font-family='GoPath Mono Fallback, monospace'>[1]</text>
+                <text x="365" y="58" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>20</text>
+                <rect x="520" y="0" width="210" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+                <text x="536" y="24" fill="#A3B4CA" font-size="19" font-family='GoPath Mono Fallback, monospace'>[2]</text>
+                <text x="625" y="58" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>30</text>
+              </g>
+            </g>
+            <!-- untouched badge -->
+            <g id="s2-svg-safe" opacity="0">
+              <rect x="550" y="34" width="280" height="38" rx="19" fill="rgba(34,197,94,0.16)" stroke="#22C55E" stroke-width="1.5"/>
+              <text x="690" y="59" text-anchor="middle" fill="#86EFAC" font-size="21" font-weight="800">fixed[0] STAYS 10 ✓</text>
+              <rect x="40" y="518" width="790" height="62" rx="12" fill="#1A2A40" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="435" y="556" text-anchor="middle" fill="#FCD34D" font-size="25.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>[3]int  ≠  [4]int   (compile-time type mismatch)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3: SLICE HEADER (80/20 VITAL FEW) -->
+
+    <!-- SCENE 3: SLICE HEADER OVER A SHELF -->
+    <div id="scene-3" class="scene">
+      <div class="scene-body split-wide-right">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>slice_header.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s3-l1"><span class="ln">1</span><span>s := <span class="fn">make</span>([]<span class="ty">int</span>, <span class="num">3</span>, <span class="num">6</span>)</span></div>
+              <div class="code-line" id="s3-l2"><span class="ln">2</span><span>s[<span class="num">0</span>], s[<span class="num">1</span>], s[<span class="num">2</span>] = <span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span></span></div>
+              <div class="code-line" id="s3-l3"><span class="ln">3</span><span><span class="cm">// len(s) == 3, cap(s) == 6</span></span></div>
+              <div class="code-line" id="s3-l4"><span class="ln">4</span><span>t := s[<span class="num">1</span>:<span class="num">3</span>]</span></div>
+              <div class="code-line" id="s3-l5"><span class="ln">5</span><span><span class="cm">// len(t) == 2, cap(t) == 5</span></span></div>
+            </div>
+          </div>
+          <div class="callout rev" id="s3-nil-box" style="margin-top:18px;">
+            <div style="font-size:21px; font-weight:800; color:#32C7B0; letter-spacing:0.06em; margin-bottom:6px;">NIL SLICE vs. EMPTY SLICE</div>
+            <div id="s3-nil-a" style="font-family:'GoPath Mono Fallback', monospace; font-size:24px; color:#EDF4FF; border-radius:8px; padding:2px 8px;">var a []int &nbsp;&nbsp;&nbsp;&nbsp;// nil &nbsp;→ encoding/json: <span style="color:#FCD34D">null</span></div>
+            <div id="s3-nil-b" style="font-family:'GoPath Mono Fallback', monospace; font-size:24px; color:#EDF4FF; margin-top:4px; border-radius:8px; padding:2px 8px;">b := []int{} &nbsp;&nbsp;&nbsp;// non-nil → encoding/json: <span style="color:#67F5DF">[]</span></div>
+            <div id="s3-nil-c" style="font-size:22px; color:#C3D1E3; margin-top:8px; border-radius:8px; padding:2px 8px;">Both have <strong>len 0</strong> and accept <code>append</code> (<code>json/v2</code> defaults differ).</div>
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label">80/20 MENTAL MODEL — SLICE HEADER OVER A SHARED SHELF</div>
+          <svg viewBox="0 0 940 610" width="100%" height="100%">
+            <defs>
+              <marker id="arr-s3-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#32C7B0"/>
+              </marker>
+              <marker id="arr-s3-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#A78BFA"/>
+              </marker>
+            </defs>
+            <!-- s header -->
+            <g id="s3-svg-hdr" opacity="0">
+              <text x="40" y="50" fill="#32C7B0" font-size="28" font-weight="800">slice header  s  (24 bytes)</text>
+              <rect x="40" y="66" width="380" height="88" rx="14" fill="#162438" stroke="#32C7B0" stroke-width="2.5"/>
+              <line x1="175" y1="66" x2="175" y2="154" stroke="#2B3D55" stroke-width="2"/>
+              <line x1="298" y1="66" x2="298" y2="154" stroke="#2B3D55" stroke-width="2"/>
+              <text x="108" y="95" text-anchor="middle" fill="#A3B4CA" font-size="20" font-weight="700">ptr</text>
+              <text x="108" y="135" text-anchor="middle" fill="#32C7B0" font-size="28" font-weight="800" font-family='GoPath Mono Fallback, monospace'>0xA00</text>
+              <text x="236" y="95" text-anchor="middle" fill="#A3B4CA" font-size="20" font-weight="700">len</text>
+              <text x="236" y="135" text-anchor="middle" fill="#EDF4FF" font-size="35.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>3</text>
+              <text x="359" y="95" text-anchor="middle" fill="#A3B4CA" font-size="20" font-weight="700">cap</text>
+              <text x="359" y="135" text-anchor="middle" fill="#FCD34D" font-size="35.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>6</text>
+            </g>
+            <!-- t header -->
+            <g id="s3-svg-thdr" opacity="0">
+              <text x="510" y="50" fill="#A78BFA" font-size="28" font-weight="800">subslice  t := s[1:3]</text>
+              <rect x="510" y="66" width="380" height="88" rx="14" fill="#1E1A38" stroke="#A78BFA" stroke-width="2.5"/>
+              <line x1="645" y1="66" x2="645" y2="154" stroke="#3B3363" stroke-width="2"/>
+              <line x1="768" y1="66" x2="768" y2="154" stroke="#3B3363" stroke-width="2"/>
+              <text x="578" y="95" text-anchor="middle" fill="#A3B4CA" font-size="20" font-weight="700">ptr</text>
+              <text x="578" y="135" text-anchor="middle" fill="#A78BFA" font-size="28" font-weight="800" font-family='GoPath Mono Fallback, monospace'>0xA08</text>
+              <text x="706" y="95" text-anchor="middle" fill="#A3B4CA" font-size="20" font-weight="700">len</text>
+              <text x="706" y="135" text-anchor="middle" fill="#EDF4FF" font-size="35.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>2</text>
+              <text x="829" y="95" text-anchor="middle" fill="#A3B4CA" font-size="20" font-weight="700">cap</text>
+              <text x="829" y="135" text-anchor="middle" fill="#FCD34D" font-size="35.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>5</text>
+            </g>
+            <!-- Backing Array Shelf (label right-aligned over slots [3..5] so ZERO arrows ever cross text!) -->
+            <g id="s3-svg-shelf" opacity="0">
+              <text x="896" y="308" text-anchor="end" fill="#A3B4CA" font-size="21" font-weight="800" letter-spacing="1.2">BACKING ARRAY (6-SLOT SHELF)</text>
+              <path d="M 108 154 L 108 318" fill="none" stroke="#32C7B0" stroke-width="3.5" marker-end="url(#arr-s3-teal)"/>
+              <!-- 6 slots -->
+              <g transform="translate(40, 326)">
+                <rect x="0" y="0" width="136" height="96" rx="12" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text x="12" y="24" fill="#67F5DF" font-size="19" font-family='GoPath Mono Fallback, monospace'>[0]</text>
+                <text x="68" y="66" text-anchor="middle" fill="#EDF4FF" font-size="33" font-weight="800" font-family='GoPath Mono Fallback, monospace'>10</text>
+
+                <rect x="144" y="0" width="136" height="96" rx="12" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text x="156" y="24" fill="#67F5DF" font-size="19" font-family='GoPath Mono Fallback, monospace'>[1]</text>
+                <text x="212" y="66" text-anchor="middle" fill="#EDF4FF" font-size="33" font-weight="800" font-family='GoPath Mono Fallback, monospace'>20</text>
+
+                <rect x="288" y="0" width="136" height="96" rx="12" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text x="300" y="24" fill="#67F5DF" font-size="19" font-family='GoPath Mono Fallback, monospace'>[2]</text>
+                <text x="356" y="66" text-anchor="middle" fill="#EDF4FF" font-size="33" font-weight="800" font-family='GoPath Mono Fallback, monospace'>30</text>
+
+                <rect x="432" y="0" width="136" height="96" rx="12" fill="#0E1727" stroke="#475569" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="444" y="24" fill="#A9BAD0" font-size="19" font-family='GoPath Mono Fallback, monospace'>[3]</text>
+                <text x="500" y="66" text-anchor="middle" fill="#A9BAD0" font-size="29.5" font-family='GoPath Mono Fallback, monospace'>spare</text>
+
+                <rect x="576" y="0" width="136" height="96" rx="12" fill="#0E1727" stroke="#475569" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="588" y="24" fill="#A9BAD0" font-size="19" font-family='GoPath Mono Fallback, monospace'>[4]</text>
+                <text x="644" y="66" text-anchor="middle" fill="#A9BAD0" font-size="29.5" font-family='GoPath Mono Fallback, monospace'>spare</text>
+
+                <rect x="720" y="0" width="136" height="96" rx="12" fill="#0E1727" stroke="#475569" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="732" y="24" fill="#A9BAD0" font-size="19" font-family='GoPath Mono Fallback, monospace'>[5]</text>
+                <text x="788" y="66" text-anchor="middle" fill="#A9BAD0" font-size="29.5" font-family='GoPath Mono Fallback, monospace'>spare</text>
+              </g>
+            </g>
+            <!-- len bracket -->
+            <g id="s3-svg-len" opacity="0">
+              <path d="M 44 436 L 44 456 L 460 456 L 460 436" fill="none" stroke="#32C7B0" stroke-width="3.5"/>
+              <text x="252" y="488" text-anchor="middle" fill="#32C7B0" font-size="25.5" font-weight="800">len(s) = 3  (readable elements)</text>
+            </g>
+            <!-- cap bracket -->
+            <g id="s3-svg-cap" opacity="0">
+              <path d="M 44 508 L 44 532 L 892 532 L 892 508" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="9 6"/>
+              <text x="468" y="566" text-anchor="middle" fill="#FCD34D" font-size="25.5" font-weight="800">cap(s) = 6  (total shelf slots before reallocating)</text>
+            </g>
+            <!-- t pointer arrow (clean curve to slot [1], clear of all text) -->
+            <g id="s3-svg-tarrow" opacity="0">
+              <path d="M 578 154 C 578 218, 252 200, 252 318" fill="none" stroke="#A78BFA" stroke-width="3.5" marker-end="url(#arr-s3-violet)"/>
+              <rect x="184" y="322" width="280" height="104" rx="14" fill="none" stroke="#A78BFA" stroke-width="3.5"/>
+              <rect x="496" y="212" width="424" height="48" rx="24" fill="rgba(167,139,250,0.18)" stroke="#A78BFA" stroke-width="1.5"/>
+              <text x="708" y="244" text-anchor="middle" fill="#DDD6FE" font-size="22" font-weight="800">t points to slot [1] — SAME SHELF!</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div id="scene-4" class="scene">
+      <div class="scene-body split-wide-right">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>append_grow.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s4-l1"><span class="ln">1</span><span>s := []<span class="ty">int</span>{<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>}</span></div>
+              <div class="code-line" id="s4-l2"><span class="ln">2</span><span><span class="cm">// len == 4, cap == 4 (FULL!)</span></span></div>
+              <div class="code-line" id="s4-l3"><span class="ln">3</span><span>s = <span class="fn">append</span>(s, <span class="num">50</span>)</span></div>
+              <div class="code-line" id="s4-l4"><span class="ln">4</span><span><span class="cm">// len == 5, cap == 8 (moved!)</span></span></div>
+            </div>
+          </div>
+          <div class="callout rev" id="s4-rule" style="margin-top:20px;">
+            <strong>Golden Rule:</strong> Always assign the return value back:<br/>
+            <code style="font-size:22px; color:#67F5DF;">s = append(s, x)</code><br/>
+            <span style="font-size:21px; color:#C3D1E3;">Because <code>append</code> may return a brand-new header pointing to a new array!</span>
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label">MEMORY MODEL — APPEND MOVES HOUSE WHEN FULL</div>
+          <svg viewBox="0 0 940 610" width="100%" height="100%">
+            <defs>
+              <marker id="arr-s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#32C7B0"/>
+              </marker>
+            </defs>
+            <!-- Old shelf -->
+            <g id="s4-old-shelf" opacity="0">
+              <text x="40" y="54" fill="#EDF4FF" font-size="25.5" font-weight="800">Old Backing Array  (len=4, cap=4)</text>
+              <rect x="700" y="26" width="130" height="38" rx="19" fill="rgba(255,107,107,0.18)" stroke="#FF6B6B" stroke-width="1.5"/>
+              <text x="765" y="51" text-anchor="middle" fill="#FCA5A5" font-size="20" font-weight="800">FULL!</text>
+              <g transform="translate(40, 72)">
+                <rect x="0" y="0" width="120" height="76" rx="10" fill="#162438" stroke="#38BDF8" stroke-width="2"/>
+                <text x="60" y="48" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>10</text>
+                <rect x="132" y="0" width="120" height="76" rx="10" fill="#162438" stroke="#38BDF8" stroke-width="2"/>
+                <text x="192" y="48" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>20</text>
+                <rect x="264" y="0" width="120" height="76" rx="10" fill="#162438" stroke="#38BDF8" stroke-width="2"/>
+                <text x="324" y="48" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>30</text>
+                <rect x="396" y="0" width="120" height="76" rx="10" fill="#162438" stroke="#38BDF8" stroke-width="2"/>
+                <text x="456" y="48" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="800" font-family='GoPath Mono Fallback, monospace'>40</text>
+              </g>
+            </g>
+            <!-- Moving house arrow -->
+            <g id="s4-move-arrow" opacity="0">
+              <path d="M 290 160 L 290 250" stroke="#32C7B0" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arr-s4)"/>
+              <rect x="310" y="182" width="620" height="46" rx="23" fill="rgba(50,199,176,0.16)" stroke="#32C7B0" stroke-width="1.5"/>
+              <text x="620" y="211" text-anchor="middle" fill="#67F5DF" font-size="20" font-weight="800">1. Grow (~2× small, ~1.25× large)   2. Copy   3. Append 50</text>
+            </g>
+            <!-- New 8-slot shelf -->
+            <g id="s4-new-shelf" opacity="0">
+              <text x="40" y="294" fill="#32C7B0" font-size="27" font-weight="800">New Backing Array  (cap = 8)</text>
+              <g transform="translate(40, 314)">
+                <rect x="0" y="0" width="98" height="82" rx="10" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text id="s4-n0" x="49" y="52" text-anchor="middle" fill="#EDF4FF" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">10</text>
+                <rect x="106" y="0" width="98" height="82" rx="10" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text id="s4-n1" x="155" y="52" text-anchor="middle" fill="#EDF4FF" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">20</text>
+                <rect x="212" y="0" width="98" height="82" rx="10" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text id="s4-n2" x="261" y="52" text-anchor="middle" fill="#EDF4FF" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">30</text>
+                <rect x="318" y="0" width="98" height="82" rx="10" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text id="s4-n3" x="367" y="52" text-anchor="middle" fill="#EDF4FF" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">40</text>
+                <rect id="s4-n4-box" x="424" y="0" width="98" height="82" rx="10" fill="#143A32" stroke="#22C55E" stroke-width="3"/>
+                <text id="s4-n4" x="473" y="52" text-anchor="middle" fill="#86EFAC" font-size="31.5" font-weight="900" font-family='GoPath Mono Fallback, monospace' opacity="0">50</text>
+                <rect x="530" y="0" width="98" height="82" rx="10" fill="#0E1727" stroke="#475569" stroke-width="2" stroke-dasharray="5 5"/>
+                <rect x="636" y="0" width="98" height="82" rx="10" fill="#0E1727" stroke="#475569" stroke-width="2" stroke-dasharray="5 5"/>
+                <rect x="742" y="0" width="98" height="82" rx="10" fill="#0E1727" stroke="#475569" stroke-width="2" stroke-dasharray="5 5"/>
+              </g>
+            </g>
+            <!-- Returned new header -->
+            <g id="s4-new-hdr" opacity="0">
+              <rect x="40" y="454" width="640" height="88" rx="14" fill="#162438" stroke="#32C7B0" stroke-width="2.5"/>
+              <text x="64" y="486" fill="#A3B4CA" font-size="20" font-weight="700">NEW HEADER RETURNED BY append()</text>
+              <text x="64" y="522" fill="#67F5DF" font-size="29.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>ptr: 0xB40  |  len: 5  |  cap: 8</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 5: PREDICT — SHARED SHELF TRAP -->
+
+    <!-- SCENE 5: PREDICT — SHARED SHELF TRAP (ZERO SPOILER!) -->
+    <div id="scene-5" class="scene">
+      <div class="scene-body split">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>append_subslice.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s5-l1"><span class="ln">1</span><span>base := []<span class="ty">int</span>{<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>}</span></div>
+              <div class="code-line" id="s5-l2"><span class="ln">2</span><span>head := base[:<span class="num">3</span>]</span></div>
+              <div class="code-line" id="s5-l3"><span class="ln">3</span><span>head = <span class="fn">append</span>(head, <span class="num">999</span>)</span></div>
+              <div class="code-line" id="s5-l4"><span class="ln">4</span><span>fmt.<span class="fn">Println</span>(base[<span class="num">3</span>]) <span class="cm">// 40 or 999?</span></span></div>
+            </div>
+          </div>
+          <div class="callout amber rev" id="s5-prompt">
+            <strong>Pause &amp; Predict:</strong> What is <code>cap(head)</code>, and does <code>base[3]</code> print <strong>40</strong> or <strong>999</strong>?
+          </div>
+          <div class="terminal-box rev" id="s5-term">
+            <div class="term-lbl">TERMINAL OUTPUT</div>
+            <div style="color:#FF6B6B; font-size:29px; font-weight:900;">$ go run .  →  999</div>
+            <div style="color:#A3B4CA; font-size:22px; margin-top:6px;">head had cap 5 (it had 2 spare slots): append grew head len to 4 and overwrote base[3].</div>
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label">TRACE THE CODE — WHAT HAPPENS IN MEMORY?</div>
+          <svg viewBox="0 0 880 560" width="100%" height="100%">
+            <!-- Headers -->
+            <g id="s5-svg-base" opacity="0">
+              <rect x="24" y="24" width="396" height="96" rx="12" fill="#162438" stroke="#38BDF8" stroke-width="2.5"/>
+              <text x="44" y="54" fill="#38BDF8" font-size="23" font-weight="800">base</text>
+              <text x="44" y="88" fill="#EDF4FF" font-size="21" font-weight="700" font-family='GoPath Mono Fallback, monospace'>ptr: 0xC00 | len: 5 | cap: 5</text>
+            </g>
+            <g id="s5-svg-head" opacity="0">
+              <rect id="s5-head-box" x="430" y="24" width="426" height="96" rx="12" fill="#162438" stroke="#32C7B0" stroke-width="2.5"/>
+              <text id="s5-head-title" x="450" y="54" fill="#67F5DF" font-size="23" font-weight="800">head := base[:3]</text>
+              <text id="s5-head-fields" x="450" y="88" fill="#EDF4FF" font-size="21" font-weight="700" font-family='GoPath Mono Fallback, monospace'>ptr: 0xC00 | len: 3 | cap: ?</text>
+            </g>
+            <!-- Shared Shelf -->
+            <g id="s5-svg-shelf" opacity="0">
+              <text x="30" y="182" fill="#A3B4CA" font-size="22" font-weight="800" letter-spacing="1.2" id="s5-shelf-lbl">BACKING ARRAY (5 SLOTS)</text>
+              <g transform="translate(30, 202)">
+                <rect x="0" y="0" width="152" height="106" rx="12" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text x="14" y="26" fill="#67F5DF" font-size="20" font-family='GoPath Mono Fallback, monospace'>[0]</text>
+                <text x="76" y="72" text-anchor="middle" fill="#EDF4FF" font-size="35" font-weight="800" font-family='GoPath Mono Fallback, monospace'>10</text>
+
+                <rect x="166" y="0" width="152" height="106" rx="12" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text x="180" y="26" fill="#67F5DF" font-size="20" font-family='GoPath Mono Fallback, monospace'>[1]</text>
+                <text x="242" y="72" text-anchor="middle" fill="#EDF4FF" font-size="35" font-weight="800" font-family='GoPath Mono Fallback, monospace'>20</text>
+
+                <rect x="332" y="0" width="152" height="106" rx="12" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+                <text x="346" y="26" fill="#67F5DF" font-size="20" font-family='GoPath Mono Fallback, monospace'>[2]</text>
+                <text x="408" y="72" text-anchor="middle" fill="#EDF4FF" font-size="35" font-weight="800" font-family='GoPath Mono Fallback, monospace'>30</text>
+
+                <rect id="s5-slot3-box" x="498" y="0" width="152" height="106" rx="12" fill="#1A2A40" stroke="#475569" stroke-width="2.5"/>
+                <text id="s5-slot3-lbl" x="512" y="26" fill="#94A3B8" font-size="20" font-family='GoPath Mono Fallback, monospace'>[3] base[3]</text>
+                <text id="s5-slot3-val" x="574" y="72" text-anchor="middle" fill="#EDF4FF" font-size="35" font-weight="800" font-family='GoPath Mono Fallback, monospace'>40</text>
+
+                <rect x="664" y="0" width="152" height="106" rx="12" fill="#1A2A40" stroke="#475569" stroke-width="2"/>
+                <text x="678" y="26" fill="#94A3B8" font-size="20" font-family='GoPath Mono Fallback, monospace'>[4]</text>
+                <text x="740" y="72" text-anchor="middle" fill="#EDF4FF" font-size="35" font-weight="800" font-family='GoPath Mono Fallback, monospace'>50</text>
+              </g>
+            </g>
+            <!-- head len bracket (updates from len=3 to len=4 after reveal!) -->
+            <g id="s5-svg-len" opacity="0">
+              <path id="s5-len-path" d="M 34 324 L 34 346 L 512 346 L 512 324" fill="none" stroke="#32C7B0" stroke-width="3.5"/>
+              <text id="s5-len-txt" x="273" y="376" text-anchor="middle" fill="#32C7B0" font-size="25.5" font-weight="800">head len = 3</text>
+            </g>
+            <!-- head cap bracket (HIDDEN until after 4s countdown!) -->
+            <g id="s5-svg-cap" opacity="0">
+              <path d="M 34 396 L 34 420 L 844 420 L 844 396" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="8 5"/>
+              <text x="439" y="452" text-anchor="middle" fill="#FCD34D" font-size="25.5" font-weight="800">head cap = 5  (slots [3] &amp; [4] were spare!)</text>
+            </g>
+            <!-- Overwrite callout -->
+            <g id="s5-svg-boom" opacity="0">
+              <rect x="424" y="126" width="448" height="52" rx="26" fill="rgba(255,107,107,0.22)" stroke="#FF6B6B" stroke-width="2"/>
+              <text x="648" y="160" text-anchor="middle" fill="#FCA5A5" font-size="23" font-weight="900">OVERWROTE 40 → 999 IN PLACE!</text>
+            </g>
+          </svg>
+          <!-- 4s Countdown Widget -->
+          <div id="s5-countdown" class="countdown-widget" style="opacity:0">
+            <svg width="46" height="46" viewBox="0 0 46 46">
+              <circle cx="23" cy="23" r="19" fill="none" stroke="#2B3D55" stroke-width="4.5"/>
+              <circle id="s5-cd-ring" cx="23" cy="23" r="19" fill="none" stroke="#F59E0B" stroke-width="4.5"
+                stroke-dasharray="119.38" stroke-dashoffset="0" transform="rotate(-90 23 23)"/>
+              <text id="s5-cd-num" x="23" y="29" text-anchor="middle" fill="#FCD34D" font-size="23" font-weight="900">4</text>
+            </svg>
+            <div class="cd-text">PREDICT!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 6: SAFE COPIES & FULL SLICE EXPRESSION -->
+    <div id="scene-6" class="scene">
+      <div class="scene-body">
+        <div class="tools-stack">
+          <div class="tool-row rev" id="s6-t1">
+            <div>
+              <div class="tool-title"><span class="tool-num">1</span><span>Full Slice Expression <span style="color:#FCD34D; font-size:22px; margin-left:8px;">(append-only guard)</span></span></div>
+              <div class="tool-code">head := base[:3:3]  <span class="cm">// append moves house</span><br/><span id="s6-mut" style="color:#FCA5A5; border-radius:6px; padding:0 6px;">head[0] = 777       // base[0] is now 777 too!</span></div>
+            </div>
+            <div class="tool-note">
+              Protects <strong>ONLY against <code>append</code></strong> overwriting <code>base[3]</code>! Slots <code>[0..2]</code> are <strong>still shared</strong> with <code>base</code> — direct writes still mutate the original.
+            </div>
+          </div>
+          <div class="tool-row rev" id="s6-t2">
+            <div>
+              <div class="tool-title"><span class="tool-num">2</span><span>Explicit <code>make</code> + <code>copy</code></span></div>
+              <div class="tool-code">dst := make([]int, len(src))<br/>copy(dst, src)</div>
+            </div>
+            <div class="tool-note">
+              For <strong>full element isolation</strong>: allocates a brand-new backing shelf and copies elements across. Classic Go idiom with completely separate backing arrays.
+            </div>
+          </div>
+          <div class="tool-row rev" id="s6-t3">
+            <div>
+              <div class="tool-title"><span class="tool-num">3</span><span>Modern Go: <code>slices.Clone</code></span></div>
+              <div class="tool-code">cloned := slices.Clone(src) <span class="cm">// Go 1.21+</span></div>
+            </div>
+            <div class="tool-note">
+              One crisp line, preserves <code>nil</code> vs empty, fresh backing array. <strong id="s6-shallow" style="border-radius:6px; padding:0 6px;">Shallow copy:</strong> for <code>[]*T</code> or <code>[][]int</code>, inner pointers/slices are still shared!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 7: RANGE OVER A SLICE — COPY VS INDEX -->
+    <div id="scene-7" class="scene">
+      <div class="scene-body split-wide-right">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>range_copy_vs_index.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s7-l1"><span class="ln">1</span><span><span class="cm">// Loop 1: value 'it' is a COPY</span></span></div>
+              <div class="code-line" id="s7-l2"><span class="ln">2</span><span><span class="kw">for</span> _, it := <span class="kw">range</span> items {</span></div>
+              <div class="code-line" id="s7-l3"><span class="ln">3</span><span>&nbsp;&nbsp;&nbsp;&nbsp;it.Price *= <span class="num">2</span> <span class="cm">// a COPY!</span></span></div>
+              <div class="code-line" id="s7-l4"><span class="ln">4</span><span>}</span></div>
+              <div class="code-line" id="s7-l5"><span class="ln">5</span><span><span class="cm">// Loop 2: index mutates ORIGINAL</span></span></div>
+              <div class="code-line" id="s7-l6"><span class="ln">6</span><span><span class="kw">for</span> i := <span class="kw">range</span> items {</span></div>
+              <div class="code-line" id="s7-l7"><span class="ln">7</span><span>&nbsp;&nbsp;&nbsp;&nbsp;items[i].Price *= <span class="num">2</span> <span class="cm">// ORIGINAL!</span></span></div>
+              <div class="code-line" id="s7-l8"><span class="ln">8</span><span>}</span></div>
+            </div>
+          </div>
+          <div class="callout rev" id="s7-rule" style="margin-top:18px;">
+            <strong>80/20 Rule:</strong> <code>for _, v := range</code> copies each element into <code>v</code>. Use <strong><code>items[i]</code></strong> when mutating in place!
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label">MEMORY MODEL — RANGE VALUE COPY vs. INDEX MUTATION</div>
+          <svg viewBox="0 0 940 610" width="100%" height="100%">
+            <defs>
+              <marker id="arr-s7-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#F59E0B"/>
+              </marker>
+              <marker id="arr-s7-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#32C7B0"/>
+              </marker>
+            </defs>
+            <!-- Backing Shelf -->
+            <g id="s7-svg-shelf" opacity="0">
+              <text x="40" y="48" fill="#32C7B0" font-size="27" font-weight="800">items  backing shelf (ORIGINAL structs)</text>
+              <!-- Slot 0 -->
+              <rect id="s7-slot0-box" x="40" y="68" width="400" height="120" rx="14" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+              <text x="64" y="102" fill="#67F5DF" font-size="22" font-weight="800" font-family='GoPath Mono Fallback, monospace'>items[0]</text>
+              <text x="64" y="138" fill="#A3B4CA" font-size="25.5" font-family='GoPath Mono Fallback, monospace'>Name: "Mug"</text>
+              <text id="s7-slot0-price" x="64" y="172" fill="#EDF4FF" font-size="29.5" font-weight="900" font-family='GoPath Mono Fallback, monospace'>Price: 500</text>
+              <!-- Slot 1 -->
+              <rect id="s7-slot1-box" x="476" y="68" width="400" height="120" rx="14" fill="#132D36" stroke="#32C7B0" stroke-width="2.5"/>
+              <text x="500" y="102" fill="#67F5DF" font-size="22" font-weight="800" font-family='GoPath Mono Fallback, monospace'>items[1]</text>
+              <text x="500" y="138" fill="#A3B4CA" font-size="25.5" font-family='GoPath Mono Fallback, monospace'>Name: "Hat"</text>
+              <text id="s7-slot1-price" x="500" y="172" fill="#EDF4FF" font-size="29.5" font-weight="900" font-family='GoPath Mono Fallback, monospace'>Price: 800</text>
+            </g>
+            <!-- Loop 1: Detached Copy -->
+            <g id="s7-svg-copy" opacity="0">
+              <path d="M 240 188 L 240 288" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="8 6" marker-end="url(#arr-s7-amber)"/>
+              <rect x="264" y="218" width="260" height="38" rx="19" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="394" y="243" text-anchor="middle" fill="#FCD34D" font-size="21" font-weight="800">COPIES struct into 'it'</text>
+
+              <rect x="40" y="298" width="420" height="148" rx="14" fill="#2A1F10" stroke="#F59E0B" stroke-width="2.5"/>
+              <text x="64" y="334" fill="#FCD34D" font-size="25.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>it  (detached temp copy)</text>
+              <text x="64" y="372" fill="#A3B4CA" font-size="24.5" font-family='GoPath Mono Fallback, monospace'>Name: "Mug"</text>
+              <text id="s7-copy-price" x="64" y="416" fill="#FF6B6B" font-size="31.5" font-weight="900" font-family='GoPath Mono Fallback, monospace'>Price: 500 → 1000</text>
+            </g>
+            <!-- Loop 1 warning pill -->
+            <g id="s7-svg-unchanged" opacity="0">
+              <rect x="490" y="334" width="390" height="74" rx="14" fill="rgba(255,107,107,0.18)" stroke="#FF6B6B" stroke-width="2"/>
+              <text x="685" y="366" text-anchor="middle" fill="#FCA5A5" font-size="24.5" font-weight="900">SHELF UNCHANGED!</text>
+              <text x="685" y="394" text-anchor="middle" fill="#EDF4FF" font-size="22" font-weight="700">items[0].Price is still 500</text>
+            </g>
+            <!-- Loop 2: Direct Index Mutation -->
+            <g id="s7-svg-direct" opacity="0">
+              <rect x="40" y="482" width="840" height="92" rx="16" fill="rgba(34,197,94,0.15)" stroke="#22C55E" stroke-width="2.5"/>
+              <text x="460" y="520" text-anchor="middle" fill="#86EFAC" font-size="28" font-weight="900">✓  items[i].Price *= 2  →  MUTATES ORIGINAL IN PLACE!</text>
+              <text x="460" y="554" text-anchor="middle" fill="#EDF4FF" font-size="24.5" font-family='GoPath Mono Fallback, monospace'>items[0].Price: 500 → 1000   ·   items[1].Price: 800 → 1600</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div id="scene-8" class="scene">
+      <div class="scene-body split">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>map_cloakroom.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s8-l1"><span class="ln">1</span><span><span class="kw">var</span> m <span class="kw">map</span>[<span class="ty">string</span>]<span class="ty">int</span> <span class="cm">// nil</span></span></div>
+              <div class="code-line" id="s8-l2"><span class="ln">2</span><span>x := m[<span class="str">"go"</span>] <span class="cm">// safe → 0</span></span></div>
+              <div class="code-line" id="s8-l3"><span class="ln">3</span><span>m[<span class="str">"go"</span>] = <span class="num">1</span> <span class="cm">// RUNTIME PANIC!</span></span></div>
+              <div class="code-line" id="s8-l4"><span class="ln">4</span><span>m = <span class="fn">make</span>(<span class="kw">map</span>[<span class="ty">string</span>]<span class="ty">int</span>)</span></div>
+              <div class="code-line" id="s8-l5"><span class="ln">5</span><span>m[<span class="str">"go"</span>] = <span class="num">1</span> <span class="cm">// stored safely ✓</span></span></div>
+            </div>
+          </div>
+          <div class="callout coral rev" id="s8-panic-box">
+            <strong>panic:</strong> assignment to entry in <code>nil</code> map.<br/>
+            <span style="font-size:21px; color:#FCA5A5;">Reading a nil map returns the zero value; writing crashes immediately.</span>
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label">MENTAL MODEL — THE CLOAKROOM RACK</div>
+          <svg viewBox="0 0 880 580" width="100%" height="100%">
+            <!-- Nil state -->
+            <g id="s8-svg-nil" opacity="0">
+              <rect x="40" y="30" width="800" height="190" rx="16" fill="#0F1727" stroke="#64748B" stroke-width="2.5" stroke-dasharray="10 7"/>
+              <text x="440" y="96" text-anchor="middle" fill="#94A3B8" font-size="34" font-weight="800">var m map[string]int   (nil)</text>
+              <text x="440" y="138" text-anchor="middle" fill="#A9BAD0" font-size="25.5">No cloakroom rack exists yet in memory!</text>
+              <g id="s8-svg-read" opacity="0">
+                <rect x="90" y="160" width="320" height="40" rx="20" fill="rgba(34,197,94,0.16)" stroke="#22C55E" stroke-width="1.5"/>
+                <text x="250" y="186" text-anchor="middle" fill="#86EFAC" font-size="21" font-weight="800">Read m["go"] → 0 (SAFE)</text>
+              </g>
+              <g id="s8-svg-write" opacity="0">
+                <rect x="450" y="160" width="350" height="40" rx="20" fill="rgba(255,107,107,0.2)" stroke="#FF6B6B" stroke-width="2"/>
+                <text x="625" y="186" text-anchor="middle" fill="#FCA5A5" font-size="21" font-weight="900">Write m["go"]=1 → PANIC!</text>
+              </g>
+            </g>
+            <!-- Initialized Cloakroom Rack -->
+            <g id="s8-svg-rack" opacity="0">
+              <text x="40" y="294" fill="#32C7B0" font-size="27" font-weight="800">make(map[string]int) — Cloakroom Rack Ready!</text>
+              <rect x="40" y="314" width="800" height="226" rx="16" fill="#132336" stroke="#32C7B0" stroke-width="2.5"/>
+              <!-- Rail -->
+              <line x1="80" y1="364" x2="800" y2="364" stroke="#32C7B0" stroke-width="6" stroke-linecap="round"/>
+              <!-- Hooks -->
+              <g id="s8-hook-1" opacity="0">
+                <circle cx="210" cy="364" r="10" fill="#32C7B0"/>
+                <line x1="210" y1="374" x2="210" y2="410" stroke="#32C7B0" stroke-width="3"/>
+                <rect x="110" y="410" width="200" height="96" rx="12" fill="#0D1626" stroke="#32C7B0" stroke-width="2.5"/>
+                <text x="210" y="446" text-anchor="middle" fill="#67F5DF" font-size="24.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>key: "go"</text>
+                <text x="210" y="484" text-anchor="middle" fill="#EDF4FF" font-size="34" font-weight="900" font-family='GoPath Mono Fallback, monospace'>val: 1</text>
+              </g>
+              <g opacity="0.45">
+                <circle cx="460" cy="364" r="8" fill="#475569"/>
+                <rect x="370" y="410" width="180" height="96" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="460" y="466" text-anchor="middle" fill="#A9BAD0" font-size="22" font-family='GoPath Mono Fallback, monospace'>open hook</text>
+                <circle cx="700" cy="364" r="8" fill="#475569"/>
+                <rect x="610" y="410" width="180" height="96" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="700" y="466" text-anchor="middle" fill="#A9BAD0" font-size="22" font-family='GoPath Mono Fallback, monospace'>open hook</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 8: COMMA-OK, KEY RULES & RANDOM ORDER -->
+
+    <!-- SCENE 9: MAP RULES (PROGRESSIVE DISCLOSURE — ZERO STATIC STRETCHES!) -->
+    <div id="scene-9" class="scene">
+      <div class="scene-body" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="rules-grid">
+          <div class="rule-col rev" id="s9-col1">
+            <div class="rule-head"><span class="tool-num">1</span><div class="rule-title">Comma-ok &amp; delete</div></div>
+            <div class="rule-item rev" id="s9-r1a"><strong>Missing key</strong> returns zero value (<code>0</code>) — identical to a stored <code>0</code>!</div>
+            <div class="rule-code rev" id="s9-r1b">
+              v, ok := m[<span class="str">"go"</span>]<br/>
+              <span class="cm">// ok == true  → exists</span><br/>
+              <span class="cm">// ok == false → missing</span>
+            </div>
+            <div class="rule-item ok rev" id="s9-r1c"><code>delete(m, k)</code> removes an entry — safe no-op even if <code>k</code> is absent.</div>
+          </div>
+
+          <div class="rule-col rev" id="s9-col2">
+            <div class="rule-head"><span class="tool-num">2</span><div class="rule-title">Key Comparability</div></div>
+            <div class="rule-item rev" id="s9-r2a">Every map key must support <strong><code>==</code></strong> comparison.</div>
+            <div class="rule-item ok rev" id="s9-r2b">
+              <strong style="color:#86EFAC;">✓ VALID KEYS</strong><br/>
+              <code>string</code>, <code>int</code>, <code>bool</code>, comparable <code>struct</code>,<br/>
+              <code>[N]T</code> <strong>only if <code>T</code> is comparable</strong>
+            </div>
+            <div class="rule-item bad rev" id="s9-r2c">
+              <strong style="color:#FCA5A5;">✗ COMPILE ERROR</strong><br/>
+              <code>[]T</code> (slice), <code>map[K]V</code>, <code>func</code>
+            </div>
+          </div>
+
+          <div class="rule-col rev" id="s9-col3">
+            <div class="rule-head"><span class="tool-num">3</span><div class="rule-title">Random Order</div></div>
+            <div class="rule-item bad rev" id="s9-r3a">
+              <code>for k, v := range m</code><br/>
+              Randomized — <strong>even between two loops in the same run!</strong>
+            </div>
+            <div class="rule-code rev" id="s9-r3b">
+              <span class="cm">// Deterministic (Go 1.23+):</span><br/>
+              keys := slices.<span class="fn">Sorted</span>(<br/>
+              &nbsp;&nbsp;maps.<span class="fn">Keys</span>(m),<br/>
+              )<br/>
+              <span class="kw">for</span> _, k := <span class="kw">range</span> keys { ... }
+            </div>
+          </div>
+        </div>
+
+        <!-- Rule 4: Concurrent Writes Warning Strip -->
+        <div class="callout coral rev" id="s9-r4" style="margin-top:0; display:flex; align-items:center; justify-content:space-between; padding:16px 26px;">
+          <div>
+            <span class="tool-num" style="background:#FF6B6B; color:#06131A;">4</span>
+            <strong style="font-size:26px;">Not Safe for Concurrent Writes:</strong>
+            <span style="font-size:25px; color:#EDF4FF;"> Concurrent writes to a standard <code>map</code> crash with a fatal runtime error.</span>
+          </div>
+          <span style="font-family:'GoPath Mono Fallback', monospace; font-size:23px; color:#FCA5A5; font-weight:800;">Use sync.Mutex or sync.Map</span>
+        </div>
+      </div>
+    </div>
+    <div id="scene-10" class="scene">
+      <div class="scene-body split">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>account_struct.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s10-l1"><span class="ln">1</span><span><span class="kw">type</span> <span class="ty">Account</span> <span class="kw">struct</span> {</span></div>
+              <div class="code-line" id="s10-l2"><span class="ln">2</span><span>&nbsp;&nbsp;ID &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ty">int</span></span></div>
+              <div class="code-line" id="s10-l3"><span class="ln">3</span><span>&nbsp;&nbsp;Owner &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ty">string</span></span></div>
+              <div class="code-line" id="s10-l4"><span class="ln">4</span><span>&nbsp;&nbsp;BalanceCents <span class="ty">int</span></span></div>
+              <div class="code-line" id="s10-l5"><span class="ln">5</span><span>&nbsp;&nbsp;Active &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="ty">bool</span></span></div>
+              <div class="code-line" id="s10-l6"><span class="ln">6</span><span>}</span></div>
+              <div class="code-line" id="s10-l7"><span class="ln">7</span><span>acc := <span class="ty">Account</span>{</span></div>
+              <div class="code-line" id="s10-l8"><span class="ln">8</span><span>&nbsp;&nbsp;ID: <span class="num">1</span>, Owner: <span class="str">"Marko"</span>,</span></div>
+              <div class="code-line" id="s10-l9"><span class="ln">9</span><span>&nbsp;&nbsp;BalanceCents: <span class="num">2500</span>,</span></div>
+              <div class="code-line" id="s10-l10"><span class="ln">10</span><span>}</span></div>
+            </div>
+          </div>
+          <div class="callout rev" id="s10-best">
+            <strong>Best Practice:</strong> Always use <strong>named fields</strong> — readable and safe if fields are reordered later.
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label">MENTAL MODEL — PRINTED FORM WITH NAMED BOXES</div>
+          <svg viewBox="0 0 880 580" width="100%" height="100%">
+            <g id="s10-svg-form" opacity="0">
+              <rect x="60" y="24" width="760" height="516" rx="18" fill="#132236" stroke="#32C7B0" stroke-width="2.5"/>
+              <rect x="60" y="24" width="760" height="68" rx="18" fill="#1A3248"/>
+              <text x="96" y="68" fill="#67F5DF" font-size="31.5" font-weight="900">Account</text>
+              <text x="784" y="66" text-anchor="end" fill="#A3B4CA" font-size="21" font-weight="700">COMPILER-CHECKED RECORD</text>
+            </g>
+            <!-- Field rows -->
+            <g id="s10-f1" opacity="0" transform="translate(96, 118)">
+              <rect x="0" y="0" width="688" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+              <text x="24" y="34" fill="#A3B4CA" font-size="19" font-weight="700">ID  (int)</text>
+              <text id="s10-v1" x="24" y="66" fill="#32C7B0" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">1</text>
+            </g>
+            <g id="s10-f2" opacity="0" transform="translate(96, 216)">
+              <rect x="0" y="0" width="688" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+              <text x="24" y="34" fill="#A3B4CA" font-size="19" font-weight="700">Owner  (string)</text>
+              <text id="s10-v2" x="24" y="66" fill="#86EFAC" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">"Marko"</text>
+            </g>
+            <g id="s10-f3" opacity="0" transform="translate(96, 314)">
+              <rect x="0" y="0" width="688" height="82" rx="12" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+              <text x="24" y="34" fill="#A3B4CA" font-size="19" font-weight="700">BalanceCents  (int)</text>
+              <text id="s10-v3" x="24" y="66" fill="#FBBF24" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">2500</text>
+            </g>
+            <g id="s10-f4" opacity="0" transform="translate(96, 412)">
+              <rect id="s10-f4-box" x="0" y="0" width="688" height="82" rx="12" fill="#0D1626" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="24" y="34" fill="#FCD34D" font-size="19" font-weight="700">Active  (bool) — omitted → automatic zero value</text>
+              <text id="s10-v4" x="24" y="66" fill="#FCD34D" font-size="31.5" font-weight="800" font-family='GoPath Mono Fallback, monospace' opacity="0">false</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 10: PREDICT — SHALLOW COPY TRAP -->
+
+    <!-- SCENE 11: PREDICT — SHALLOW COPY TRAP (ZERO SPOILER!) -->
+    <div id="scene-11" class="scene">
+      <div class="scene-body split">
+        <div style="display:flex; flex-direction:column;">
+          <div class="code-panel">
+            <div class="code-bar"><div class="code-dots"><span></span><span></span><span></span></div><span>copy_struct.go</span></div>
+            <div class="code-lines">
+              <div class="code-line" id="s11-l1"><span class="ln">1</span><span><span class="kw">type</span> <span class="ty">Order</span> <span class="kw">struct</span> { Items []<span class="ty">string</span> }</span></div>
+              <div class="code-line" id="s11-l2"><span class="ln">2</span><span>a := <span class="ty">Order</span>{Items: []<span class="ty">string</span>{<span class="str">"book"</span>}}</span></div>
+              <div class="code-line" id="s11-l3"><span class="ln">3</span><span>b := a</span></div>
+              <div class="code-line" id="s11-l4"><span class="ln">4</span><span>b.Items[<span class="num">0</span>] = <span class="str">"pen"</span></span></div>
+              <div class="code-line" id="s11-l5"><span class="ln">5</span><span>fmt.<span class="fn">Println</span>(a.Items[<span class="num">0</span>])</span></div>
+            </div>
+          </div>
+          <div class="callout amber rev" id="s11-prompt">
+            <strong>Pause &amp; Predict:</strong> Does <code>a.Items[0]</code> print <strong>"book"</strong> or <strong>"pen"</strong>?
+          </div>
+          <div class="terminal-box rev" id="s11-term">
+            <div class="term-lbl">TERMINAL OUTPUT</div>
+            <div style="color:#FF6B6B; font-size:28px; font-weight:900;">$ go run .  →  pen</div>
+            <div style="color:#67F5DF; font-size:22px; margin-top:6px;">Fix: <code>b.Items = slices.Clone(a.Items)</code></div>
+          </div>
+        </div>
+        <div class="diagram-panel">
+          <div class="panel-label" id="s11-panel-lbl">TRACE IN YOUR HEAD — WHAT HAPPENS IN MEMORY?</div>
+          <svg viewBox="0 0 880 560" width="100%" height="100%">
+            <defs>
+              <marker id="arr-s11-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#32C7B0"/>
+              </marker>
+              <marker id="arr-s11-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#A78BFA"/>
+              </marker>
+            </defs>
+            <!-- Pre-countdown mystery box (ZERO spoilers!) -->
+            <g id="s11-svg-mystery" opacity="1">
+              <rect x="50" y="100" width="780" height="330" rx="22" fill="#101B2E" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="10 8"/>
+              <circle cx="440" cy="200" r="46" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="2.5"/>
+              <text x="440" y="218" text-anchor="middle" fill="#FCD34D" font-size="50" font-weight="900">?</text>
+              <text x="440" y="294" text-anchor="middle" fill="#EDF4FF" font-size="30.5" font-weight="800">Structs are values — b := a copies every field.</text>
+              <text x="440" y="336" text-anchor="middle" fill="#A3B4CA" font-size="27" font-weight="600">When b.Items[0] becomes "pen",</text>
+              <text x="440" y="370" text-anchor="middle" fill="#FCD34D" font-size="28" font-weight="800">what does a.Items[0] hold?</text>
+            </g>
+            <!-- Post-countdown reveal: Struct a + Struct b + Shared Backing Array -->
+            <g id="s11-svg-reveal" opacity="0">
+              <rect x="40" y="34" width="350" height="142" rx="14" fill="#162438" stroke="#32C7B0" stroke-width="2.5"/>
+              <text x="64" y="70" fill="#32C7B0" font-size="28" font-weight="800">a  (Order)</text>
+              <rect x="52" y="90" width="326" height="66" rx="10" fill="#0D1626" stroke="#2B3D55" stroke-width="2"/>
+              <text x="82" y="116" fill="#A3B4CA" font-size="19" font-weight="700">Items (slice header)</text>
+              <text x="64" y="144" fill="#67F5DF" font-size="16.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>ptr: 0xD10 | len: 1 | cap: 1</text>
+
+              <rect x="490" y="34" width="350" height="142" rx="14" fill="#1E1A38" stroke="#A78BFA" stroke-width="2.5"/>
+              <text x="514" y="70" fill="#C4B5FD" font-size="28" font-weight="800">b := a  (Order)</text>
+              <rect x="502" y="90" width="326" height="66" rx="10" fill="#0D1626" stroke="#3B3363" stroke-width="2"/>
+              <text x="532" y="116" fill="#A3B4CA" font-size="19" font-weight="700">Items (copied header!)</text>
+              <text x="514" y="144" fill="#C4B5FD" font-size="16.5" font-weight="800" font-family='GoPath Mono Fallback, monospace'>ptr: 0xD10 | len: 1 | cap: 1</text>
+
+              <path d="M 215 176 C 215 266, 380 250, 410 318" fill="none" stroke="#32C7B0" stroke-width="3.5" marker-end="url(#arr-s11-a)"/>
+              <path d="M 665 176 C 665 266, 500 250, 470 318" fill="none" stroke="#A78BFA" stroke-width="3.5" marker-end="url(#arr-s11-b)"/>
+              <rect x="205" y="272" width="470" height="36" rx="18" fill="#0B1220" stroke="#2B3D55" stroke-width="1.5"/>
+              <text x="440" y="295" text-anchor="middle" fill="#A3B4CA" font-size="20" font-weight="800" letter-spacing="1.1">ONE SHARED BACKING ARRAY (0xD10)</text>
+              <rect id="s11-shared-box" x="250" y="326" width="380" height="110" rx="14" fill="#361620" stroke="#FF6B6B" stroke-width="3"/>
+              <text x="274" y="356" fill="#FCA5A5" font-size="21" font-family='GoPath Mono Fallback, monospace'>[0]</text>
+              <text x="440" y="404" text-anchor="middle" fill="#FF6B6B" font-size="36" font-weight="900" font-family='GoPath Mono Fallback, monospace'>"book" → "pen"</text>
+
+              <rect x="150" y="464" width="580" height="52" rx="26" fill="rgba(255,107,107,0.22)" stroke="#FF6B6B" stroke-width="2"/>
+              <text x="440" y="497" text-anchor="middle" fill="#FCA5A5" font-size="24.5" font-weight="900">SHALLOW COPY: MUTATES BOTH a AND b!</text>
+            </g>
+          </svg>
+          <!-- 4s Countdown Widget -->
+          <div id="s11-countdown" class="countdown-widget" style="opacity:0">
+            <svg width="46" height="46" viewBox="0 0 46 46">
+              <circle cx="23" cy="23" r="19" fill="none" stroke="#2B3D55" stroke-width="4.5"/>
+              <circle id="s11-cd-ring" cx="23" cy="23" r="19" fill="none" stroke="#F59E0B" stroke-width="4.5"
+                stroke-dasharray="119.38" stroke-dashoffset="0" transform="rotate(-90 23 23)"/>
+              <text id="s11-cd-num" x="23" y="29" text-anchor="middle" fill="#FCD34D" font-size="23" font-weight="900">4</text>
+            </svg>
+            <div class="cd-text">PREDICT!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 12: SETS & CHOOSING THE RIGHT CONTAINER -->
+    <div id="scene-12" class="scene">
+      <div class="scene-body">
+        <div class="set-banner rev" id="s12-set" style="padding:18px 26px; margin-bottom:20px;">
+          <div style="max-width:48%;">
+            <div style="font-size:24px; font-weight:800; color:#32C7B0; letter-spacing:0.08em; margin-bottom:6px;">BONUS IDIOM — GO SETS (0-BYTE VALUES)</div>
+            <div style="font-size:29px; font-weight:800; color:#EDF4FF; line-height:1.3;">Create, insert with <code>struct{}{}</code>, and check membership with comma-ok:</div>
+          </div>
+          <div style="font-family:'JetBrains Mono', 'GoPath Mono Fallback', monospace; font-size:31px; line-height:1.5; font-weight:700; color:#EDF4FF; background:#0D1626; padding:18px 30px; border-radius:12px; border:1px solid var(--border); min-width:48%;">
+            <div>seen := <span class="kw">map</span>[<span class="ty">string</span>]<span class="kw">struct</span>{}{}</div>
+            <div id="s12-set-ops" style="opacity:0; transition:none;">
+              <div>seen[<span class="str">"go"</span>] = <span class="kw">struct</span>{}{} &nbsp;&nbsp;&nbsp;<span class="cm">// insert</span></div>
+              <div>_, ok := seen[<span class="str">"go"</span>] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm">// true</span></div>
+            </div>
+          </div>
+        </div>
+
+        <table class="dec-table">
+          <thead>
+            <tr>
+              <th style="width:35%">When You Need...</th>
+              <th style="width:24%">Reach For</th>
+              <th style="width:41%">Why It Fits</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="rev" id="s12-r1">
+              <td>Fixed size known at compile time</td>
+              <td><span class="dec-mono">[N]T</span> &nbsp;Array</td>
+              <td>Exact layout, value copy, e.g. SHA-256 <code>[32]byte</code></td>
+            </tr>
+            <tr class="rev" id="s12-r2">
+              <td>Dynamic ordered list <span class="mini-pill" style="margin-left:8px;">DEFAULT</span></td>
+              <td><span class="dec-mono">[]T</span> &nbsp;Slice</td>
+              <td>Grows with <code>append</code>, lightweight header, idiomatic Go</td>
+            </tr>
+            <tr class="rev" id="s12-r3">
+              <td>Fast key lookup or Set</td>
+              <td><span class="dec-mono">map[K]V</span> &nbsp;Map</td>
+              <td>O(1) cloakroom lookup; <code>map[K]struct{}</code> for sets</td>
+            </tr>
+            <tr class="rev" id="s12-r4">
+              <td>Fixed group of named fields</td>
+              <td><span class="dec-mono">struct{...}</span> &nbsp;Struct</td>
+              <td>Compiler-checked schema for one domain record</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SCENE 13: LESSON RECAP -->
+    <div id="scene-13" class="scene">
+      <div class="scene-body">
+        <div class="recap-grid">
+          <div class="recap-col col-vital rev" id="s13-c1">
+            <h3>The Vital Few (80/20)</h3>
+            <ul class="recap-list">
+              <li class="rev" id="s13-v1"><strong>Arrays</strong> copy every element; length is part of the type.</li>
+              <li class="rev" id="s13-v2"><strong>Slices</strong> are 3-field headers over a shared shelf; <code>for _, v := range</code> yields a <strong>copy</strong>.</li>
+              <li class="rev" id="s13-v3">Always assign <code>s = append(s, x)</code>; initialize maps with <code>make()</code>; read with <strong>comma-ok</strong>.</li>
+              <li class="rev" id="s13-v4">Model records with <strong>structs</strong> using named fields.</li>
+            </ul>
+          </div>
+
+          <div class="recap-col col-trap rev" id="s13-c2">
+            <h3>Classic Mistakes</h3>
+            <ul class="recap-list">
+              <li class="rev" id="s13-m1">Writing to a <strong>nil map</strong> → immediate runtime panic.</li>
+              <li class="rev" id="s13-m2">Appending to a <strong>slice parameter inside a function</strong> without returning the updated slice.</li>
+              <li class="rev" id="s13-m3">Appending to an <strong>uncapped subslice</strong> and corrupting the parent.</li>
+              <li class="rev" id="s13-m4">Mutating a <code>range</code> copy, assuming map order, or forgetting <strong>shallow struct copies</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="recap-col col-later rev" id="s13-c3">
+            <h3>Safe to Postpone</h3>
+            <ul class="recap-list">
+              <li class="rev" id="s13-p1">Custom sorting with <code>slices.SortFunc</code> &amp; comparators.</li>
+              <li class="rev" id="s13-p2">Struct memory alignment &amp; field padding optimization.</li>
+              <li class="rev" id="s13-p3">Concurrent maps (<code>sync.Map</code> / mutexes) &amp; struct embedding.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="next-banner rev" id="s13-next">
+          <span>✓ 01.04 Complete</span> &nbsp;·&nbsp; Next Lesson: <span>01.05 Creating Functions &amp; Methods</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yellow Bottom Subtitles -->
+  <div id="subtitle-wrap">
+    <div id="subtitle-text"></div>
+  </div>
+
+  <!-- Bottom Progress Bar -->
+  <div id="progress-track"><div id="progress-fill"></div></div>
+</div>
+
+<script>
+let SB = null;
+
+function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+function easeOut(u) { u = clamp(u, 0, 1); return 1 - Math.pow(1 - u, 3); }
+
+function revealEl(id, t, start, dur = 0.28) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const p = easeOut((t - start) / dur);
+  el.style.opacity = p.toFixed(4);
+  el.style.transform = `translateY(${((1 - p) * 12).toFixed(2)}px) scale(${(0.985 + 0.015 * p).toFixed(4)})`;
+}
+
+function revealSvg(id, t, start, dur = 0.28) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const p = easeOut((t - start) / dur);
+  el.setAttribute("opacity", p.toFixed(4));
+}
+
+function setLines(prefix, count, activeList, mode = "active") {
+  for (let i = 1; i <= count; i++) {
+    const el = document.getElementById(prefix + i);
+    if (!el) continue;
+    el.className = "code-line";
+    if (activeList && activeList.length > 0) {
+      if (activeList.includes(i)) el.classList.add(mode);
+      else el.classList.add("dim");
+    }
+  }
+}
+
+function cueStart(sc, idx) {
+  if (!sc || !sc.cues[idx]) return 1e9;
+  return sc.cues[idx].start;
+}
+
+function cueEnd(sc, idx) {
+  if (!sc || !sc.cues[idx]) return 1e9;
+  return sc.cues[idx].end;
+}
+
+window.loadStoryboard = function(sb) {
+  SB = sb;
+};
+
+window.renderAt = function(t) {
+  if (!SB) return;
+  const total = SB.totalDuration || 1;
+  document.getElementById("progress-fill").style.width = (clamp(t / total, 0, 1) * 100).toFixed(3) + "%";
+
+  const FADE = 0.45;
+  let activeScene = SB.scenes[0];
+  for (const sc of SB.scenes) {
+    const el = document.getElementById("scene-" + sc.index);
+    if (!el) continue;
+    let op = 0;
+    if (t >= sc.start && t <= sc.end) {
+      activeScene = sc;
+      const fadeIn = sc.index === 0 ? 1 : clamp((t - sc.start) / FADE, 0, 1);
+      const fadeOut = sc.index === SB.scenes.length - 1 ? 1 : clamp((sc.end - t) / FADE, 0, 1);
+      op = Math.min(fadeIn, fadeOut);
+    }
+    el.style.opacity = op.toFixed(4);
+  }
+
+  const hdr = document.getElementById("slide-header");
+  if (activeScene.index === 0) {
+    hdr.style.opacity = "0";
+  } else {
+    const fadeIn = clamp((t - activeScene.start) / FADE, 0, 1);
+    const fadeOut = activeScene.index === SB.scenes.length - 1 ? 1 : clamp((activeScene.end - t) / FADE, 0, 1);
+    hdr.style.opacity = Math.min(fadeIn, fadeOut).toFixed(4);
+    document.getElementById("hdr-title").textContent = activeScene.title;
+    const tagEl = document.getElementById("hdr-phase");
+    let tagLabel = activeScene.phaseTag || "";
+    let tagCls = "phase-tag";
+    if (tagLabel === "80/20 - VITAL FEW") { tagCls = "phase-tag vital"; }
+    else if (tagLabel === "PREDICT") { tagCls = "phase-tag predict"; }
+    else if (tagLabel === "RECAP") { tagCls = "phase-tag recap"; }
+    tagEl.textContent = tagLabel;
+    tagEl.className = tagCls;
+  }
+
+  let subLines = null;
+  const subs = SB.subtitles || [];
+  for (const c of subs) {
+    if (t >= c.start && t < c.end) {
+      subLines = c.lines;
+      break;
+    }
+  }
+  const subEl = document.getElementById("subtitle-text");
+  const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  subEl.innerHTML = subLines ? subLines.map(esc).join("<br>") : "";
+  window.__currentSubtitle = subLines ? subLines.join("\n") : "";
+
+  const s = activeScene;
+  const idx = s.index;
+
+  if (idx === 0) {
+    revealEl("s0-sub", t, cueStart(s, 1) - 0.1, 0.35);
+    revealEl("s0-pills", t, cueStart(s, 1) + 0.3, 0.35);
+  }
+
+  if (idx === 1) {
+    revealEl("s1-c1", t, cueStart(s, 1));
+    revealEl("s1-c2", t, cueStart(s, 2));
+    revealEl("s1-c3", t, cueStart(s, 3));
+    revealEl("s1-c4", t, cueStart(s, 4));
+    revealEl("s1-banner", t, cueStart(s, 5));
+  }
+
+  if (idx === 2) {
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6);
+    if (t < c1) setLines("s2-l", 5, []);
+    else if (t < c2) setLines("s2-l", 5, [1]);
+    else if (t < c3) setLines("s2-l", 5, [2]);
+    else if (t < c4) setLines("s2-l", 5, [3], "active-coral");
+    else if (t < c5) setLines("s2-l", 5, [4, 5]);
+    else setLines("s2-l", 5, []);
+
+    revealSvg("s2-svg-fixed", t, c1);
+    revealSvg("s2-svg-arrow", t, c2);
+    revealSvg("s2-svg-copied", t, c2 + 0.15);
+
+    const mutated = t >= c3;
+    document.getElementById("s2-c0-val").textContent = mutated ? "99" : "10";
+    document.getElementById("s2-c0-val").setAttribute("fill", mutated ? "#FF6B6B" : "#EDF4FF");
+    document.getElementById("s2-c0-box").setAttribute("stroke", mutated ? "#FF6B6B" : "#2B3D55");
+    document.getElementById("s2-c0-box").setAttribute("fill", mutated ? "#2E1520" : "#0D1626");
+
+    revealSvg("s2-svg-safe", t, c4);
+    revealEl("s2-type-note", t, c5);
+    revealEl("s2-summary", t, c6);
+  }
+
+  if (idx === 3) {
+    const c1 = cueStart(s, 1), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6), c7 = cueStart(s, 7), c8 = cueStart(s, 8);
+    if (t < c3) setLines("s3-l", 5, []);
+    else if (t < c6) setLines("s3-l", 5, [1, 2, 3]);
+    else if (t < c8) setLines("s3-l", 5, [4, 5]);
+    else setLines("s3-l", 5, []);
+
+    revealSvg("s3-svg-hdr", t, c1);
+    revealSvg("s3-svg-shelf", t, c3);
+    revealSvg("s3-svg-len", t, c4);
+    revealSvg("s3-svg-cap", t, c5);
+    revealSvg("s3-svg-thdr", t, c6);
+    revealSvg("s3-svg-tarrow", t, c7);
+    revealEl("s3-nil-box", t, c8);
+    const nilStep = t < c8 + 4.5 ? "s3-nil-a" : (t < c8 + 9.0 ? "s3-nil-b" : "s3-nil-c");
+    for (const id of ["s3-nil-a", "s3-nil-b", "s3-nil-c"]) {
+      document.getElementById(id).style.background = (t >= c8 && id === nilStep) ? "rgba(50,199,176,0.20)" : "transparent";
+    }
+  }
+
+  if (idx === 4) {
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6), c7 = cueStart(s, 7);
+    if (t < c1) setLines("s4-l", 4, []);
+    else if (t < c2) setLines("s4-l", 4, [1, 2]);
+    else if (t < c6) setLines("s4-l", 4, [3], "active-amber");
+    else setLines("s4-l", 4, [3, 4]);
+
+    const oldOp = t >= c6 ? 0.62 : easeOut((t - c1) / 0.28);
+    document.getElementById("s4-old-shelf").setAttribute("opacity", oldOp.toFixed(4));
+    revealSvg("s4-move-arrow", t, c3);
+    revealSvg("s4-new-shelf", t, c4);
+    revealSvg("s4-n0", t, c5, 0.2);
+    revealSvg("s4-n1", t, c5 + 0.12, 0.2);
+    revealSvg("s4-n2", t, c5 + 0.24, 0.2);
+    revealSvg("s4-n3", t, c5 + 0.36, 0.2);
+    revealSvg("s4-n4", t, c5 + 0.50, 0.25);
+    revealSvg("s4-new-hdr", t, c6);
+    revealEl("s4-rule", t, c7);
+  }
+
+  if (idx === 5) {
+    // ZERO-SPOILER Predict: c4 is 4s silent countdown, c5 is reveal!
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c4End = cueEnd(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6);
+    if (t < c1) setLines("s5-l", 4, []);
+    else if (t < c2) setLines("s5-l", 4, [1]);
+    else if (t < c3) setLines("s5-l", 4, [2]);
+    else if (t < c5) setLines("s5-l", 4, [3, 4], "active-amber");
+    else setLines("s5-l", 4, [3, 4], "active-coral");
+
+    revealSvg("s5-svg-base", t, c1);
+    revealSvg("s5-svg-shelf", t, c1);
+    revealSvg("s5-svg-head", t, c2);
+    revealSvg("s5-svg-len", t, c2);
+    revealEl("s5-prompt", t, c3);
+
+    const cdEl = document.getElementById("s5-countdown");
+    if (t >= c4 && t < c4End) {
+      cdEl.style.opacity = "1";
+      const frac = clamp((t - c4) / (c4End - c4), 0, 1);
+      const rem = Math.max(1, Math.ceil((1 - frac) * 4));
+      document.getElementById("s5-cd-num").textContent = String(rem);
+      document.getElementById("s5-cd-ring").setAttribute("stroke-dashoffset", (119.38 * frac).toFixed(2));
+    } else {
+      cdEl.style.opacity = "0";
+    }
+
+    const revealedCap = t >= c5;
+    const revealedMut = t >= c6;
+    // Update head header box (NO cap:5 or 2 SPARE SLOTS before c5; len:4 after c6!)
+    document.getElementById("s5-head-box").setAttribute("stroke", revealedCap ? "#F59E0B" : "#32C7B0");
+    document.getElementById("s5-head-box").setAttribute("fill", revealedCap ? "#2A1F10" : "#162438");
+    document.getElementById("s5-head-title").setAttribute("fill", revealedCap ? "#FCD34D" : "#67F5DF");
+    document.getElementById("s5-head-title").textContent = revealedCap ? "head: had 2 spare slots" : "head := base[:3]";
+    document.getElementById("s5-head-fields").textContent = revealedMut
+      ? "ptr: 0xC00 | len: 4 | cap: 5"
+      : (revealedCap ? "ptr: 0xC00 | len: 3 | cap: 5" : "ptr: 0xC00 | len: 3 | cap: ?");
+
+    // Update turquoise len bracket from len=3 (slots 0..2) to len=4 (slots 0..3) at c6!
+    document.getElementById("s5-len-path").setAttribute("d", revealedMut
+      ? "M 34 324 L 34 346 L 680 346 L 680 324"
+      : "M 34 324 L 34 346 L 512 346 L 512 324");
+    document.getElementById("s5-len-txt").setAttribute("x", revealedMut ? "357" : "273");
+    document.getElementById("s5-len-txt").textContent = revealedMut ? "head len = 4  (grew into slot [3]!)" : "head len = 3";
+
+    // Reveal cap bracket ONLY after countdown (c5)
+    revealSvg("s5-svg-cap", t, c5);
+
+    // Mutate slot [3] from 40 to 999 at c6
+    document.getElementById("s5-slot3-val").textContent = revealedMut ? "999" : "40";
+    document.getElementById("s5-slot3-val").setAttribute("fill", revealedMut ? "#FF6B6B" : "#EDF4FF");
+    document.getElementById("s5-slot3-lbl").setAttribute("fill", revealedMut ? "#FCA5A5" : (revealedCap ? "#FCD34D" : "#94A3B8"));
+    document.getElementById("s5-slot3-box").setAttribute("stroke", revealedMut ? "#FF6B6B" : (revealedCap ? "#F59E0B" : "#475569"));
+    document.getElementById("s5-slot3-box").setAttribute("fill", revealedMut ? "#361620" : "#1A2A40");
+    document.getElementById("s5-slot3-box").setAttribute("stroke-dasharray", revealedCap && !revealedMut ? "6 4" : "none");
+    revealSvg("s5-svg-boom", t, c6);
+    revealEl("s5-term", t, c6);
+  }
+
+  if (idx === 6) {
+    const c2 = cueStart(s, 2), c4 = cueStart(s, 4), c5 = cueStart(s, 5);
+    revealEl("s6-t1", t, c2);
+    revealEl("s6-t2", t, c4);
+    revealEl("s6-t3", t, c5);
+    document.getElementById("s6-t1").classList.toggle("active-card", t >= c2 && t < c4);
+    document.getElementById("s6-t2").classList.toggle("active-card", t >= c4 && t < c5);
+    document.getElementById("s6-t3").classList.toggle("active-card", t >= c5);
+    const c3 = cueStart(s, 3), c6 = cueStart(s, 6);
+    document.getElementById("s6-mut").style.background = (t >= c3 + 1.0) ? "rgba(255,107,107,0.28)" : "transparent";
+    document.getElementById("s6-shallow").style.background = (t >= c6) ? "rgba(245,158,11,0.30)" : "transparent";
+    document.getElementById("s6-t1").classList.toggle("active-card", t >= c2 && t < c3 + 1.0);
+    document.getElementById("s6-t1").style.boxShadow = (t >= c3 + 1.0 && t < c4) ? "0 0 0 3px rgba(255,107,107,0.55)" : "";
+  }
+
+  if (idx === 7) {
+    // NEW SCENE: Range over a slice — copy vs index
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6);
+    if (t < c1) setLines("s7-l", 8, []);
+    else if (t < c4) setLines("s7-l", 8, [1, 2, 3, 4], "active-amber");
+    else if (t < c6) setLines("s7-l", 8, [5, 6, 7, 8]);
+    else setLines("s7-l", 8, [6, 7]);
+
+    revealSvg("s7-svg-shelf", t, c1);
+    const copyDim = t >= c4 ? 0.72 : easeOut((t - c2) / 0.28);
+    document.getElementById("s7-svg-copy").setAttribute("opacity", copyDim.toFixed(4));
+    const unchDim = t >= c4 ? 0.72 : easeOut((t - c3) / 0.28);
+    document.getElementById("s7-svg-unchanged").setAttribute("opacity", unchDim.toFixed(4));
+
+    const directMut = t >= c5;
+    document.getElementById("s7-slot0-price").textContent = directMut ? "Price: 500 → 1000" : "Price: 500";
+    document.getElementById("s7-slot0-price").setAttribute("fill", directMut ? "#86EFAC" : "#EDF4FF");
+    document.getElementById("s7-slot0-box").setAttribute("stroke", directMut ? "#22C55E" : "#32C7B0");
+    document.getElementById("s7-slot1-price").textContent = directMut ? "Price: 800 → 1600" : "Price: 800";
+    document.getElementById("s7-slot1-price").setAttribute("fill", directMut ? "#86EFAC" : "#EDF4FF");
+    document.getElementById("s7-slot1-box").setAttribute("stroke", directMut ? "#22C55E" : "#32C7B0");
+
+    revealSvg("s7-svg-direct", t, c5);
+    revealEl("s7-rule", t, c6);
+  }
+
+  if (idx === 8) {
+    // Map: cloakroom (was v2 Scene 7)
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c5 = cueStart(s, 5), c6 = cueStart(s, 6);
+    if (t < c1) setLines("s8-l", 5, []);
+    else if (t < c2) setLines("s8-l", 5, [1]);
+    else if (t < c3) setLines("s8-l", 5, [2]);
+    else if (t < c5) setLines("s8-l", 5, [3], "active-coral");
+    else if (t < c6) setLines("s8-l", 5, [4]);
+    else setLines("s8-l", 5, [5]);
+
+    revealSvg("s8-svg-nil", t, c1);
+    revealSvg("s8-svg-read", t, c2);
+    revealSvg("s8-svg-write", t, c3);
+    revealEl("s8-panic-box", t, c3);
+    revealSvg("s8-svg-rack", t, c5);
+    revealSvg("s8-hook-1", t, c6);
+  }
+
+  if (idx === 9) {
+    // Map rules: progressive sub-items every ~5-7s (ZERO static stretches!)
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6), c7 = cueStart(s, 7);
+    revealEl("s9-col1", t, c1 - 0.1);
+    revealEl("s9-r1a", t, c1);
+    revealEl("s9-r1b", t, c2);
+    revealEl("s9-r1c", t, c3);
+
+    revealEl("s9-col2", t, c4 - 0.1);
+    revealEl("s9-r2a", t, c4);
+    revealEl("s9-r2b", t, c4 + 1.2);
+    revealEl("s9-r2c", t, c4 + 3.2);
+
+    revealEl("s9-col3", t, c5 - 0.1);
+    revealEl("s9-r3a", t, c5);
+    revealEl("s9-r3b", t, c6);
+
+    revealEl("s9-r4", t, c7);
+
+    document.getElementById("s9-col1").classList.toggle("active-card", t >= c1 && t < c4);
+    document.getElementById("s9-col2").classList.toggle("active-card", t >= c4 && t < c5);
+    document.getElementById("s9-col3").classList.toggle("active-card", t >= c5 && t < c7);
+  }
+
+  if (idx === 10) {
+    // Struct (was v2 Scene 9)
+    const c1 = cueStart(s, 1), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6);
+    if (t < c1) setLines("s10-l", 10, []);
+    else if (t < c3) setLines("s10-l", 10, [1,2,3,4,5,6]);
+    else if (t < c5) setLines("s10-l", 10, [7,8,9,10]);
+    else setLines("s10-l", 10, [5,7,8,9,10]);
+
+    revealSvg("s10-svg-form", t, c1);
+    revealSvg("s10-f1", t, c1 + 0.1);
+    revealSvg("s10-f2", t, c1 + 0.25);
+    revealSvg("s10-f3", t, c1 + 0.40);
+    revealSvg("s10-f4", t, c1 + 0.55);
+    revealSvg("s10-v1", t, c4);
+    revealSvg("s10-v2", t, c4 + 0.2);
+    revealSvg("s10-v3", t, c4 + 0.4);
+    revealSvg("s10-v4", t, c5);
+    revealEl("s10-best", t, c6);
+  }
+
+  if (idx === 11) {
+    // ZERO-SPOILER Predict shallow copy trap: c4 is 4s silent countdown, c5 is reveal!
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c4End = cueEnd(s, 4), c5 = cueStart(s, 5);
+    if (t < c1) setLines("s11-l", 5, []);
+    else if (t < c2) setLines("s11-l", 5, [1]);
+    else if (t < c3) setLines("s11-l", 5, [2, 3]);
+    else if (t < c5) setLines("s11-l", 5, [4, 5], "active-amber");
+    else setLines("s11-l", 5, [4, 5], "active-coral");
+
+    revealEl("s11-prompt", t, c3);
+
+    const cdEl = document.getElementById("s11-countdown");
+    if (t >= c4 && t < c4End) {
+      cdEl.style.opacity = "1";
+      const frac = clamp((t - c4) / (c4End - c4), 0, 1);
+      const rem = Math.max(1, Math.ceil((1 - frac) * 4));
+      document.getElementById("s11-cd-num").textContent = String(rem);
+      document.getElementById("s11-cd-ring").setAttribute("stroke-dashoffset", (119.38 * frac).toFixed(2));
+    } else {
+      cdEl.style.opacity = "0";
+    }
+
+    const revealed = t >= c5;
+    document.getElementById("s11-panel-lbl").textContent = revealed
+      ? "MEMORY MODEL — SHALLOW STRUCT COPY REVEALED"
+      : "TRACE IN YOUR HEAD — WHAT HAPPENS IN MEMORY?";
+    document.getElementById("s11-svg-mystery").setAttribute("opacity", revealed ? "0" : "1");
+    revealSvg("s11-svg-reveal", t, c5);
+    revealEl("s11-term", t, c5);
+    const c6 = cueStart(s, 6), c7 = cueStart(s, 7);
+    if (t >= c5) setLines("s11-l", 5, t >= c7 ? [1, 2, 3, 4] : [4, 5], t >= c7 ? "active" : "active-coral");
+    const sbx = document.getElementById("s11-shared-box");
+    sbx.setAttribute("stroke-width", t >= c6 ? "7" : "3");
+    sbx.setAttribute("stroke", t >= c6 ? "#FCD34D" : "#FF6B6B");
+  }
+
+  if (idx === 12) {
+    // Complete Set idiom + Decision Table
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6);
+    revealEl("s12-set", t, c1);
+    document.getElementById("s12-set-ops").style.opacity = easeOut((t - c2) / 0.28).toFixed(4);
+    revealEl("s12-r1", t, c4);
+    revealEl("s12-r2", t, c5);
+    revealEl("s12-r3", t, c6);
+    revealEl("s12-r4", t, c6 + 2.2);
+    document.getElementById("s12-r1").classList.toggle("row-hl", t >= c4 && t < c5);
+    document.getElementById("s12-r2").classList.toggle("row-hl", t >= c5 && t < c6);
+    document.getElementById("s12-r3").classList.toggle("row-hl", t >= c6 && t < c6 + 2.2);
+    document.getElementById("s12-r4").classList.toggle("row-hl", t >= c6 + 2.2);
+  }
+
+  if (idx === 13) {
+    // Lesson Recap
+    const c1 = cueStart(s, 1), c2 = cueStart(s, 2), c3 = cueStart(s, 3), c4 = cueStart(s, 4), c5 = cueStart(s, 5), c6 = cueStart(s, 6);
+    revealEl("s13-c1", t, c1 - 0.1);
+    revealEl("s13-v1", t, c1);
+    revealEl("s13-v2", t, c1 + 1.2);
+    revealEl("s13-v3", t, c2);
+    revealEl("s13-v4", t, c2 + 1.4);
+
+    revealEl("s13-c2", t, c3 - 0.1);
+    revealEl("s13-m1", t, c3);
+    revealEl("s13-m2", t, c3 + 1.2);
+    revealEl("s13-m3", t, c3 + 2.6);
+    revealEl("s13-m4", t, c4);
+
+    revealEl("s13-c3", t, c5 - 0.1);
+    revealEl("s13-p1", t, c5);
+    revealEl("s13-p2", t, c5 + 1.1);
+    revealEl("s13-p3", t, c5 + 2.2);
+
+    revealEl("s13-next", t, c6);
+  }
+};
+</script>
+</body>
+</html>

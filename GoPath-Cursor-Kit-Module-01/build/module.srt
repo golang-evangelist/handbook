@@ -1,0 +1,4343 @@
+1
+00:00:00,571 --> 00:00:06,571
+Welcome to GoPath. This is Basic
+Module 01: Go Getting Started.
+
+2
+00:00:06,571 --> 00:00:12,438
+In the next hour, you will go from one
+line of Go to a real, working project.
+
+3
+00:00:12,438 --> 00:00:18,571
+You only need basic programming experience
+in any language, and a recent Go installed.
+
+4
+00:00:18,571 --> 00:00:23,291
+Along the way, we will build
+pieces of one small online shop.
+
+5
+00:00:23,291 --> 00:00:31,478
+Prices, discounts, orders, and accounts. The
+shop stays the same, so only the Go is new.
+
+6
+00:00:31,478 --> 00:00:35,851
+Every amount in our shop is
+stored as a whole number of cents.
+
+7
+00:00:35,851 --> 00:00:40,781
+You will not memorize syntax.
+You will see what happens underneath it.
+
+8
+00:00:42,654 --> 00:00:47,561
+Watching is not the same as learning.
+Four habits will make this stick.
+
+9
+00:00:47,561 --> 00:00:53,454
+First, predict. When a countdown appears,
+say your answer before it ends.
+
+10
+00:00:53,454 --> 00:00:59,348
+Second, type along. Pause the video
+and run the examples yourself.
+
+11
+00:00:59,348 --> 00:01:05,668
+Third, say it out loud. If you can
+explain an idea simply, you own it.
+
+12
+00:01:05,668 --> 00:01:12,254
+Fourth, come back. Revisit the recaps
+tomorrow, while the ideas are still fresh.
+
+13
+00:01:12,254 --> 00:01:17,486
+You do not need to catch everything the
+first time. Steady practice beats speed.
+
+14
+00:01:19,196 --> 00:01:24,956
+We will use the eighty-twenty principle.
+A few ideas do most of the work.
+
+15
+00:01:24,956 --> 00:01:28,903
+The first hour covers those vital few ideas.
+
+16
+00:01:28,903 --> 00:01:34,316
+The last fifteen minutes cover the rest.
+You can safely leave that for later.
+
+17
+00:01:34,316 --> 00:01:39,383
+Each lesson ends by listing exactly
+what was left for that final part.
+
+18
+00:01:39,383 --> 00:01:42,156
+Watch the tag in the top left corner.
+
+19
+00:01:42,156 --> 00:01:46,103
+When you see the vital few
+tag, remember that screen.
+
+20
+00:01:46,103 --> 00:01:49,543
+The predict tag means it
+is your turn to think.
+
+21
+00:01:49,543 --> 00:01:54,714
+Other tags tell you whether you are
+seeing a model, a mechanism, or a trap.
+
+22
+00:01:56,446 --> 00:02:02,019
+Here is the road ahead. Six lessons,
+and the ideas that matter most.
+
+23
+00:02:02,019 --> 00:02:08,286
+First, Go compiles your source into one
+binary, and checks types before it runs.
+
+24
+00:02:08,286 --> 00:02:14,313
+Second, a module gives your project a
+name, and imports use the full path.
+
+25
+00:02:14,313 --> 00:02:20,393
+Third, every type has a zero value,
+and Go always passes a copy.
+
+26
+00:02:20,393 --> 00:02:24,899
+Fourth, a slice is a small
+header over shared memory.
+
+27
+00:02:24,899 --> 00:02:30,526
+Fifth, errors come back as values,
+and changing data needs a pointer.
+
+28
+00:02:30,526 --> 00:02:35,619
+Sixth, handle failure early,
+and keep the happy path flat.
+
+29
+00:02:35,619 --> 00:02:41,017
+The six dots in the top right show where
+you are. The lit one is the current lesson.
+
+30
+00:02:43,279 --> 00:02:46,959
+Lesson 01.01: Introduction.
+
+31
+00:02:46,959 --> 00:02:52,175
+Why Go exists, how a program starts,
+and what happens before it runs.
+
+32
+00:02:54,071 --> 00:02:58,444
+Imagine your team runs the
+servers behind an online shop.
+
+33
+00:02:58,444 --> 00:03:04,577
+The code base is huge, builds are slow,
+and many customers arrive at once.
+
+34
+00:03:04,577 --> 00:03:11,377
+C and C++ are like a race car. Very
+fast, but hard to keep on the road.
+
+35
+00:03:11,377 --> 00:03:18,684
+Java is a cargo ship. It carries a lot,
+with a large runtime and plenty of complexity.
+
+36
+00:03:18,684 --> 00:03:24,684
+Python is a bicycle. Quick to start,
+but production can cost you later.
+
+37
+00:03:24,684 --> 00:03:31,831
+Go was built as a delivery van. Fast enough,
+simple enough, and good at many jobs at once.
+
+38
+00:03:31,831 --> 00:03:36,764
+None of these languages is the loser.
+Each one makes a different trade.
+
+39
+00:03:36,764 --> 00:03:42,116
+It started at Google around 2007,
+and went public in 2009.
+
+40
+00:03:43,821 --> 00:03:46,478
+Go deliberately narrows your choices.
+
+41
+00:03:46,478 --> 00:03:50,381
+Think of a workshop where
+each tool has one marked spot.
+
+42
+00:03:50,381 --> 00:03:55,314
+There is one standard way to format
+code. A tool does it for you.
+
+43
+00:03:55,314 --> 00:04:00,301
+There is one main way to ship a
+program: a single binary file.
+
+44
+00:04:00,301 --> 00:04:04,434
+There is one built-in model
+for doing many things at once.
+
+45
+00:04:04,434 --> 00:04:09,447
+The language is small. Much of the
+power lives in the standard library.
+
+46
+00:04:09,447 --> 00:04:15,527
+And Go prefers the explicit over the magical.
+Failures are visible in the code.
+
+47
+00:04:15,527 --> 00:04:19,821
+The payoff is that code written
+by a stranger looks familiar.
+
+48
+00:04:19,821 --> 00:04:24,312
+Do not worry about the details yet.
+We will meet each of these again.
+
+49
+00:04:26,029 --> 00:04:32,002
+This is a vital few screen. Go is
+compiled, not interpreted line by line.
+
+50
+00:04:32,002 --> 00:04:37,202
+An interpreter is like a translator
+reading a recipe aloud while you cook.
+
+51
+00:04:37,202 --> 00:04:41,309
+Go is more like a cookbook
+translated and printed in advance.
+
+52
+00:04:41,309 --> 00:04:45,789
+The compiler checks your source
+and turns it into machine code.
+
+53
+00:04:45,789 --> 00:04:50,536
+If a name is misspelled or a type
+is wrong, the build stops here.
+
+54
+00:04:50,536 --> 00:04:55,602
+The linker packs in the library
+code you need, plus the Go runtime.
+
+55
+00:04:55,602 --> 00:05:00,056
+The operating system then
+starts that file as a process.
+
+56
+00:05:00,056 --> 00:05:05,576
+Inside it, the runtime manages
+memory and schedules concurrent work.
+
+57
+00:05:05,576 --> 00:05:10,402
+The user runs real machine code,
+so programs start quickly.
+
+58
+00:05:10,402 --> 00:05:16,072
+That is why deployment is often simple.
+Copy one file to the server and run it.
+
+59
+00:05:17,779 --> 00:05:21,752
+Let us open our shop with the
+smallest useful Go program.
+
+60
+00:05:21,752 --> 00:05:27,672
+Every Go file belongs to one package.
+The name main marks a program you can run.
+
+61
+00:05:27,672 --> 00:05:32,179
+A library uses a different
+package name, such as pricing.
+
+62
+00:05:32,179 --> 00:05:38,206
+Next, we import the standard formatting
+package. It lets us print text.
+
+63
+00:05:38,206 --> 00:05:43,832
+The main function is the entry point.
+It takes nothing and returns nothing.
+
+64
+00:05:43,832 --> 00:05:48,499
+The runtime sets itself up first,
+and only then calls main.
+
+65
+00:05:48,499 --> 00:05:52,632
+Inside, we call a print
+function from that package.
+
+66
+00:05:52,632 --> 00:05:57,059
+It writes our message to the
+terminal, followed by a new line.
+
+67
+00:05:57,059 --> 00:06:03,181
+When main returns, the program ends with
+exit code zero, which means success.
+
+68
+00:06:04,904 --> 00:06:08,157
+Go never imports a package behind your back.
+
+69
+00:06:08,157 --> 00:06:12,637
+Remove the import, keep the
+call, and the build stops.
+
+70
+00:06:12,637 --> 00:06:18,077
+The reverse is also an error.
+Import a package and never use it.
+
+71
+00:06:18,077 --> 00:06:22,371
+The compiler rejects that
+too. It is not a warning.
+
+72
+00:06:22,371 --> 00:06:26,877
+The same strictness applies
+to unused local variables.
+
+73
+00:06:26,877 --> 00:06:32,094
+It feels picky at first, but it keeps
+every file's dependencies honest.
+
+74
+00:06:33,821 --> 00:06:37,421
+Time to predict. Look at these three lines.
+
+75
+00:06:37,421 --> 00:06:42,834
+The first holds the number three.
+The second holds the text items.
+
+76
+00:06:42,834 --> 00:06:48,533
+The third adds them together. Does
+this compile, and if so, what prints?
+
+77
+00:06:53,279 --> 00:06:57,972
+It does not compile. Go will
+not add an integer and a string.
+
+78
+00:06:57,972 --> 00:07:03,492
+Static typing works like airport security.
+The problem is caught at the gate.
+
+79
+00:07:03,492 --> 00:07:09,732
+A mistake found now costs seconds.
+The same mistake in production costs far more.
+
+80
+00:07:09,732 --> 00:07:15,341
+To join them, say exactly what you want.
+Here we format both into one string.
+
+81
+00:07:17,029 --> 00:07:20,442
+There are two everyday
+ways to use the compiler.
+
+82
+00:07:20,442 --> 00:07:26,416
+The go run command is a rehearsal.
+It compiles your code and runs it right away.
+
+83
+00:07:26,416 --> 00:07:29,002
+Nothing new is left in your folder.
+
+84
+00:07:29,002 --> 00:07:32,202
+That makes it perfect for quick experiments.
+
+85
+00:07:32,202 --> 00:07:38,389
+The go build command is the recorded album.
+It writes a binary file that stays.
+
+86
+00:07:38,389 --> 00:07:43,696
+You can run that file again, without
+compiling and without Go installed.
+
+87
+00:07:43,696 --> 00:07:48,922
+The other machine only needs the same
+operating system and architecture.
+
+88
+00:07:48,922 --> 00:07:54,169
+Both use the same compiler. Rehearse
+while learning, and build when you ship.
+
+89
+00:07:55,904 --> 00:08:02,544
+In C, you free memory by hand. In Go,
+a garbage collector does that for you.
+
+90
+00:08:02,544 --> 00:08:07,851
+Picture a library. As long as
+someone holds a book, it stays out.
+
+91
+00:08:07,851 --> 00:08:13,317
+When nobody refers to an object anymore,
+it becomes eligible for cleanup.
+
+92
+00:08:13,317 --> 00:08:18,437
+Later, the collector reclaims
+that memory. You never call free.
+
+93
+00:08:18,437 --> 00:08:23,877
+This removes a whole family of bugs,
+like freeing the same memory twice.
+
+94
+00:08:23,877 --> 00:08:29,184
+Most of this work overlaps with your
+program, which keeps pauses short.
+
+95
+00:08:29,184 --> 00:08:35,412
+Memory still has a cost. For now, just
+write code and let the runtime clean up.
+
+96
+00:08:37,154 --> 00:08:43,607
+Go makes concurrent work cheap. Put the word
+go before a call, and it runs concurrently.
+
+97
+00:08:43,607 --> 00:08:47,287
+That lightweight unit of
+work is called a goroutine.
+
+98
+00:08:47,287 --> 00:08:52,594
+Think of a restaurant. There are
+many tables, but only a few waiters.
+
+99
+00:08:52,594 --> 00:08:58,701
+The Go scheduler moves goroutines across
+a small pool of operating system threads.
+
+100
+00:08:58,701 --> 00:09:03,661
+So one goroutine is not one thread.
+You can have thousands of them.
+
+101
+00:09:03,661 --> 00:09:08,541
+Each one starts with a very small
+stack, which grows only when needed.
+
+102
+00:09:08,541 --> 00:09:15,074
+Concurrency means juggling tasks. Parallelism
+means doing them at the same instant.
+
+103
+00:09:15,074 --> 00:09:18,516
+One waiter switching between
+tables is concurrent.
+
+104
+00:09:18,516 --> 00:09:21,954
+Several waiters serving together are parallel.
+
+105
+00:09:21,954 --> 00:09:25,283
+Channels and safe sharing
+come later in the course.
+
+106
+00:09:26,987 --> 00:09:31,974
+Here is another prediction.
+The first print runs in a new goroutine.
+
+107
+00:09:31,974 --> 00:09:35,734
+The second print runs in
+main, and then main ends.
+
+108
+00:09:35,734 --> 00:09:38,520
+Is the receipt message guaranteed to appear?
+
+109
+00:09:43,279 --> 00:09:47,439
+No. Starting a goroutine does not wait for it.
+
+110
+00:09:47,439 --> 00:09:51,119
+When main returns, the whole program exits.
+
+111
+00:09:51,119 --> 00:09:56,239
+It is like the owner locking the shop.
+Everyone inside stops working.
+
+112
+00:09:56,239 --> 00:10:02,239
+Sometimes the message may slip through.
+Without coordination, nothing is promised.
+
+113
+00:10:02,239 --> 00:10:06,444
+Later you will learn proper tools
+for waiting until the work is done.
+
+114
+00:10:08,154 --> 00:10:12,634
+Before we finish, here are three
+ideas that keep coming back.
+
+115
+00:10:12,634 --> 00:10:19,194
+One: every variable starts with a
+zero value. An unset integer is zero.
+
+116
+00:10:19,194 --> 00:10:24,261
+Two: a capital first letter
+exports a name to other packages.
+
+117
+00:10:24,261 --> 00:10:27,994
+That is why the print function
+starts with a capital P.
+
+118
+00:10:27,994 --> 00:10:33,514
+Three: Go reports ordinary failure
+as an error value that you check.
+
+119
+00:10:33,514 --> 00:10:36,687
+If nothing went wrong, that error is nil.
+
+120
+00:10:36,687 --> 00:10:40,273
+Here the count is five:
+four letters plus the newline.
+
+121
+00:10:41,987 --> 00:10:45,641
+If you come from Java,
+one thing will feel missing.
+
+122
+00:10:45,641 --> 00:10:49,801
+Go has no classes and no
+inheritance between types.
+
+123
+00:10:49,801 --> 00:10:55,054
+Instead, you describe data with
+structs and behavior with functions.
+
+124
+00:10:55,054 --> 00:10:58,654
+Larger things are assembled
+from smaller parts.
+
+125
+00:10:58,654 --> 00:11:05,001
+Shared behavior is described by small
+interfaces, which types satisfy automatically.
+
+126
+00:11:05,001 --> 00:11:08,209
+You will build your first
+example in lesson five.
+
+127
+00:11:09,904 --> 00:11:12,304
+Let us lock in the first lesson.
+
+128
+00:11:12,304 --> 00:11:17,637
+Go compiles to one binary,
+and checks types before the program runs.
+
+129
+00:11:17,637 --> 00:11:21,931
+A program starts in package
+main, in the main function.
+
+130
+00:11:21,931 --> 00:11:27,237
+Avoid unused imports, and do not
+expect main to wait for goroutines.
+
+131
+00:11:27,237 --> 00:11:31,824
+Also, do not treat a goroutine
+as an operating system thread.
+
+132
+00:11:31,824 --> 00:11:38,517
+Safe to postpone: history, formatting,
+cross-compiling, and where Go fits best.
+
+133
+00:11:38,517 --> 00:11:42,586
+Next, we turn a single
+file into a real project.
+
+134
+00:11:44,904 --> 00:11:49,117
+Lesson 01.02: Starting a Project.
+
+135
+00:11:49,117 --> 00:11:54,832
+Modules, packages, import paths,
+and the tools you will use every day.
+
+136
+00:11:56,696 --> 00:12:03,362
+One file is fine for practice. A real shop
+needs several parts and a stable name.
+
+137
+00:12:03,362 --> 00:12:07,167
+Soon you will want shared
+logic, outside libraries,
+
+138
+00:12:07,167 --> 00:12:10,136
+and builds that behave the same everywhere.
+
+139
+00:12:10,136 --> 00:12:14,749
+Picture a company campus.
+The whole campus is your module.
+
+140
+00:12:14,749 --> 00:12:19,762
+A module is versioned as one unit,
+and it lists its dependencies.
+
+141
+00:12:19,762 --> 00:12:26,242
+Inside the campus are departments. Each
+department is a package, living in one folder.
+
+142
+00:12:26,242 --> 00:12:31,656
+The package is what Go compiles together,
+and where visibility is decided.
+
+143
+00:12:31,656 --> 00:12:37,842
+Inside a department are pages. Those are
+your files, just a way to split the code.
+
+144
+00:12:37,842 --> 00:12:43,709
+Functions in one file can freely use things
+from another file in the same package.
+
+145
+00:12:43,709 --> 00:12:47,355
+All files in one folder
+share the same package name.
+
+146
+00:12:49,071 --> 00:12:54,724
+To start, open an empty folder and
+run go mod init with a module path.
+
+147
+00:12:54,724 --> 00:13:00,351
+It is like registering a business name.
+The folder becomes the root of your module.
+
+148
+00:13:00,351 --> 00:13:07,071
+The first line records the module path. Every
+import inside the project starts with it.
+
+149
+00:13:07,071 --> 00:13:11,657
+The second line records the Go
+version this module expects.
+
+150
+00:13:11,657 --> 00:13:17,444
+Your own version number may differ.
+A newer Go can still build an older module.
+
+151
+00:13:17,444 --> 00:13:21,791
+The path does not need to exist
+online while you work locally.
+
+152
+00:13:21,791 --> 00:13:26,511
+If you plan to publish, use the
+real address of your repository.
+
+153
+00:13:26,511 --> 00:13:31,791
+Choose carefully, because renaming
+it later means editing every import.
+
+154
+00:13:31,791 --> 00:13:37,525
+And that is all it does. No source
+files, no folders, no downloads.
+
+155
+00:13:39,237 --> 00:13:41,957
+Here is a common layout for our shop.
+
+156
+00:13:41,957 --> 00:13:48,144
+The cmd folder holds the front counters.
+Each subfolder is one program.
+
+157
+00:13:48,144 --> 00:13:53,024
+This folder name is only a convention.
+Go does not require it.
+
+158
+00:13:53,024 --> 00:13:57,851
+The internal folder is the stockroom,
+where the shared logic lives.
+
+159
+00:13:57,851 --> 00:14:02,891
+Both programs reuse the same
+pricing code instead of copying it.
+
+160
+00:14:02,891 --> 00:14:09,504
+Keep the main packages small. They read input
+and hand the real work to other packages.
+
+161
+00:14:09,504 --> 00:14:14,571
+Unlike cmd, the internal folder
+is enforced by the Go tool.
+
+162
+00:14:14,571 --> 00:14:18,384
+To run one program,
+point go run at its folder.
+
+163
+00:14:18,384 --> 00:14:23,051
+That builds the whole package,
+even when it spans several files.
+
+164
+00:14:23,051 --> 00:14:28,312
+Go finds the module by searching upward
+from your current folder for go.mod.
+
+165
+00:14:30,029 --> 00:14:33,602
+Our module is example dot com slash shop.
+
+166
+00:14:33,602 --> 00:14:37,229
+The pricing package lives
+in the internal folder.
+
+167
+00:14:37,229 --> 00:14:40,453
+Which of these two imports
+works inside a module?
+
+168
+00:14:45,196 --> 00:14:50,449
+Only the second one. Relative imports
+are not allowed in module mode.
+
+169
+00:14:50,449 --> 00:14:54,396
+An import path is a full postal address.
+
+170
+00:14:54,396 --> 00:14:59,116
+First comes the city, which is
+the module path from go.mod.
+
+171
+00:14:59,116 --> 00:15:03,436
+Then comes the street,
+the folder path from the module root.
+
+172
+00:15:03,436 --> 00:15:09,462
+The address is the same from any folder in
+the module, and on any operating system.
+
+173
+00:15:09,462 --> 00:15:12,505
+The file name is never part of the import.
+
+174
+00:15:14,196 --> 00:15:18,462
+Here is the heart of this lesson:
+one package calling another.
+
+175
+00:15:18,462 --> 00:15:24,142
+Our pricing package offers a discount
+function. Prices are whole cents.
+
+176
+00:15:24,142 --> 00:15:28,756
+The capital D exports it,
+so other packages can call it.
+
+177
+00:15:28,756 --> 00:15:32,916
+Files inside the pricing package
+could call it either way.
+
+178
+00:15:32,916 --> 00:15:37,742
+Now switch to main. We import
+the package by its full path.
+
+179
+00:15:37,742 --> 00:15:43,342
+Standard library imports go on top,
+and our own come after a blank line.
+
+180
+00:15:43,342 --> 00:15:49,262
+We call the function through the package
+name, with 2000 cents and 15 percent.
+
+181
+00:15:49,262 --> 00:15:54,969
+The name before the dot comes from the package
+clause, which normally matches the folder.
+
+182
+00:15:54,969 --> 00:15:59,716
+Follow the math. The customer pays 85 percent.
+
+183
+00:15:59,716 --> 00:16:04,462
+That is 2000 times 85, divided by 100.
+
+184
+00:16:04,462 --> 00:16:08,249
+The result is 1700 cents.
+
+185
+00:16:08,249 --> 00:16:13,873
+Notice that main knows nothing about the
+formula. That detail stays in pricing.
+
+186
+00:16:15,571 --> 00:16:18,051
+Go gives you two different locks.
+
+187
+00:16:18,051 --> 00:16:23,597
+A lowercase name is a locked drawer.
+Only its own package can open it.
+
+188
+00:16:23,597 --> 00:16:26,851
+Even your own main package cannot call it.
+
+189
+00:16:26,851 --> 00:16:29,997
+The internal folder is the campus gate.
+
+190
+00:16:29,997 --> 00:16:34,984
+Code outside the tree around that
+folder cannot import what is inside.
+
+191
+00:16:34,984 --> 00:16:40,424
+Strictly, the rule covers the tree rooted
+at the parent of the internal folder.
+
+192
+00:16:40,424 --> 00:16:45,784
+Inside that tree, an exported name in
+an internal package works normally.
+
+193
+00:16:45,784 --> 00:16:50,306
+So use lowercase to hide a name,
+and internal to hide a package.
+
+194
+00:16:52,029 --> 00:16:57,389
+Look at this print call. It has two
+placeholders but only one value.
+
+195
+00:16:57,389 --> 00:17:00,552
+What will go build do?
+And what will go vet do?
+
+196
+00:17:05,321 --> 00:17:10,494
+The build succeeds. The compiler
+does not check format strings.
+
+197
+00:17:10,494 --> 00:17:14,787
+At runtime, the output contains
+an ugly missing marker.
+
+198
+00:17:14,787 --> 00:17:18,601
+But go vet catches the mistake
+before you run anything.
+
+199
+00:17:18,601 --> 00:17:22,254
+A passing build does not
+mean the code is right.
+
+200
+00:17:22,254 --> 00:17:27,425
+Vet is helpful, but it does not find
+everything, so you still need tests.
+
+201
+00:17:29,154 --> 00:17:32,967
+Make this loop a habit after
+every meaningful change.
+
+202
+00:17:32,967 --> 00:17:39,101
+First, format. Like a typesetter,
+the formatter cleans up layout only.
+
+203
+00:17:39,101 --> 00:17:44,674
+Second, vet. Like a fact-checker,
+it looks for suspicious code.
+
+204
+00:17:44,674 --> 00:17:50,007
+Third, test. Your tests confirm
+the behavior you expect.
+
+205
+00:17:50,007 --> 00:17:53,474
+Finally, build the binary you want to keep.
+
+206
+00:17:53,474 --> 00:17:57,501
+The bin folder is just a tidy
+place to keep the output.
+
+207
+00:17:57,501 --> 00:18:00,674
+Each step catches a different kind of problem.
+
+208
+00:18:00,674 --> 00:18:05,226
+The three dots in these commands mean
+this folder and everything below it.
+
+209
+00:18:06,946 --> 00:18:10,812
+When you add an outside library,
+Go records it for you.
+
+210
+00:18:10,812 --> 00:18:15,106
+The required module and
+its version go into go.mod.
+
+211
+00:18:15,106 --> 00:18:20,279
+Let the Go commands edit this file
+rather than changing versions by hand.
+
+212
+00:18:20,279 --> 00:18:24,946
+Checksums go into go.sum,
+like a tamper seal on a parcel.
+
+213
+00:18:24,946 --> 00:18:30,039
+If the same version ever arrives with
+different content, Go refuses it.
+
+214
+00:18:30,039 --> 00:18:35,559
+Then go mod tidy adds what is missing
+and removes what you no longer use.
+
+215
+00:18:35,559 --> 00:18:39,426
+Run it whenever you add or
+remove an outside import.
+
+216
+00:18:39,426 --> 00:18:44,325
+Commit both files. Leave your local
+binaries out of version control.
+
+217
+00:18:46,029 --> 00:18:50,402
+Picture the team behind our shop
+shipping a nightly stock checker.
+
+218
+00:18:50,402 --> 00:18:55,389
+Their build server vets, tests,
+and compiles it into one file.
+
+219
+00:18:55,389 --> 00:19:00,029
+The production machine downloads
+that single file and runs it.
+
+220
+00:19:00,029 --> 00:19:04,989
+No language runtime to install
+there, and no packages to fetch.
+
+221
+00:19:04,989 --> 00:19:10,190
+Meanwhile, the internal folder keeps other
+teams from depending on private code.
+
+222
+00:19:11,904 --> 00:19:13,531
+Time to recap.
+
+223
+00:19:13,531 --> 00:19:19,104
+A module holds packages.
+A package is one folder of files.
+
+224
+00:19:19,104 --> 00:19:22,837
+Import with the module
+path plus the folder path.
+
+225
+00:19:22,837 --> 00:19:27,557
+Avoid relative imports, and do
+not rely on the build alone.
+
+226
+00:19:27,557 --> 00:19:32,384
+And remember that internal does not
+hide anything from your own code.
+
+227
+00:19:32,384 --> 00:19:39,424
+Safe to postpone: the old workspace mode,
+several commands, and project trade-offs.
+
+228
+00:19:39,424 --> 00:19:42,331
+Next up: the basic data types.
+
+229
+00:19:44,613 --> 00:19:49,786
+Lesson 01.03: Working
+with Primitive Data Types.
+
+230
+00:19:49,786 --> 00:19:55,773
+Numbers, text, constants,
+and pointers, and why Go always copies.
+
+231
+00:19:57,655 --> 00:20:02,481
+Every variable in Go has two
+things: a type and a value.
+
+232
+00:20:02,481 --> 00:20:09,228
+The type is fixed when you compile. It decides
+size, allowed operations, and the default.
+
+233
+00:20:09,228 --> 00:20:14,321
+Once a variable is an integer,
+it stays an integer for its whole life.
+
+234
+00:20:14,321 --> 00:20:18,455
+If you give no value,
+Go fills in the zero value.
+
+235
+00:20:18,455 --> 00:20:24,215
+Think of a fresh scoreboard. It never
+shows random leftovers from the last game.
+
+236
+00:20:24,215 --> 00:20:28,908
+A boolean starts as false.
+A number starts as zero.
+
+237
+00:20:28,908 --> 00:20:32,855
+A string starts empty,
+and a pointer starts as nil.
+
+238
+00:20:32,855 --> 00:20:37,841
+You can print all four right away.
+The result is always the same.
+
+239
+00:20:37,841 --> 00:20:42,137
+Design your own types so that
+their zero value is already useful.
+
+240
+00:20:43,863 --> 00:20:48,556
+A boolean is a light switch.
+It is either on or off.
+
+241
+00:20:48,556 --> 00:20:53,730
+Use it directly as a condition.
+There is no need to compare it with true.
+
+242
+00:20:53,730 --> 00:20:59,196
+Combine conditions with the
+usual and, or, and not operators.
+
+243
+00:20:59,196 --> 00:21:01,970
+Go will not treat a number as a boolean.
+
+244
+00:21:01,970 --> 00:21:05,970
+One does not mean true here,
+so this fails to compile.
+
+245
+00:21:05,970 --> 00:21:10,673
+Write the comparison you mean,
+such as quantity greater than zero.
+
+246
+00:21:12,363 --> 00:21:16,603
+Inside a function, you have
+two ways to create a variable.
+
+247
+00:21:16,603 --> 00:21:21,190
+Use var when you want the zero value,
+or want to spell out the type.
+
+248
+00:21:21,190 --> 00:21:25,936
+Use the short form when the value
+on the right makes the type obvious.
+
+249
+00:21:25,936 --> 00:21:30,470
+Go infers the type from the value.
+Here count becomes an int.
+
+250
+00:21:30,470 --> 00:21:34,763
+The short form needs at least
+one new variable on the left.
+
+251
+00:21:34,763 --> 00:21:38,576
+Here the error is new,
+so count is simply updated.
+
+252
+00:21:38,576 --> 00:21:44,603
+If nothing is new, the compiler stops
+you. Use a plain equals sign instead.
+
+253
+00:21:44,603 --> 00:21:49,970
+Outside functions, at package level,
+only var and const are allowed.
+
+254
+00:21:51,655 --> 00:21:56,855
+Go has integers in several fixed sizes,
+like a set of measuring jugs.
+
+255
+00:21:56,855 --> 00:22:00,455
+An eight bit integer holds only a small range.
+
+256
+00:22:00,455 --> 00:22:04,668
+The number in the name is
+how many bits the value uses.
+
+257
+00:22:04,668 --> 00:22:08,695
+Thirty-two bits reach about
+two billion in each direction.
+
+258
+00:22:08,695 --> 00:22:14,455
+Sixty-four bits are the safe home for
+money in cents and for database IDs.
+
+259
+00:22:14,455 --> 00:22:18,828
+Unsigned versions drop the negatives
+and double the upper limit.
+
+260
+00:22:18,828 --> 00:22:22,348
+For everyday counting, prefer signed integers.
+
+261
+00:22:22,348 --> 00:22:27,655
+Plain int is 32 or 64 bits,
+depending on the platform.
+
+262
+00:22:27,655 --> 00:22:32,524
+So use int locally, and a fixed size
+wherever data leaves your program.
+
+263
+00:22:34,238 --> 00:22:38,931
+Quantity is an int. Price
+is a sixty-four bit integer.
+
+264
+00:22:38,931 --> 00:22:41,586
+We multiply them. What happens?
+
+265
+00:22:46,363 --> 00:22:52,763
+It does not compile. These are two
+distinct types, even on a 64 bit machine.
+
+266
+00:22:52,763 --> 00:22:56,550
+Go never converts between
+numeric types silently.
+
+267
+00:22:56,550 --> 00:23:01,216
+Treat them like two currencies.
+You must exchange one first.
+
+268
+00:23:01,216 --> 00:23:04,896
+This keeps every conversion
+visible to the reader.
+
+269
+00:23:04,896 --> 00:23:08,736
+Convert the quantity,
+and the multiplication works.
+
+270
+00:23:08,736 --> 00:23:13,998
+Be careful going the other way.
+A large value may not fit a smaller type.
+
+271
+00:23:15,696 --> 00:23:20,710
+Floating point numbers look natural
+for prices. They are a trap.
+
+272
+00:23:20,710 --> 00:23:23,856
+Add ten cents and twenty cents as floats.
+
+273
+00:23:23,856 --> 00:23:29,136
+The answer is very close to
+0.3, but not equal to it.
+
+274
+00:23:29,136 --> 00:23:35,670
+Computers store floats in binary. Many
+decimal fractions cannot be stored exactly.
+
+275
+00:23:35,670 --> 00:23:41,856
+It is like paying a third of a dollar
+in coins. You get close, never exact.
+
+276
+00:23:41,856 --> 00:23:46,790
+Store money as whole cents in an
+integer, and the math is exact.
+
+277
+00:23:46,790 --> 00:23:51,176
+Floats are still great for
+measurements, graphics, and science.
+
+278
+00:23:52,863 --> 00:24:00,810
+In Go, a string is a read-only sequence of
+bytes. Text is usually encoded as UTF-8.
+
+279
+00:24:00,810 --> 00:24:05,450
+Picture a train of wagons.
+Each wagon carries one byte.
+
+280
+00:24:05,450 --> 00:24:10,436
+Plain English letters take one wagon.
+The accented letter takes two.
+
+281
+00:24:10,436 --> 00:24:15,130
+So the length of this string is five,
+because length counts bytes.
+
+282
+00:24:15,130 --> 00:24:20,143
+A rune is one Unicode code point.
+Counting runes gives four.
+
+283
+00:24:20,143 --> 00:24:25,140
+One character on screen can occasionally
+combine several code points,
+
+284
+00:24:25,140 --> 00:24:27,503
+but runes cover most needs.
+
+285
+00:24:27,503 --> 00:24:32,410
+Indexing a string gives you a single
+byte, which prints as a number.
+
+286
+00:24:32,410 --> 00:24:36,996
+And you cannot change a byte in
+place. Strings are immutable.
+
+287
+00:24:36,996 --> 00:24:41,835
+Joining two strings gives you a new
+string and leaves the originals alone.
+
+288
+00:24:43,530 --> 00:24:47,556
+A range loop over a string
+gives an index and a rune.
+
+289
+00:24:47,556 --> 00:24:52,101
+This text has four characters.
+The second takes two bytes,
+
+290
+00:24:52,101 --> 00:24:54,543
+and the euro sign takes three.
+
+291
+00:24:54,543 --> 00:24:56,951
+Which four indexes will be printed?
+
+292
+00:25:01,696 --> 00:25:05,750
+Zero, one, three, and six.
+
+293
+00:25:05,750 --> 00:25:09,643
+The index is the byte position
+where each rune starts.
+
+294
+00:25:09,643 --> 00:25:14,283
+An ordinary index loop would
+visit every single byte instead.
+
+295
+00:25:14,283 --> 00:25:17,270
+That is why it jumps over the extra bytes.
+
+296
+00:25:17,270 --> 00:25:21,883
+If you slice text by byte count,
+you can cut a character in half.
+
+297
+00:25:21,883 --> 00:25:25,454
+To cut by characters, convert to runes first.
+
+298
+00:25:27,155 --> 00:25:32,648
+Constants are fixed at compile time.
+They suit values that never change.
+
+299
+00:25:32,648 --> 00:25:36,061
+Here we define our own type for order status.
+
+300
+00:25:36,061 --> 00:25:42,648
+Status is based on int, but it is a separate
+type. Mixing the two needs a conversion.
+
+301
+00:25:42,648 --> 00:25:47,155
+Inside a constant block,
+iota works like a ticket machine.
+
+302
+00:25:47,155 --> 00:25:52,461
+The first line gets zero. Each
+following line gets the next number.
+
+303
+00:25:52,461 --> 00:25:56,968
+The later lines repeat the
+same pattern and the same type.
+
+304
+00:25:56,968 --> 00:26:00,355
+A new constant block starts again from zero.
+
+305
+00:26:00,355 --> 00:26:06,061
+Because the zero value is Pending,
+a fresh order starts in a sensible state.
+
+306
+00:26:06,061 --> 00:26:10,779
+Named constants also replace mystery
+numbers scattered through the code.
+
+307
+00:26:12,488 --> 00:26:15,955
+A pointer holds the address of another value.
+
+308
+00:26:15,955 --> 00:26:22,301
+The ampersand takes that address. Think of
+writing a house address on a slip of paper.
+
+309
+00:26:22,301 --> 00:26:26,621
+The star follows the address
+and reads what is inside.
+
+310
+00:26:26,621 --> 00:26:32,781
+In a type, the star means pointer. In an
+expression, it means follow the pointer.
+
+311
+00:26:32,781 --> 00:26:37,288
+Assign through the pointer,
+and the original variable changes.
+
+312
+00:26:37,288 --> 00:26:40,648
+Now balance itself is 250.
+
+313
+00:26:40,648 --> 00:26:46,435
+Go has no pointer arithmetic. You cannot
+step a pointer to the next address.
+
+314
+00:26:46,435 --> 00:26:50,640
+And following a nil pointer
+crashes the program at runtime.
+
+315
+00:26:52,363 --> 00:26:58,256
+Two functions each add a fee of 50.
+One takes a value, the other a pointer.
+
+316
+00:26:58,256 --> 00:27:01,998
+Total starts at 100.
+What do the two prints show?
+
+317
+00:27:06,738 --> 00:27:10,151
+First 100, then 150.
+
+318
+00:27:10,151 --> 00:27:16,418
+Go always passes a copy. The first
+function gets a photocopy of the number.
+
+319
+00:27:16,418 --> 00:27:21,378
+It changes only its own copy,
+which disappears when it returns.
+
+320
+00:27:21,378 --> 00:27:26,898
+The second function also gets a copy,
+but this time a copy of the address.
+
+321
+00:27:26,898 --> 00:27:30,045
+Following that address changes the original.
+
+322
+00:27:30,045 --> 00:27:35,778
+Use values by default. Reach for a
+pointer when a change must be shared.
+
+323
+00:27:35,778 --> 00:27:40,255
+Copying small values is cheap,
+and it keeps surprises away.
+
+324
+00:27:41,988 --> 00:27:45,135
+Here is a quick guide for everyday choices.
+
+325
+00:27:45,135 --> 00:27:48,601
+For a yes or no question, use a boolean.
+
+326
+00:27:48,601 --> 00:27:51,748
+For counters and positions, use int.
+
+327
+00:27:51,748 --> 00:27:56,735
+For money and identifiers,
+use a fixed 64 bit integer.
+
+328
+00:27:56,735 --> 00:28:01,375
+For a fixed set of states,
+define a named type with constants.
+
+329
+00:28:01,375 --> 00:28:04,326
+And for sharing a change, use a pointer.
+
+330
+00:28:06,030 --> 00:28:10,083
+Let us see these choices
+working together on one invoice.
+
+331
+00:28:10,083 --> 00:28:15,043
+The amount uses its own type,
+built on a 64 bit integer.
+
+332
+00:28:15,043 --> 00:28:20,030
+The state is a named type too,
+and its zero value means draft.
+
+333
+00:28:20,030 --> 00:28:23,736
+The paid flag starts false without any setup.
+
+334
+00:28:23,736 --> 00:28:27,630
+Moving the invoice forward
+reads almost like English.
+
+335
+00:28:27,630 --> 00:28:31,985
+Good defaults and clear types do a
+lot of the documentation for you.
+
+336
+00:28:33,696 --> 00:28:36,576
+Let us review the basics of types.
+
+337
+00:28:36,576 --> 00:28:41,883
+Every type has a zero value,
+and conversions are always explicit.
+
+338
+00:28:41,883 --> 00:28:47,110
+Strings are bytes, money is integer
+cents, and arguments are copies.
+
+339
+00:28:47,110 --> 00:28:51,110
+Avoid floats for money and
+counting characters with length.
+
+340
+00:28:51,110 --> 00:28:54,336
+And never follow a pointer that might be nil.
+
+341
+00:28:54,336 --> 00:29:01,910
+Safe to postpone: untyped constants, bit
+shifts, raw strings, and rarer number types.
+
+342
+00:29:01,910 --> 00:29:05,269
+Next, we group values into collections.
+
+343
+00:29:07,571 --> 00:29:11,971
+Lesson 01.04: Working with Collections.
+
+344
+00:29:11,971 --> 00:29:18,289
+Arrays, slices, maps, structs —
+and how Go shares memory under the hood.
+
+345
+00:29:20,154 --> 00:29:25,728
+Almost every Go program gathers data
+into one of four built-in containers.
+
+346
+00:29:25,728 --> 00:29:31,728
+An array is an egg carton: fixed length
+baked into its type, copied in full.
+
+347
+00:29:31,728 --> 00:29:37,701
+A slice is a movable window over a
+shared shelf. It is your daily workhorse.
+
+348
+00:29:37,701 --> 00:29:43,594
+A map is a cloakroom: hand over a key,
+get back a value in constant time.
+
+349
+00:29:43,594 --> 00:29:49,328
+And a struct is a printed form with named,
+typed boxes for a single record.
+
+350
+00:29:49,328 --> 00:29:54,786
+Know which ones copy data and which ones
+share memory, and subtle bugs vanish.
+
+351
+00:29:56,488 --> 00:30:02,408
+Start with an array. Picture a three-slot
+egg carton sitting directly in memory.
+
+352
+00:30:02,408 --> 00:30:08,514
+On the left, fixed holds three
+integers: 10, 20, and 30.
+
+353
+00:30:08,514 --> 00:30:15,288
+When you assign copied equals fixed, Go
+copies the entire carton, element by element.
+
+354
+00:30:15,288 --> 00:30:18,701
+Now change copied slot zero to 99.
+
+355
+00:30:18,701 --> 00:30:25,688
+Watch the right: copied updates to 99,
+while fixed slot zero stays untouched at 10.
+
+356
+00:30:25,688 --> 00:30:29,104
+One crucial rule: length is part of the type.
+
+357
+00:30:29,104 --> 00:30:34,194
+A three-int array and a four-int
+array are completely different types.
+
+358
+00:30:34,194 --> 00:30:38,165
+Because arrays cannot grow
+and always copy everything,
+
+359
+00:30:38,165 --> 00:30:40,664
+you rarely use them directly in Go.
+
+360
+00:30:42,404 --> 00:30:46,671
+When you see the 80/20 tag,
+lock this screen into memory.
+
+361
+00:30:46,671 --> 00:30:52,431
+A slice is not the elements themselves.
+It is a tiny three-field header.
+
+362
+00:30:52,431 --> 00:30:59,151
+Look at the header on the right: a pointer
+to a backing array, a length, and a capacity.
+
+363
+00:30:59,151 --> 00:31:07,338
+Here, make allocates a six-slot shelf, with
+three active slots filled: 10, 20, and 30.
+
+364
+00:31:07,338 --> 00:31:12,511
+The turquoise bracket shows length:
+three elements you can read right now.
+
+365
+00:31:12,511 --> 00:31:15,712
+The dashed amber bracket shows capacity:
+
+366
+00:31:15,712 --> 00:31:20,271
+six total slots before Go
+must allocate a bigger shelf.
+
+367
+00:31:20,271 --> 00:31:24,644
+Now slice it: t equals s
+from index one to three.
+
+368
+00:31:24,644 --> 00:31:28,011
+Notice what happens: t gets its own header,
+
+369
+00:31:28,011 --> 00:31:31,471
+pointing into slot one
+of the exact same shelf.
+
+370
+00:31:31,471 --> 00:31:37,434
+Finally, a nil slice has no backing shelf,
+while an empty literal is non-nil —
+
+371
+00:31:37,434 --> 00:31:40,635
+both have length zero, work with append,
+
+372
+00:31:40,635 --> 00:31:45,957
+and marshal to null versus empty
+brackets in standard encoding/json.
+
+373
+00:31:47,654 --> 00:31:51,948
+What happens when you append to a
+slice whose shelf is already full?
+
+374
+00:31:51,948 --> 00:31:58,321
+Here, s has length four and capacity four.
+Every slot on the shelf is taken.
+
+375
+00:31:58,321 --> 00:32:01,814
+Now we call s equals append s, 50.
+
+376
+00:32:01,814 --> 00:32:07,601
+Go cannot stretch the old array
+in place. Instead, it moves house.
+
+377
+00:32:07,601 --> 00:32:13,398
+First, it allocates a bigger backing
+array — roughly double for small slices,
+
+378
+00:32:13,398 --> 00:32:20,641
+tapering toward 1.25x as slices grow
+large. Here, four slots grow to eight.
+
+379
+00:32:20,641 --> 00:32:28,668
+Next, it copies 10, 20, 30, and 40
+across, and drops 50 into slot four.
+
+380
+00:32:28,668 --> 00:32:33,318
+Finally, append returns an updated
+header pointing to the new shelf,
+
+381
+00:32:33,318 --> 00:32:36,294
+with length five and capacity eight.
+
+382
+00:32:36,294 --> 00:32:42,311
+That is why you must always assign
+the result back: s equals append s, x.
+
+383
+00:32:44,029 --> 00:32:48,349
+Time for another active prediction.
+Trace this carefully.
+
+384
+00:32:48,349 --> 00:32:54,563
+We start with base: five integers,
+10 through 50, on one backing shelf.
+
+385
+00:32:54,563 --> 00:32:59,576
+Line two takes a subslice:
+head equals base up to index three.
+
+386
+00:32:59,576 --> 00:33:03,154
+Pause and check two things:
+what is head's capacity,
+
+387
+00:33:03,154 --> 00:33:09,050
+and when line three appends 999 to head,
+what does base slot three print?
+
+388
+00:33:13,779 --> 00:33:19,779
+head had capacity five — two spare
+slots! So append did not move house.
+
+389
+00:33:19,779 --> 00:33:23,086
+Watch the right: head's length grows to four,
+
+390
+00:33:23,086 --> 00:33:28,339
+and append writes 999 right
+over base's 40 in place.
+
+391
+00:33:28,339 --> 00:33:32,242
+That is why base slot three prints 999.
+
+392
+00:33:33,946 --> 00:33:38,959
+So how do you stop a subslice from
+silently corrupting your original data?
+
+393
+00:33:38,959 --> 00:33:43,066
+Go gives you three tools —
+and one critical distinction.
+
+394
+00:33:43,066 --> 00:33:50,192
+First, the full slice expression: base colon
+three colon three caps capacity at three,
+
+395
+00:33:50,192 --> 00:33:52,613
+forcing append to move house.
+
+396
+00:33:52,613 --> 00:33:55,843
+Careful: it protects only against append!
+
+397
+00:33:55,843 --> 00:34:03,054
+Writing head slot zero equals 777 still
+changes base slot zero because slots zero
+
+398
+00:34:03,054 --> 00:34:05,199
+to two are still shared.
+
+399
+00:34:05,199 --> 00:34:07,313
+For full element isolation,
+
+400
+00:34:07,313 --> 00:34:13,386
+allocate a fresh slice with make and copy
+the elements explicitly with built-in copy.
+
+401
+00:34:13,386 --> 00:34:16,979
+Or in modern Go, call slices.Clone —
+
+402
+00:34:16,979 --> 00:34:20,826
+one crisp line that allocates
+a brand-new backing array.
+
+403
+00:34:20,826 --> 00:34:28,767
+Just remember: slices.Clone is a shallow copy.
+For slices of pointers or nested slices,
+
+404
+00:34:28,767 --> 00:34:30,919
+inner targets are still shared.
+
+405
+00:34:32,613 --> 00:34:37,036
+One more slice trap that trips
+up almost every Go newcomer:
+
+406
+00:34:37,036 --> 00:34:40,239
+ranging over a slice to update elements.
+
+407
+00:34:40,239 --> 00:34:44,235
+Look at the first loop on the
+left: for underscore, it equals
+
+408
+00:34:44,235 --> 00:34:48,159
+range items, it.Price times-equals two.
+
+409
+00:34:48,159 --> 00:34:53,679
+Each iteration copies the element into
+a detached temporary variable called it.
+
+410
+00:34:53,679 --> 00:34:58,314
+Watch the right: you are doubling
+the price on that temporary copy —
+
+411
+00:34:58,314 --> 00:35:01,413
+the real slot on the shelf never changes!
+
+412
+00:35:01,413 --> 00:35:05,851
+Now look at the second loop:
+for i equals range items,
+
+413
+00:35:05,851 --> 00:35:09,013
+items of i dot Price times-equals two.
+
+414
+00:35:09,013 --> 00:35:14,503
+Indexing directly into items reaches
+straight into the backing shelf and mutates
+
+415
+00:35:14,503 --> 00:35:17,039
+the original element in place.
+
+416
+00:35:17,039 --> 00:35:21,357
+Same core rule as always:
+range values are copies;
+
+417
+00:35:21,357 --> 00:35:24,052
+index into the slice when you want to mutate.
+
+418
+00:35:25,779 --> 00:35:32,553
+Next up: maps. Think of a map as a cloakroom
+where every key is a ticket to a hook.
+
+419
+00:35:32,553 --> 00:35:38,499
+Look at line one: var m map of
+string to int. Its zero value is nil.
+
+420
+00:35:38,499 --> 00:35:45,753
+Reading from a nil map is actually safe:
+Go simply hands back the zero value, zero.
+
+421
+00:35:45,753 --> 00:35:51,379
+But try to write m of go equals one
+into a nil map — instant runtime panic.
+
+422
+00:35:51,379 --> 00:35:54,979
+There is no cloakroom rack
+yet to hang that coat on.
+
+423
+00:35:54,979 --> 00:35:59,459
+Always initialize a map first
+with make or a map literal.
+
+424
+00:35:59,459 --> 00:36:05,582
+Once the rack exists, writing m of go equals
+one hangs the ticket cleanly and safely.
+
+425
+00:36:07,321 --> 00:36:11,241
+Four vital map rules will
+save you hours of debugging.
+
+426
+00:36:11,241 --> 00:36:16,193
+First: a missing key returns
+the value type's zero value,
+
+427
+00:36:16,193 --> 00:36:19,534
+so missing looks identical to a stored zero.
+
+428
+00:36:19,534 --> 00:36:27,321
+Use comma-ok: v, ok equals m of go. Now ok
+is false when missing, true when present.
+
+429
+00:36:27,321 --> 00:36:34,254
+To remove an entry, call delete m, key —
+completely safe even when the key is missing.
+
+430
+00:36:34,254 --> 00:36:38,512
+Second: map keys must be
+comparable with double equals.
+
+431
+00:36:38,512 --> 00:36:43,886
+Arrays work only if their element
+type T is comparable; slices, maps,
+
+432
+00:36:43,886 --> 00:36:46,308
+and functions fail to compile.
+
+433
+00:36:46,308 --> 00:36:50,761
+Third: map iteration order
+is intentionally randomized —
+
+434
+00:36:50,761 --> 00:36:54,841
+even between two range
+loops in the exact same run.
+
+435
+00:36:54,841 --> 00:37:03,668
+Need deterministic order? In Go 1.23 and
+later, call slices.Sorted over maps.Keys of m.
+
+436
+00:37:03,668 --> 00:37:08,302
+Fourth: a standard Go map is
+not safe for concurrent writes —
+
+437
+00:37:08,302 --> 00:37:14,968
+concurrent writes crash with a fatal runtime
+error; use a mutex or sync.Map later.
+
+438
+00:37:16,696 --> 00:37:23,603
+Our fourth container is the struct:
+a printed form with fixed, named, typed boxes.
+
+439
+00:37:23,603 --> 00:37:28,563
+Here is our Account record, still
+storing money safely in integer cents.
+
+440
+00:37:28,563 --> 00:37:35,016
+Unlike a map, the compiler checks every field
+name and type before your code ever runs.
+
+441
+00:37:35,016 --> 00:37:40,723
+On line seven, we build an Account with
+a composite literal using named fields.
+
+442
+00:37:40,723 --> 00:37:48,003
+Watch the form on the right fill in:
+ID one, Owner Marko, BalanceCents 2500.
+
+443
+00:37:48,003 --> 00:37:50,574
+Notice what we left out: Active.
+
+444
+00:37:50,574 --> 00:37:56,003
+Go automatically fills any omitted
+field with its zero value, false.
+
+445
+00:37:56,003 --> 00:37:59,998
+Always prefer named fields in
+struct literals so reordering
+
+446
+00:37:59,998 --> 00:38:02,563
+fields later never breaks callers.
+
+447
+00:38:04,279 --> 00:38:10,813
+Second active prediction. Structs are
+values, so assignment copies every field.
+
+448
+00:38:10,813 --> 00:38:15,799
+Look at Order on the left:
+its Items field is a slice of strings.
+
+449
+00:38:15,799 --> 00:38:20,386
+We create order a holding book,
+then assign b equals a.
+
+450
+00:38:20,386 --> 00:38:24,870
+Next, line four sets b.Items slot zero to pen.
+
+451
+00:38:24,870 --> 00:38:30,916
+What does fmt.Println of a.Items
+slot zero print? Pause and predict.
+
+452
+00:38:35,654 --> 00:38:40,153
+It prints pen! Copying a
+struct copies its slice header,
+
+453
+00:38:40,153 --> 00:38:45,068
+so both a and b still point to
+the exact same backing array.
+
+454
+00:38:45,068 --> 00:38:50,543
+Watch the right: changing b.Items slot
+zero overwrites book with pen for both
+
+455
+00:38:50,543 --> 00:38:53,094
+structs — a shallow copy.
+
+456
+00:38:53,094 --> 00:38:59,066
+When you need full independence, explicitly
+clone the inner slice with slices.Clone.
+
+457
+00:39:00,779 --> 00:39:06,113
+One bonus idiom before we choose:
+Go has no built-in Set type.
+
+458
+00:39:06,113 --> 00:39:10,521
+Use a map to an empty struct:
+seen equals map of string to struct
+
+459
+00:39:10,521 --> 00:39:13,633
+empty braces — zero-byte values.
+
+460
+00:39:13,633 --> 00:39:18,766
+Insert a member with seen of go equals
+struct empty braces empty braces,
+
+461
+00:39:18,766 --> 00:39:23,553
+and test membership with underscore,
+ok equals seen of go.
+
+462
+00:39:23,553 --> 00:39:27,899
+Now, four rules for picking the
+right container in real code.
+
+463
+00:39:27,899 --> 00:39:33,979
+Fixed size known at compile time,
+like a 32-byte hash? Reach for an Array.
+
+464
+00:39:33,979 --> 00:39:36,380
+Dynamic ordered list of items?
+
+465
+00:39:36,380 --> 00:39:40,619
+Slice is your default choice
+ninety-nine percent of the time.
+
+466
+00:39:40,619 --> 00:39:45,390
+Fast lookup by key or
+membership in a set? Use a Map.
+
+467
+00:39:45,390 --> 00:39:50,244
+Fixed group of named fields for
+one entity? Always define a Struct.
+
+468
+00:39:51,946 --> 00:39:56,666
+Let's lock in Lesson 01.04
+with our three-column recap.
+
+469
+00:39:56,666 --> 00:40:03,777
+The vital few: arrays copy everything; slices
+are three-field headers over a shared shelf,
+
+470
+00:40:03,777 --> 00:40:06,293
+and range values are copies.
+
+471
+00:40:06,293 --> 00:40:12,996
+Always assign append back, initialize maps
+before writing, check presence with comma-ok,
+
+472
+00:40:12,996 --> 00:40:15,546
+and model records with structs.
+
+473
+00:40:15,546 --> 00:40:19,411
+Classic mistakes to dodge:
+writing to a nil map,
+
+474
+00:40:19,411 --> 00:40:24,257
+appending to a slice parameter inside
+a function without returning it,
+
+475
+00:40:24,257 --> 00:40:27,706
+and uncapped subslices overwriting base.
+
+476
+00:40:27,706 --> 00:40:32,477
+Also watch mutating a range
+loop copy, assuming map order,
+
+477
+00:40:32,477 --> 00:40:35,333
+or forgetting shallow struct copies.
+
+478
+00:40:35,333 --> 00:40:40,194
+Safe to postpone for now: custom
+sorting, struct memory padding,
+
+479
+00:40:40,194 --> 00:40:44,266
+concurrent sync.Map, and struct embedding.
+
+480
+00:40:44,266 --> 00:40:51,671
+Collections mastered. Next up: Lesson
+01.05, Creating Functions and Methods.
+
+481
+00:40:53,988 --> 00:40:59,001
+Lesson 01.05: Creating Functions and Methods.
+
+482
+00:40:59,001 --> 00:41:04,429
+Functions, errors, cleanup,
+and behavior attached to your own types.
+
+483
+00:41:06,321 --> 00:41:10,748
+A function is a named piece
+of work with a clear contract.
+
+484
+00:41:10,748 --> 00:41:16,375
+Without functions, the same pricing
+logic would be copied all over the shop.
+
+485
+00:41:16,375 --> 00:41:22,241
+Think of a vending machine. Inputs go in
+the top, and a result drops out below.
+
+486
+00:41:22,241 --> 00:41:26,748
+Parameters come after the name,
+with the type written after each one.
+
+487
+00:41:26,748 --> 00:41:31,281
+Neighbors of the same type can
+share it. Here both are integers.
+
+488
+00:41:31,281 --> 00:41:34,641
+The result type comes after the parentheses.
+
+489
+00:41:34,641 --> 00:41:39,148
+Call it with 450 cents
+and a quantity of three.
+
+490
+00:41:39,148 --> 00:41:43,655
+The body multiplies them and returns 1350.
+
+491
+00:41:43,655 --> 00:41:48,297
+As with any name, a capital first
+letter would export this function.
+
+492
+00:41:49,988 --> 00:41:56,308
+This is the most important pattern in Go.
+A function can return several results.
+
+493
+00:41:56,308 --> 00:41:59,881
+By convention, the last result is an error.
+
+494
+00:41:59,881 --> 00:42:02,629
+The error type is a built-in interface.
+
+495
+00:42:02,629 --> 00:42:06,041
+Anything that can describe
+a failure can be one.
+
+496
+00:42:06,041 --> 00:42:11,828
+Picture a courier. You get either your
+parcel, or a note saying what went wrong.
+
+497
+00:42:11,828 --> 00:42:17,321
+If the amount is larger than the balance,
+we return zero and a new error.
+
+498
+00:42:17,321 --> 00:42:22,068
+On failure, the first result
+is normally the zero value.
+
+499
+00:42:22,068 --> 00:42:25,988
+Otherwise we return the
+remaining balance and nil.
+
+500
+00:42:25,988 --> 00:42:29,028
+A nil error means that everything worked.
+
+501
+00:42:29,028 --> 00:42:34,708
+There are no hidden exceptions. The chance
+of failure is written in the signature.
+
+502
+00:42:34,708 --> 00:42:39,743
+It adds lines to your code,
+but every failure path is in plain sight.
+
+503
+00:42:41,446 --> 00:42:46,433
+The caller has one duty: check
+the error before using the value.
+
+504
+00:42:46,433 --> 00:42:50,966
+Here the text is not a valid
+number, so parsing fails.
+
+505
+00:42:50,966 --> 00:42:56,593
+We handle it and leave. The value
+is only trusted below that check.
+
+506
+00:42:56,593 --> 00:43:01,340
+Put the check directly under the call,
+so no reader has to hunt for it.
+
+507
+00:43:01,340 --> 00:43:06,380
+You can throw an error away with an
+underscore. The compiler allows it.
+
+508
+00:43:06,380 --> 00:43:10,700
+But now a broken input silently
+becomes a price of zero.
+
+509
+00:43:10,700 --> 00:43:14,886
+In real code, handle the
+error or pass it back up.
+
+510
+00:43:14,886 --> 00:43:19,167
+Avoid logging an error and then
+carrying on as if nothing happened.
+
+511
+00:43:20,905 --> 00:43:25,091
+Sometimes a function should
+accept any number of values.
+
+512
+00:43:25,091 --> 00:43:29,598
+Three dots before the type make
+the last parameter variadic.
+
+513
+00:43:29,598 --> 00:43:35,065
+A function can have only one variadic
+parameter, and it must come last.
+
+514
+00:43:35,065 --> 00:43:41,758
+Inside the function, those values arrive
+together in one slice, like items in a basket.
+
+515
+00:43:41,758 --> 00:43:45,491
+Pass two prices, and the basket holds two.
+
+516
+00:43:45,491 --> 00:43:50,398
+Already have a slice? Add three
+dots after it to pass it in.
+
+517
+00:43:50,398 --> 00:43:54,878
+Without those dots, passing
+the slice is a compile error.
+
+518
+00:43:54,878 --> 00:43:59,385
+Passing nothing is fine.
+The slice is simply empty.
+
+519
+00:43:59,385 --> 00:44:04,696
+You have used this already. The print
+function accepts any number of values.
+
+520
+00:44:06,405 --> 00:44:11,338
+The defer keyword schedules a call
+for the moment the function exits.
+
+521
+00:44:11,338 --> 00:44:15,391
+It runs however the function
+leaves, through any return.
+
+522
+00:44:15,391 --> 00:44:20,511
+That keeps setup and cleanup side
+by side, where you can see both.
+
+523
+00:44:20,511 --> 00:44:25,471
+The first deferred call goes on the
+bottom of a stack, like a plate.
+
+524
+00:44:25,471 --> 00:44:28,005
+The second one goes on top.
+
+525
+00:44:28,005 --> 00:44:30,565
+The normal body runs first.
+
+526
+00:44:30,565 --> 00:44:36,271
+On exit, the top plate comes
+off first. Last in, first out.
+
+527
+00:44:36,271 --> 00:44:41,258
+The classic use is closing a file
+right after you open it successfully.
+
+528
+00:44:41,258 --> 00:44:46,263
+Place it after the error check, so you
+only close a file that really opened.
+
+529
+00:44:47,988 --> 00:44:52,255
+We defer a print of the price,
+then change the price.
+
+530
+00:44:52,255 --> 00:44:55,448
+What does this function
+print, and in what order?
+
+531
+00:45:00,196 --> 00:45:04,516
+Now 200 comes first. Then deferred 100.
+
+532
+00:45:04,516 --> 00:45:09,316
+The call waits, but its arguments
+are evaluated immediately.
+
+533
+00:45:09,316 --> 00:45:13,503
+Think of it as taking a snapshot
+of the arguments right now.
+
+534
+00:45:13,503 --> 00:45:17,876
+Changing the variable later
+does not touch that saved value.
+
+535
+00:45:17,876 --> 00:45:22,410
+To see the final value, wrap
+the print in a function literal.
+
+536
+00:45:22,410 --> 00:45:26,041
+That literal reads the
+variable when it finally runs.
+
+537
+00:45:27,738 --> 00:45:30,965
+A method is a function attached to a type.
+
+538
+00:45:30,965 --> 00:45:36,431
+The attachment is the receiver, written
+in parentheses before the method name.
+
+539
+00:45:36,431 --> 00:45:40,911
+It works like a name tag that says
+which type this function serves.
+
+540
+00:45:40,911 --> 00:45:44,991
+Inside the method, you reach
+the data through that receiver.
+
+541
+00:45:44,991 --> 00:45:50,671
+Methods can be attached to any type you
+define in your package, not only structs.
+
+542
+00:45:50,671 --> 00:45:54,165
+Callers use a dot, just like reading a field.
+
+543
+00:45:54,165 --> 00:46:00,325
+Keep receiver names short, one or two
+letters. Go does not use this or self.
+
+544
+00:46:00,325 --> 00:46:05,284
+This is a value receiver, so the
+method works on a copy of the account.
+
+545
+00:46:06,988 --> 00:46:12,455
+An account starts with 1000.
+We credit 500 through this method.
+
+546
+00:46:12,455 --> 00:46:14,108
+What balance is printed?
+
+547
+00:46:18,863 --> 00:46:20,676
+Still 1000.
+
+548
+00:46:20,676 --> 00:46:25,903
+The value receiver copied the account,
+and only the copy was credited.
+
+549
+00:46:25,903 --> 00:46:31,316
+The fix is one character: a star,
+making it a pointer receiver.
+
+550
+00:46:31,316 --> 00:46:34,570
+Now the method changes the original account.
+
+551
+00:46:34,570 --> 00:46:40,436
+Go follows the pointer automatically,
+so you write the field access the same way.
+
+552
+00:46:40,436 --> 00:46:44,810
+You still call it the same way.
+Go takes the address for you.
+
+553
+00:46:44,810 --> 00:46:48,894
+Whenever a change seems to vanish,
+check the receiver first.
+
+554
+00:46:50,613 --> 00:46:53,040
+So which receiver should you pick?
+
+555
+00:46:53,040 --> 00:46:56,773
+If the method changes
+the value, use a pointer.
+
+556
+00:46:56,773 --> 00:47:01,760
+If the struct is large, a pointer
+avoids copying it on every call.
+
+557
+00:47:01,760 --> 00:47:06,960
+If one method needs a pointer,
+most Go code puts them all on pointers.
+
+558
+00:47:06,960 --> 00:47:13,040
+For small values that never change,
+a value receiver is simple and safe.
+
+559
+00:47:13,040 --> 00:47:17,146
+The standard time type is a
+well-known example of that style.
+
+560
+00:47:17,146 --> 00:47:22,544
+One caution: a copied struct still
+shares any slice or map inside it.
+
+561
+00:47:24,238 --> 00:47:27,811
+This time the caller holds
+a pointer to the account.
+
+562
+00:47:27,811 --> 00:47:31,971
+The method still has a value
+receiver. What is printed?
+
+563
+00:47:36,738 --> 00:47:42,045
+One hundred. The receiver's
+declaration decides, not the caller.
+
+564
+00:47:42,045 --> 00:47:46,445
+Go follows the pointer and then
+copies the account for the method.
+
+565
+00:47:46,445 --> 00:47:50,378
+So holding a pointer does
+not rescue a value receiver.
+
+566
+00:47:52,071 --> 00:47:58,231
+Go has no classes and no inheritance.
+You build types like snap-together bricks.
+
+567
+00:47:58,231 --> 00:48:03,698
+Here a customer contains a wallet.
+The field has a type but no separate name.
+
+568
+00:48:03,698 --> 00:48:05,591
+That is called embedding.
+
+569
+00:48:05,591 --> 00:48:10,898
+The wallet's fields and methods are promoted,
+so you can call them on the customer.
+
+570
+00:48:10,898 --> 00:48:14,471
+You can still reach the
+inner value by its type name.
+
+571
+00:48:14,471 --> 00:48:19,351
+But a customer is not a wallet.
+You cannot assign one to the other.
+
+572
+00:48:19,351 --> 00:48:24,498
+Embedding is a convenient shortcut
+for composition, nothing more.
+
+573
+00:48:24,498 --> 00:48:29,518
+If the relationship is unclear,
+use an ordinary named field instead.
+
+574
+00:48:31,238 --> 00:48:34,838
+Now combine the three big ideas in one method.
+
+575
+00:48:34,838 --> 00:48:39,051
+The pointer receiver lets the
+withdrawal change the real account.
+
+576
+00:48:39,051 --> 00:48:43,638
+The two results report either
+the new balance or a failure.
+
+577
+00:48:43,638 --> 00:48:47,478
+A guard at the top rejects
+amounts that are too large.
+
+578
+00:48:47,478 --> 00:48:50,518
+We withdraw 300 from 1000.
+
+579
+00:48:50,518 --> 00:48:54,091
+The caller receives 700 and no error.
+
+580
+00:48:54,091 --> 00:48:58,643
+In real code, the caller would
+check that error before going on.
+
+581
+00:49:00,363 --> 00:49:02,736
+Let us gather the essentials.
+
+582
+00:49:02,736 --> 00:49:07,030
+Return errors as the last
+result, and check them first.
+
+583
+00:49:07,030 --> 00:49:10,816
+Defer cleanup right after
+acquiring a resource.
+
+584
+00:49:10,816 --> 00:49:15,830
+Use a pointer receiver to mutate,
+and compose instead of inheriting.
+
+585
+00:49:15,830 --> 00:49:20,470
+Avoid swallowed errors and
+mutation on a value receiver.
+
+586
+00:49:20,470 --> 00:49:24,576
+And remember that deferred
+arguments are captured early.
+
+587
+00:49:24,576 --> 00:49:32,256
+Safe to postpone: named results, defer in
+loops, method sets, and functions as values.
+
+588
+00:49:32,256 --> 00:49:35,389
+Next, we control the flow of a program.
+
+589
+00:49:37,654 --> 00:49:42,427
+Lesson 01.06: Controlling Program Flow.
+
+590
+00:49:42,427 --> 00:49:48,066
+Branches, switches, loops, and what
+to do when things go badly wrong.
+
+591
+00:49:49,946 --> 00:49:55,119
+In Go, an if needs no parentheses,
+but the braces are required.
+
+592
+00:49:55,119 --> 00:50:01,199
+On the left, each check nests deeper.
+The real work ends up buried inside.
+
+593
+00:50:01,199 --> 00:50:06,212
+To learn what happens on failure,
+you have to search far below the condition.
+
+594
+00:50:06,212 --> 00:50:10,079
+On the right is the same
+logic, written the Go way.
+
+595
+00:50:10,079 --> 00:50:14,399
+Each problem is checked at the
+top and returned immediately.
+
+596
+00:50:14,399 --> 00:50:18,826
+The reader handles one concern
+at a time and can then forget it.
+
+597
+00:50:18,826 --> 00:50:22,186
+These early exits are called guard clauses.
+
+598
+00:50:22,186 --> 00:50:27,412
+Think of checkpoints on a straight road.
+Bad traffic takes an exit ramp.
+
+599
+00:50:27,412 --> 00:50:32,826
+Good traffic continues straight along
+the left edge. That is the happy path.
+
+600
+00:50:32,826 --> 00:50:38,692
+The behavior is identical. The flat
+version is just much easier to review.
+
+601
+00:50:38,692 --> 00:50:43,712
+More return points are a small price for
+code you can scan from top to bottom.
+
+602
+00:50:45,404 --> 00:50:49,137
+An if statement can start
+with a short setup statement.
+
+603
+00:50:49,137 --> 00:50:53,431
+The setup runs once,
+before the condition is tested.
+
+604
+00:50:53,431 --> 00:50:57,892
+After the whole if block,
+we print n again. What happens?
+
+605
+00:51:02,654 --> 00:51:07,694
+It does not compile. Outside
+the if, n does not exist.
+
+606
+00:51:07,694 --> 00:51:13,161
+Variables from the setup live only
+inside that if and its else branches.
+
+607
+00:51:13,161 --> 00:51:17,587
+Keeping scope narrow means fewer
+names floating around the function.
+
+608
+00:51:17,587 --> 00:51:22,121
+Use this form when you need the
+value only inside the branches.
+
+609
+00:51:22,121 --> 00:51:25,691
+If you need it afterwards,
+declare it before the if.
+
+610
+00:51:27,404 --> 00:51:32,977
+A switch picks one branch from several.
+Each case is like a station gate.
+
+611
+00:51:32,977 --> 00:51:37,697
+One case can list several
+values, separated by commas.
+
+612
+00:51:37,697 --> 00:51:43,057
+Switch works with strings and other
+comparable values, not only integers.
+
+613
+00:51:43,057 --> 00:51:45,964
+Go checks the cases from top to bottom.
+
+614
+00:51:45,964 --> 00:51:50,231
+The second case matches,
+so only that body runs.
+
+615
+00:51:50,231 --> 00:51:56,417
+Unlike C, execution does not fall into
+the next case. No break is needed.
+
+616
+00:51:56,417 --> 00:52:00,844
+That removes a classic source
+of bugs from forgotten breaks.
+
+617
+00:52:00,844 --> 00:52:04,897
+The default branch catches
+anything you did not list.
+
+618
+00:52:04,897 --> 00:52:09,147
+The compiler does not force you
+to cover every possible value.
+
+619
+00:52:10,862 --> 00:52:16,196
+Leave out the value after switch,
+and each case becomes its own condition.
+
+620
+00:52:16,196 --> 00:52:20,009
+This replaces a long
+chain of else if branches.
+
+621
+00:52:20,009 --> 00:52:24,702
+It reads like a checklist, with
+every condition at the same depth.
+
+622
+00:52:24,702 --> 00:52:28,436
+The first true case wins,
+and the rest are ignored.
+
+623
+00:52:28,436 --> 00:52:33,289
+The silver condition is also true
+here, but it is never reached.
+
+624
+00:52:33,289 --> 00:52:37,902
+So order matters. Put the
+strictest condition first.
+
+625
+00:52:37,902 --> 00:52:43,300
+If the silver case came first, every
+gold customer would be labeled silver.
+
+626
+00:52:44,987 --> 00:52:50,854
+Go has no while keyword. Every loop
+is a for, like one adjustable wrench.
+
+627
+00:52:50,854 --> 00:52:55,494
+The classic form has a start,
+a condition, and a step.
+
+628
+00:52:55,494 --> 00:53:01,947
+The start runs once. The condition is checked
+before each round, and the step after it.
+
+629
+00:53:01,947 --> 00:53:05,494
+Keep only the condition,
+and you have a while loop.
+
+630
+00:53:05,494 --> 00:53:09,707
+Something inside must eventually
+make that condition false.
+
+631
+00:53:09,707 --> 00:53:14,561
+Leave out everything, and the loop
+runs until you break or return.
+
+632
+00:53:14,561 --> 00:53:17,681
+Always give an endless loop a clear way out.
+
+633
+00:53:17,681 --> 00:53:23,414
+Since Go 1.22, you can also range
+over an integer to count from zero.
+
+634
+00:53:23,414 --> 00:53:29,400
+Your go.mod file must declare version
+1.22 or newer for this to work.
+
+635
+00:53:31,112 --> 00:53:34,126
+To walk a collection, use range.
+
+636
+00:53:34,126 --> 00:53:38,739
+On a slice, range gives the
+index and a copy of the element.
+
+637
+00:53:38,739 --> 00:53:41,619
+We skip the index with an underscore.
+
+638
+00:53:41,619 --> 00:53:46,686
+If you write only one variable,
+you get the index, not the value.
+
+639
+00:53:46,686 --> 00:53:49,886
+The first price is added to the total.
+
+640
+00:53:49,886 --> 00:53:54,179
+For the zero, continue skips
+straight to the next round.
+
+641
+00:53:54,179 --> 00:53:59,006
+Like a guard clause, continue keeps
+the rest of the loop body flat.
+
+642
+00:53:59,006 --> 00:54:03,166
+The last price brings the total to 750.
+
+643
+00:54:03,166 --> 00:54:09,861
+The same keyword walks maps and strings.
+A nil slice or map just gives zero rounds.
+
+644
+00:54:11,571 --> 00:54:16,424
+This loop handles commands.
+When it sees stop, it breaks.
+
+645
+00:54:16,424 --> 00:54:17,957
+Which lines are printed?
+
+646
+00:54:22,696 --> 00:54:26,402
+All three commands are
+printed, including stop.
+
+647
+00:54:26,402 --> 00:54:30,109
+A break leaves only the
+innermost loop or switch.
+
+648
+00:54:30,109 --> 00:54:33,922
+You stepped out of the room,
+but you are still in the building.
+
+649
+00:54:33,922 --> 00:54:39,202
+To leave the loop, return from the
+function, or put a label on the loop.
+
+650
+00:54:39,202 --> 00:54:44,162
+Often the simplest fix is to check for
+stop with a plain if before the switch.
+
+651
+00:54:45,862 --> 00:54:49,356
+Let us combine these tools
+in one checkout function.
+
+652
+00:54:49,356 --> 00:54:54,076
+The guard checks for a
+negative price. Ours passes.
+
+653
+00:54:54,076 --> 00:54:58,209
+Had it been negative, the function
+would have stopped right there.
+
+654
+00:54:58,209 --> 00:55:02,422
+The switch looks up the
+code and selects 25 percent.
+
+655
+00:55:02,422 --> 00:55:08,982
+Now the math. Multiply the
+price by 75, then divide by 100.
+
+656
+00:55:08,982 --> 00:55:13,916
+Integer division drops the fraction,
+leaving the whole number on screen.
+
+657
+00:55:13,916 --> 00:55:18,796
+With an unknown code, the default
+branch returns an error instead.
+
+658
+00:55:18,796 --> 00:55:22,849
+The caller then checks the
+error before trusting the price.
+
+659
+00:55:22,849 --> 00:55:27,949
+Check, choose, compute. Many
+Go handlers follow this shape.
+
+660
+00:55:29,654 --> 00:55:37,014
+A panic is a fire alarm. It is for bugs and
+impossible states, not for bad user input.
+
+661
+00:55:37,014 --> 00:55:41,867
+Reading past the end of a slice
+is one example of a runtime panic.
+
+662
+00:55:41,867 --> 00:55:46,454
+When a panic starts, normal work
+stops and deferred calls run.
+
+663
+00:55:46,454 --> 00:55:50,854
+Inside a deferred function,
+recover can stop the panic.
+
+664
+00:55:50,854 --> 00:55:54,614
+It must be called directly
+by that deferred function.
+
+665
+00:55:54,614 --> 00:55:58,321
+Calling recover in normal
+flow does nothing useful.
+
+666
+00:55:58,321 --> 00:56:03,014
+After recovery, the wrapper
+returns and the caller carries on.
+
+667
+00:56:03,014 --> 00:56:06,961
+Execution does not resume
+at the line that panicked.
+
+668
+00:56:06,961 --> 00:56:13,867
+Servers use this to isolate one failing
+request. Without recover, the program crashes.
+
+669
+00:56:13,867 --> 00:56:17,800
+For anything you expect to
+go wrong, return an error.
+
+670
+00:56:19,487 --> 00:56:25,167
+Here is a pattern you will write often:
+import a list and skip the broken rows.
+
+671
+00:56:25,167 --> 00:56:29,007
+The first value parses
+cleanly and is appended.
+
+672
+00:56:29,007 --> 00:56:33,407
+The second fails. We count it and move on.
+
+673
+00:56:33,407 --> 00:56:36,767
+One bad row does not stop the whole import.
+
+674
+00:56:36,767 --> 00:56:40,767
+The third value is fine, so it joins the list.
+
+675
+00:56:40,767 --> 00:56:45,259
+At the end we have the valid prices
+and an honest count of failures.
+
+676
+00:56:46,946 --> 00:56:51,159
+One more everyday loop:
+find the first match and stop.
+
+677
+00:56:51,159 --> 00:56:54,972
+We start with minus one,
+meaning not found yet.
+
+678
+00:56:54,972 --> 00:56:59,666
+The first two IDs do not match,
+so the loop moves on.
+
+679
+00:56:59,666 --> 00:57:04,226
+The third matches. We record
+its index and break out.
+
+680
+00:57:04,226 --> 00:57:07,346
+The last ID is never examined.
+
+681
+00:57:07,346 --> 00:57:13,498
+For simple lookups like this, the standard
+slices package has ready-made helpers too.
+
+682
+00:57:15,196 --> 00:57:18,716
+When you sit down to write,
+use this quick guide.
+
+683
+00:57:18,716 --> 00:57:22,822
+An error or invalid input
+calls for a guard clause.
+
+684
+00:57:22,822 --> 00:57:27,302
+A temporary value needed in one
+branch fits an if with setup.
+
+685
+00:57:27,302 --> 00:57:31,729
+Three or more alternatives
+usually read better as a switch.
+
+686
+00:57:31,729 --> 00:57:35,142
+Walking a collection is a job for range.
+
+687
+00:57:35,142 --> 00:57:39,090
+And a bug that should be
+impossible may justify a panic.
+
+688
+00:57:40,779 --> 00:57:43,019
+One last lesson recap.
+
+689
+00:57:43,019 --> 00:57:47,392
+Return early on failure,
+and keep the happy path flat.
+
+690
+00:57:47,392 --> 00:57:52,059
+Switch cases do not fall through,
+and every loop is a for.
+
+691
+00:57:52,059 --> 00:57:54,992
+Use errors for expected problems.
+
+692
+00:57:54,992 --> 00:58:00,032
+Watch for a break that only leaves
+a switch, and for unchecked errors.
+
+693
+00:58:00,032 --> 00:58:06,299
+Safe to postpone: fallthrough,
+panic details, and small state machines.
+
+694
+00:58:06,299 --> 00:58:08,541
+That completes the six lessons.
+
+695
+00:58:10,821 --> 00:58:14,848
+Step back and look at everything
+our little shop now uses.
+
+696
+00:58:14,848 --> 00:58:19,728
+Its code compiles into a single
+binary, checked before it runs.
+
+697
+00:58:19,728 --> 00:58:24,661
+It lives in a module, with pricing
+tucked into an internal package.
+
+698
+00:58:24,661 --> 00:58:29,034
+Its money is whole cents,
+and every argument is a copy.
+
+699
+00:58:29,034 --> 00:58:33,168
+Its carts are slices,
+and its records are structs.
+
+700
+00:58:33,168 --> 00:58:38,181
+Its failures come back as errors,
+and its updates go through pointers.
+
+701
+00:58:38,181 --> 00:58:41,354
+And its checkout rejects bad input early.
+
+702
+00:58:41,354 --> 00:58:47,235
+If you remember one question, make it
+this: is this value copied, or shared?
+
+703
+00:58:49,113 --> 00:58:53,193
+Now test yourself. Answer
+each question out loud.
+
+704
+00:58:53,193 --> 00:58:57,413
+One. What happens to other
+goroutines when main returns?
+
+705
+00:59:03,154 --> 00:59:06,274
+The program exits without waiting for them.
+
+706
+00:59:06,274 --> 00:59:10,781
+Two. How do you build the import
+path of a package in your module?
+
+707
+00:59:16,529 --> 00:59:20,396
+The module path, followed by the folder path.
+
+708
+00:59:20,396 --> 00:59:25,643
+Three. Why can the length of a string
+be larger than its number of characters?
+
+709
+00:59:31,404 --> 00:59:35,609
+Because length counts bytes,
+and one character can take several.
+
+710
+00:59:37,321 --> 00:59:41,616
+Four. What is copied when you
+assign one slice to another?
+
+711
+00:59:47,363 --> 00:59:52,136
+Only the header. Both slices
+share the same backing array.
+
+712
+00:59:52,136 --> 00:59:57,609
+Five. A method must change its
+struct. Which receiver do you use?
+
+713
+01:00:03,363 --> 01:00:05,336
+A pointer receiver.
+
+714
+01:00:05,336 --> 01:00:09,707
+Six. Does a break inside a
+switch stop the surrounding loop?
+
+715
+01:00:15,446 --> 01:00:18,337
+No. It only leaves the switch.
+
+716
+01:00:20,029 --> 01:00:22,643
+That is the core of Go Getting Started.
+
+717
+01:00:22,643 --> 01:00:27,443
+If you feel full, stop here and
+write a small program of your own.
+
+718
+01:00:27,443 --> 01:00:33,629
+Start small: a module, one pricing
+function, and a command that calls it.
+
+719
+01:00:33,629 --> 01:00:39,117
+Or stay for the deep dive, where we cover
+the remaining details, lesson by lesson.
+
+720
+01:00:41,404 --> 01:00:43,537
+Welcome to the deep dive.
+
+721
+01:00:43,537 --> 01:00:48,071
+We will revisit all six lessons
+and fill in what we postponed.
+
+722
+01:00:48,071 --> 01:00:52,985
+Treat this part as a reference.
+Jump to any lesson using the chapters.
+
+723
+01:00:55,279 --> 01:00:58,193
+Go comes with a compatibility promise.
+
+724
+01:00:58,193 --> 01:01:02,959
+Code written for Go 1 should keep
+working on later Go 1 releases.
+
+725
+01:01:02,959 --> 01:01:09,732
+Like a standard wall socket, the shape stays
+put, apart from rare documented exceptions.
+
+726
+01:01:09,732 --> 01:01:14,052
+So examples written years ago
+usually still compile today.
+
+727
+01:01:14,052 --> 01:01:18,826
+Formatting is standardized too.
+Here is some untidy code.
+
+728
+01:01:18,826 --> 01:01:24,479
+One command rewrites it in the single
+official style, with tabs for indentation.
+
+729
+01:01:24,479 --> 01:01:30,132
+Teams stop arguing about spacing,
+and editors can format on every save.
+
+730
+01:01:30,132 --> 01:01:35,092
+You also skip semicolons,
+because Go inserts them at line ends.
+
+731
+01:01:35,092 --> 01:01:39,886
+That is why an opening brace must stay
+on the same line as the function or if.
+
+732
+01:01:41,779 --> 01:01:44,552
+The build has five rough stages.
+
+733
+01:01:44,552 --> 01:01:50,899
+The parser turns text into a tree.
+The type checker verifies names and types.
+
+734
+01:01:50,899 --> 01:01:56,472
+The compiler produces machine code,
+and the linker joins everything together.
+
+735
+01:01:56,472 --> 01:02:01,779
+Unchanged packages come from a build
+cache, which keeps rebuilds fast.
+
+736
+01:02:01,779 --> 01:02:05,895
+Finally the file is written.
+Even a tiny program is a
+
+737
+01:02:05,895 --> 01:02:09,032
+couple of megabytes, mostly runtime.
+
+738
+01:02:09,032 --> 01:02:14,899
+To build for another system, set the
+target operating system and architecture.
+
+739
+01:02:14,899 --> 01:02:19,768
+This works smoothly for pure Go.
+Calling C code makes it harder.
+
+740
+01:02:21,487 --> 01:02:27,487
+A command line tool reads its arguments
+from a slice provided by the os package.
+
+741
+01:02:27,487 --> 01:02:33,141
+Slot zero is the program itself,
+so check the length before reading slot one.
+
+742
+01:02:33,141 --> 01:02:38,127
+The runtime package tells you which
+platform the binary was built for.
+
+743
+01:02:38,127 --> 01:02:43,781
+Since main cannot return an error,
+tools report failure with an exit code.
+
+744
+01:02:43,781 --> 01:02:47,994
+Be aware that exiting this
+way skips any deferred calls.
+
+745
+01:02:47,994 --> 01:02:53,090
+Keep main thin, and never paste
+untrusted input into a shell command.
+
+746
+01:02:54,779 --> 01:02:59,259
+Here two jobs run side by
+side, each printing twice.
+
+747
+01:02:59,259 --> 01:03:03,766
+The email job starts in the
+background while main handles stock.
+
+748
+01:03:03,766 --> 01:03:09,072
+The lines mix together, and the
+exact order can change between runs.
+
+749
+01:03:09,072 --> 01:03:14,953
+The final sleep only buys time.
+It is a demo trick, not a real solution.
+
+750
+01:03:16,696 --> 01:03:22,562
+Go shines in cloud infrastructure,
+network services, and command line tools.
+
+751
+01:03:22,562 --> 01:03:26,226
+It is less often the first
+choice for mobile apps, rich
+
+752
+01:03:26,226 --> 01:03:29,656
+desktop interfaces, or data science.
+
+753
+01:03:29,656 --> 01:03:35,442
+Hard real-time work that cannot tolerate
+collection pauses is another weak spot.
+
+754
+01:03:35,442 --> 01:03:40,829
+Every design has a price.
+Simplicity means more explicit code.
+
+755
+01:03:40,829 --> 01:03:47,309
+Garbage collection costs some predictability,
+and goroutines can still race on shared data.
+
+756
+01:03:47,309 --> 01:03:51,574
+And compatibility means a few
+old rough edges stay around.
+
+757
+01:03:53,863 --> 01:03:58,876
+Older tutorials may tell you to put
+all code in one global workspace.
+
+758
+01:03:58,876 --> 01:04:03,863
+Back then, every project had to
+live under a single source folder.
+
+759
+01:04:03,863 --> 01:04:08,023
+Dependency versions were often
+just whatever was on disk.
+
+760
+01:04:08,023 --> 01:04:14,743
+Modules arrived in Go 1.11 and
+became the default in Go 1.16.
+
+761
+01:04:14,743 --> 01:04:18,796
+If a guide insists on that
+old layout, check its date.
+
+762
+01:04:18,796 --> 01:04:23,863
+That old folder still stores
+downloaded modules and installed tools.
+
+763
+01:04:23,863 --> 01:04:27,479
+Tools you install with go
+install land in its bin folder.
+
+764
+01:04:29,363 --> 01:04:34,243
+A second command in the same
+module reuses the pricing package.
+
+765
+01:04:34,243 --> 01:04:39,336
+It validates its input and exits
+with code two on bad usage.
+
+766
+01:04:39,336 --> 01:04:44,243
+Usage messages go to standard error,
+keeping normal output clean.
+
+767
+01:04:44,243 --> 01:04:48,483
+Build each command explicitly,
+with its own output path.
+
+768
+01:04:48,483 --> 01:04:53,950
+Building several packages at once only
+checks them. No binaries are kept.
+
+769
+01:04:53,950 --> 01:04:58,963
+If an import cannot be found,
+look for a typo in the path first.
+
+770
+01:04:58,963 --> 01:05:04,436
+For an outside package, the fix is usually
+to fetch the module that provides it.
+
+771
+01:05:06,155 --> 01:05:09,488
+A few habits keep a growing project healthy.
+
+772
+01:05:09,488 --> 01:05:15,221
+Keep one module per repository until
+parts truly need separate versions.
+
+773
+01:05:15,221 --> 01:05:19,941
+Name packages with short lowercase
+words, matching the folder.
+
+774
+01:05:19,941 --> 01:05:26,235
+Group standard library imports above your own.
+The goimports tool can do that for you.
+
+775
+01:05:26,235 --> 01:05:31,541
+Never commit secrets, and validate
+any path that comes from a user.
+
+776
+01:05:31,541 --> 01:05:37,808
+If another module needs your internal code,
+move the stable part into a public package.
+
+777
+01:05:37,808 --> 01:05:42,768
+From version two onward, a module's
+path includes that major version.
+
+778
+01:05:44,488 --> 01:05:49,315
+A package name should match its folder,
+though Go does not demand it.
+
+779
+01:05:49,315 --> 01:05:54,195
+Command folders are the exception,
+since they are always package main.
+
+780
+01:05:54,195 --> 01:05:57,715
+What Go does demand is one package per folder.
+
+781
+01:05:57,715 --> 01:06:02,781
+Running a single file from a multi-file
+package ignores its siblings.
+
+782
+01:06:02,781 --> 01:06:07,182
+For frequent use, build once instead
+of calling go run every time.
+
+783
+01:06:09,488 --> 01:06:13,781
+Byte and rune are just other
+names for existing integer types.
+
+784
+01:06:13,781 --> 01:06:19,381
+Choose the name that signals intent:
+byte for raw data, rune for text.
+
+785
+01:06:19,381 --> 01:06:25,115
+A raw string, written in backquotes,
+keeps backslashes exactly as typed.
+
+786
+01:06:25,115 --> 01:06:30,368
+Ordinary double-quoted strings interpret
+escapes such as tab and newline.
+
+787
+01:06:30,368 --> 01:06:33,861
+Underscores make long numbers easier to read.
+
+788
+01:06:33,861 --> 01:06:39,070
+Go also has complex numbers, and an
+integer type sized for addresses.
+
+789
+01:06:39,070 --> 01:06:40,768
+You will rarely need them.
+
+790
+01:06:42,655 --> 01:06:46,121
+A constant without a
+declared type is flexible.
+
+791
+01:06:46,121 --> 01:06:50,283
+Untyped constants can even hold
+values too large for any integer
+
+792
+01:06:50,283 --> 01:06:52,575
+type, until you use them.
+
+793
+01:06:52,575 --> 01:06:56,095
+It adapts to whichever type the context needs.
+
+794
+01:06:56,095 --> 01:07:01,161
+A typed constant is strict and needs
+a conversion like any variable.
+
+795
+01:07:01,161 --> 01:07:05,455
+Combined with bit shifts,
+iota can generate sizes.
+
+796
+01:07:05,455 --> 01:07:11,108
+The underscore skips zero,
+and each line multiplies by 1024.
+
+797
+01:07:11,108 --> 01:07:14,127
+Remember that iota is not a true enum.
+
+798
+01:07:14,127 --> 01:07:18,121
+The compiler will not check
+that you handled every value.
+
+799
+01:07:18,121 --> 01:07:23,202
+Also avoid inserting new constants in the
+middle if the numbers are stored somewhere.
+
+800
+01:07:24,905 --> 01:07:29,865
+The built-in new allocates a zero
+value and returns a pointer to it.
+
+801
+01:07:29,865 --> 01:07:35,385
+Taking the address of a local variable
+does the same job and is more common.
+
+802
+01:07:35,385 --> 01:07:39,998
+A named type such as Cents stops
+you from mixing units by accident.
+
+803
+01:07:39,998 --> 01:07:44,398
+Adding plain integers to it then
+requires a deliberate conversion.
+
+804
+01:07:44,398 --> 01:07:49,545
+Use a byte slice for input and output,
+and runes when cutting text.
+
+805
+01:07:49,545 --> 01:07:55,340
+Joining many strings in a loop creates
+garbage. A string builder is the better tool.
+
+806
+01:07:57,030 --> 01:08:01,696
+Go checks conversions, but it
+does not stop overflow at runtime.
+
+807
+01:08:01,696 --> 01:08:06,416
+Add one to the largest byte value,
+and it wraps around to zero.
+
+808
+01:08:06,416 --> 01:08:11,323
+Converting a float to an integer cuts
+off the fraction instead of rounding.
+
+809
+01:08:11,323 --> 01:08:14,305
+And dividing two integers gives an integer.
+
+810
+01:08:16,030 --> 01:08:19,976
+Turning a number into text
+is not a plain conversion.
+
+811
+01:08:19,976 --> 01:08:23,870
+Use the conversion package
+to get the digits as text.
+
+812
+01:08:23,870 --> 01:08:29,256
+Converting an integer straight to a
+string treats it as a code point instead.
+
+813
+01:08:29,256 --> 01:08:34,639
+Going from text to a number can fail,
+so that function also returns an error.
+
+814
+01:08:36,946 --> 01:08:40,519
+Two forms of make look alike
+and behave differently.
+
+815
+01:08:40,519 --> 01:08:44,653
+With only a length, you get
+three zeros immediately.
+
+816
+01:08:44,653 --> 01:08:50,066
+With length zero and a capacity,
+you get an empty slice with room reserved.
+
+817
+01:08:50,066 --> 01:08:54,119
+Appending to the first puts
+the value after those zeros.
+
+818
+01:08:54,119 --> 01:08:56,999
+Appending to the second puts it first.
+
+819
+01:08:56,999 --> 01:09:02,820
+Reserve capacity when you know the size.
+Otherwise a plain nil slice is fine.
+
+820
+01:09:04,696 --> 01:09:09,416
+Three dots in an array literal let
+the compiler count the elements.
+
+821
+01:09:09,416 --> 01:09:12,696
+Slicing an array gives you a view onto it.
+
+822
+01:09:12,696 --> 01:09:16,936
+Three dots in append add every
+element of another slice.
+
+823
+01:09:16,936 --> 01:09:24,163
+Slices cannot be compared with equals signs,
+except to nil. Use the slices package.
+
+824
+01:09:24,163 --> 01:09:29,096
+The built-in copy fills only the
+existing length of its destination.
+
+825
+01:09:29,096 --> 01:09:35,229
+Reslicing to zero keeps the memory for
+reuse. The old values are still there.
+
+826
+01:09:35,229 --> 01:09:39,313
+To wipe them, clear the elements
+before you shrink the slice.
+
+827
+01:09:41,029 --> 01:09:44,443
+Reading a struct out of
+a map gives you a copy.
+
+828
+01:09:44,443 --> 01:09:47,883
+Changing that copy leaves the map untouched.
+
+829
+01:09:47,883 --> 01:09:52,976
+Assigning to the field directly inside
+the index does not even compile.
+
+830
+01:09:52,976 --> 01:09:56,758
+Write the whole struct back,
+or store pointers instead.
+
+831
+01:09:58,488 --> 01:10:02,968
+Struct fields follow the same
+export rule as everything else.
+
+832
+01:10:02,968 --> 01:10:09,288
+That matters for encoding. The standard
+JSON encoder skips unexported fields.
+
+833
+01:10:09,288 --> 01:10:15,368
+A positional literal must list every field
+in order, so adding a field breaks it.
+
+834
+01:10:15,368 --> 01:10:20,461
+For debugging, this format verb
+prints field names with their values.
+
+835
+01:10:20,461 --> 01:10:25,292
+Finally, if a function keeps or
+modifies a slice it was given,
+
+836
+01:10:25,292 --> 01:10:27,564
+say so in its documentation.
+
+837
+01:10:29,279 --> 01:10:33,893
+To sort structs your own way,
+give the sort function a comparison.
+
+838
+01:10:33,893 --> 01:10:39,813
+The comparison returns a negative
+number, zero, or a positive number.
+
+839
+01:10:39,813 --> 01:10:45,199
+Field order can change a struct's size,
+because the compiler adds padding.
+
+840
+01:10:45,199 --> 01:10:49,226
+This only matters when you
+hold a great many structs.
+
+841
+01:10:49,226 --> 01:10:54,159
+For maps shared across goroutines,
+guard access with a mutex.
+
+842
+01:10:54,159 --> 01:10:59,039
+A concurrent map type also exists,
+tuned for narrower cases.
+
+843
+01:10:59,039 --> 01:11:03,682
+And when you need both order and lookup,
+keep a slice alongside a map.
+
+844
+01:11:05,988 --> 01:11:10,975
+Results can have names. That helps
+when two results share a type.
+
+845
+01:11:10,975 --> 01:11:16,788
+Names also allow a bare return,
+but explicit returns are easier to read.
+
+846
+01:11:16,788 --> 01:11:21,881
+Their best use is when a deferred
+function needs to change what is returned.
+
+847
+01:11:21,881 --> 01:11:25,935
+When passing an error up,
+add context by wrapping it.
+
+848
+01:11:25,935 --> 01:11:30,948
+Keep the added context short,
+and describe the operation that failed.
+
+849
+01:11:30,948 --> 01:11:34,534
+The caller can still
+recognize the original cause.
+
+850
+01:11:36,405 --> 01:11:41,285
+A deferred call waits for the function
+to end, not the loop iteration.
+
+851
+01:11:41,285 --> 01:11:45,631
+Open a thousand files this way,
+and all thousand stay open.
+
+852
+01:11:45,631 --> 01:11:48,938
+Move the body into its own small function.
+
+853
+01:11:48,938 --> 01:11:52,751
+Now each file closes
+before the next one opens.
+
+854
+01:11:52,751 --> 01:11:56,518
+For files you write to, also
+check the error from closing.
+
+855
+01:11:58,238 --> 01:12:04,585
+Each type has a method set, which later
+decides whether it satisfies an interface.
+
+856
+01:12:04,585 --> 01:12:11,198
+The pointer type includes both kinds.
+The value type includes only value methods.
+
+857
+01:12:11,198 --> 01:12:15,385
+This is the practical reason
+to keep receivers consistent.
+
+858
+01:12:15,385 --> 01:12:21,385
+Calling a pointer method on a temporary
+value fails, because it has no address.
+
+859
+01:12:21,385 --> 01:12:26,771
+Functions are values too.
+You can store one and pass it along.
+
+860
+01:12:26,771 --> 01:12:32,105
+A function literal that uses variables
+from outside is called a closure.
+
+861
+01:12:32,105 --> 01:12:38,136
+Helpers that panic on error belong in startup
+code or tests, never in request handling.
+
+862
+01:12:39,821 --> 01:12:43,395
+Here is why named results
+and defer go together.
+
+863
+01:12:43,395 --> 01:12:47,741
+The return statement first
+stores four in the named result.
+
+864
+01:12:47,741 --> 01:12:51,208
+Then the deferred function
+runs and multiplies it.
+
+865
+01:12:51,208 --> 01:12:53,367
+The caller receives 40.
+
+866
+01:12:53,367 --> 01:12:58,281
+This is handy for adding context to
+every returned error in one place.
+
+867
+01:12:59,988 --> 01:13:04,335
+Before merging a function,
+run through four quick questions.
+
+868
+01:13:04,335 --> 01:13:09,055
+Does every failure return an error,
+and every success return nil?
+
+869
+01:13:09,055 --> 01:13:12,948
+Is a pointer method safe if
+someone calls it on a nil pointer?
+
+870
+01:13:12,948 --> 01:13:18,441
+Does embedding really simplify things,
+or does it expose methods you wanted hidden?
+
+871
+01:13:18,441 --> 01:13:22,510
+And would a plain slice parameter
+be clearer than a variadic one?
+
+872
+01:13:24,821 --> 01:13:29,728
+For a loop that must run at least once,
+check the condition at the bottom.
+
+873
+01:13:29,728 --> 01:13:34,448
+The fallthrough keyword runs the
+next case body without checking it.
+
+874
+01:13:34,448 --> 01:13:37,781
+It has to be the final statement of its case.
+
+875
+01:13:37,781 --> 01:13:43,808
+It is rarely needed. Listing several
+values in one case is usually clearer.
+
+876
+01:13:43,808 --> 01:13:47,486
+The compiler will not warn you
+about endless loops or ignored
+
+877
+01:13:47,486 --> 01:13:50,473
+errors. Reviews and tests must.
+
+878
+01:13:52,363 --> 01:13:55,829
+A loop around a switch makes
+a simple state machine.
+
+879
+01:13:55,829 --> 01:14:00,549
+The loop drives progress, and the
+switch decides the next state.
+
+880
+01:14:00,549 --> 01:14:04,283
+Once the order ships,
+the loop condition ends it.
+
+881
+01:14:04,283 --> 01:14:09,589
+When the states multiply, a map of
+handler functions often scales better.
+
+882
+01:14:09,589 --> 01:14:15,669
+Two last details on panics. Panicking
+with nil still panics in modern Go.
+
+883
+01:14:15,669 --> 01:14:20,901
+And recovering too eagerly can hide
+real bugs, so log what you catch.
+
+884
+01:14:22,613 --> 01:14:26,639
+If you come from another language,
+here is a quick translation.
+
+885
+01:14:26,639 --> 01:14:30,106
+A while loop becomes a
+for with just a condition.
+
+886
+01:14:30,106 --> 01:14:32,773
+A for-each loop becomes range.
+
+887
+01:14:32,773 --> 01:14:36,826
+There is no ternary operator. Use a plain if.
+
+888
+01:14:36,826 --> 01:14:40,373
+Try and catch become an
+error result and a guard.
+
+889
+01:14:40,373 --> 01:14:44,744
+Keep each case body short by
+moving longer work into functions.
+
+890
+01:14:46,446 --> 01:14:52,579
+Watch out for shadowing. A short declaration
+inside a block creates a new variable.
+
+891
+01:14:52,579 --> 01:14:55,139
+The outer total never changes.
+
+892
+01:14:55,139 --> 01:15:00,873
+Since Go 1.22, each loop iteration
+also gets its own variable.
+
+893
+01:15:00,873 --> 01:15:05,093
+So closures created in the loop
+each remember their own value.
+
+894
+01:15:06,779 --> 01:15:10,353
+When reviewing control flow,
+ask four questions.
+
+895
+01:15:10,353 --> 01:15:13,153
+Is any error being dropped along the way?
+
+896
+01:15:13,153 --> 01:15:16,673
+Would a switch be clearer
+than this chain of conditions?
+
+897
+01:15:16,673 --> 01:15:19,339
+Is it obvious how every loop ends?
+
+898
+01:15:19,339 --> 01:15:22,231
+And is a panic standing
+where an error belongs?
+
+899
+01:15:24,529 --> 01:15:27,996
+You have now covered the
+whole Getting Started module.
+
+900
+01:15:27,996 --> 01:15:32,582
+Pick a few exercises from the written
+lessons and build them yourself.
+
+901
+01:15:32,582 --> 01:15:37,104
+Next comes Go Fundamentals, starting
+with your development environment.
+

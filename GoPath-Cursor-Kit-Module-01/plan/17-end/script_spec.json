@@ -1,0 +1,38 @@
+{
+ "lesson": "01",
+ "lessonContext": "Next Steps",
+ "moduleLabel": "BASIC / MODULE.01",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "17-end",
+ "part": "deep",
+ "accent": "#38BDF8",
+ "lessonNumber": 0,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "17-end.end",
+   "title": "Next steps",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "17-end.end.c0",
+     "text": "You have now covered the whole Getting Started module.",
+     "subtitle": "You have now covered the whole Getting Started module."
+    },
+    {
+     "id": "17-end.end.c1",
+     "text": "Pick a few exercises from the written lessons and build them yourself.",
+     "subtitle": "Pick a few exercises from the written lessons and build them yourself."
+    },
+    {
+     "id": "17-end.end.c2",
+     "text": "Next comes Go Fundamentals, starting with your development environment.",
+     "subtitle": "Next comes Go Fundamentals, starting with your development environment."
+    }
+   ]
+  }
+ ]
+}

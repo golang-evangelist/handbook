@@ -1,0 +1,684 @@
+{
+ "lesson": "01.06",
+ "lessonContext": "Controlling Program Flow",
+ "moduleLabel": "BASIC / MODULE.01 · 06 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "06-core",
+ "part": "core",
+ "accent": "#70B7E8",
+ "lessonNumber": 6,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "06-core.divider",
+   "title": "Controlling Program Flow",
+   "phaseTag": "LESSON DIVIDER",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.divider.c0",
+     "text": "Lesson 01.06: Controlling Program Flow.",
+     "subtitle": "Lesson 01.06: Controlling Program Flow."
+    },
+    {
+     "id": "06-core.divider.c1",
+     "text": "Branches, switches, loops, and what to do when things go badly wrong.",
+     "subtitle": "Branches, switches, loops, and what to do when things go badly wrong."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "06-core.guard",
+   "title": "Guard clauses keep the path flat",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.guard.c0",
+     "text": "In Go, an if needs no parentheses, but the braces are required.",
+     "subtitle": "In Go, an if needs no parentheses, but the braces are required."
+    },
+    {
+     "id": "06-core.guard.c1",
+     "text": "On the left, each check nests deeper. The real work ends up buried inside.",
+     "subtitle": "On the left, each check nests deeper. The real work ends up buried inside."
+    },
+    {
+     "id": "06-core.guard.c2",
+     "text": "To learn what happens on failure, you have to search far below the condition.",
+     "subtitle": "To learn what happens on failure, you have to search far below the condition."
+    },
+    {
+     "id": "06-core.guard.c3",
+     "text": "On the right is the same logic, written the Go way.",
+     "subtitle": "On the right is the same logic, written the Go way."
+    },
+    {
+     "id": "06-core.guard.c4",
+     "text": "Each problem is checked at the top and returned immediately.",
+     "subtitle": "Each problem is checked at the top and returned immediately."
+    },
+    {
+     "id": "06-core.guard.c5",
+     "text": "The reader handles one concern at a time and can then forget it.",
+     "subtitle": "The reader handles one concern at a time and can then forget it."
+    },
+    {
+     "id": "06-core.guard.c6",
+     "text": "These early exits are called guard clauses.",
+     "subtitle": "These early exits are called guard clauses."
+    },
+    {
+     "id": "06-core.guard.c7",
+     "text": "Think of checkpoints on a straight road. Bad traffic takes an exit ramp.",
+     "subtitle": "Think of checkpoints on a straight road. Bad traffic takes an exit ramp."
+    },
+    {
+     "id": "06-core.guard.c8",
+     "text": "Good traffic continues straight along the left edge. That is the happy path.",
+     "subtitle": "Good traffic continues straight along the left edge. That is the happy path."
+    },
+    {
+     "id": "06-core.guard.c9",
+     "text": "The behavior is identical. The flat version is just much easier to review.",
+     "subtitle": "The behavior is identical. The flat version is just much easier to review."
+    },
+    {
+     "id": "06-core.guard.c10",
+     "text": "More return points are a small price for code you can scan from top to bottom.",
+     "subtitle": "More return points are a small price for code you can scan from top to bottom."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "06-core.predict-init",
+   "title": "Predict: a variable inside if",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.predict-init.c0",
+     "text": "An if statement can start with a short setup statement.",
+     "subtitle": "An if statement can start with a short setup statement."
+    },
+    {
+     "id": "06-core.predict-init.c1",
+     "text": "The setup runs once, before the condition is tested.",
+     "subtitle": "The setup runs once, before the condition is tested."
+    },
+    {
+     "id": "06-core.predict-init.c2",
+     "text": "After the whole if block, we print n again. What happens?",
+     "subtitle": "After the whole if block, we print n again. What happens?"
+    },
+    {
+     "id": "06-core.predict-init.c3",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "06-core.predict-init.c4",
+     "text": "It does not compile. Outside the if, n does not exist.",
+     "subtitle": "It does not compile. Outside the if, n does not exist."
+    },
+    {
+     "id": "06-core.predict-init.c5",
+     "text": "Variables from the setup live only inside that if and its else branches.",
+     "subtitle": "Variables from the setup live only inside that if and its else branches."
+    },
+    {
+     "id": "06-core.predict-init.c6",
+     "text": "Keeping scope narrow means fewer names floating around the function.",
+     "subtitle": "Keeping scope narrow means fewer names floating around the function."
+    },
+    {
+     "id": "06-core.predict-init.c7",
+     "text": "Use this form when you need the value only inside the branches.",
+     "subtitle": "Use this form when you need the value only inside the branches."
+    },
+    {
+     "id": "06-core.predict-init.c8",
+     "text": "If you need it afterwards, declare it before the if.",
+     "subtitle": "If you need it afterwards, declare it before the if."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "06-core.switch",
+   "title": "switch without surprises",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.switch.c0",
+     "text": "A switch picks one branch from several. Each case is like a station gate.",
+     "subtitle": "A switch picks one branch from several. Each case is like a station gate."
+    },
+    {
+     "id": "06-core.switch.c1",
+     "text": "One case can list several values, separated by commas.",
+     "subtitle": "One case can list several values, separated by commas."
+    },
+    {
+     "id": "06-core.switch.c2",
+     "text": "Switch works with strings and other comparable values, not only integers.",
+     "subtitle": "Switch works with strings and other comparable values, not only integers."
+    },
+    {
+     "id": "06-core.switch.c3",
+     "text": "Go checks the cases from top to bottom.",
+     "subtitle": "Go checks the cases from top to bottom."
+    },
+    {
+     "id": "06-core.switch.c4",
+     "text": "The second case matches, so only that body runs.",
+     "subtitle": "The second case matches, so only that body runs."
+    },
+    {
+     "id": "06-core.switch.c5",
+     "text": "Unlike C, execution does not fall into the next case. No break is needed.",
+     "subtitle": "Unlike C, execution does not fall into the next case. No break is needed."
+    },
+    {
+     "id": "06-core.switch.c6",
+     "text": "That removes a classic source of bugs from forgotten breaks.",
+     "subtitle": "That removes a classic source of bugs from forgotten breaks."
+    },
+    {
+     "id": "06-core.switch.c7",
+     "text": "The default branch catches anything you did not list.",
+     "subtitle": "The default branch catches anything you did not list."
+    },
+    {
+     "id": "06-core.switch.c8",
+     "text": "The compiler does not force you to cover every possible value.",
+     "subtitle": "The compiler does not force you to cover every possible value."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "06-core.switch2",
+   "title": "switch as a cleaner if chain",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.switch2.c0",
+     "text": "Leave out the value after switch, and each case becomes its own condition.",
+     "subtitle": "Leave out the value after switch, and each case becomes its own condition."
+    },
+    {
+     "id": "06-core.switch2.c1",
+     "text": "This replaces a long chain of else if branches.",
+     "subtitle": "This replaces a long chain of else if branches."
+    },
+    {
+     "id": "06-core.switch2.c2",
+     "text": "It reads like a checklist, with every condition at the same depth.",
+     "subtitle": "It reads like a checklist, with every condition at the same depth."
+    },
+    {
+     "id": "06-core.switch2.c3",
+     "text": "The first true case wins, and the rest are ignored.",
+     "subtitle": "The first true case wins, and the rest are ignored."
+    },
+    {
+     "id": "06-core.switch2.c4",
+     "text": "The silver condition is also true here, but it is never reached.",
+     "subtitle": "The silver condition is also true here, but it is never reached."
+    },
+    {
+     "id": "06-core.switch2.c5",
+     "text": "So order matters. Put the strictest condition first.",
+     "subtitle": "So order matters. Put the strictest condition first."
+    },
+    {
+     "id": "06-core.switch2.c6",
+     "text": "If the silver case came first, every gold customer would be labeled silver.",
+     "subtitle": "If the silver case came first, every gold customer would be labeled silver."
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "06-core.loops",
+   "title": "One loop keyword: for",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.loops.c0",
+     "text": "Go has no while keyword. Every loop is a for, like one adjustable wrench.",
+     "subtitle": "Go has no while keyword. Every loop is a for, like one adjustable wrench."
+    },
+    {
+     "id": "06-core.loops.c1",
+     "text": "The classic form has a start, a condition, and a step.",
+     "subtitle": "The classic form has a start, a condition, and a step."
+    },
+    {
+     "id": "06-core.loops.c2",
+     "text": "The start runs once. The condition is checked before each round, and the step after it.",
+     "subtitle": "The start runs once. The condition is checked before each round, and the step after it."
+    },
+    {
+     "id": "06-core.loops.c3",
+     "text": "Keep only the condition, and you have a while loop.",
+     "subtitle": "Keep only the condition, and you have a while loop."
+    },
+    {
+     "id": "06-core.loops.c4",
+     "text": "Something inside must eventually make that condition false.",
+     "subtitle": "Something inside must eventually make that condition false."
+    },
+    {
+     "id": "06-core.loops.c5",
+     "text": "Leave out everything, and the loop runs until you break or return.",
+     "subtitle": "Leave out everything, and the loop runs until you break or return."
+    },
+    {
+     "id": "06-core.loops.c6",
+     "text": "Always give an endless loop a clear way out.",
+     "subtitle": "Always give an endless loop a clear way out."
+    },
+    {
+     "id": "06-core.loops.c7",
+     "text": "Since Go 1.22, you can also range over an integer to count from zero.",
+     "subtitle": "Since Go 1.22, you can also range over an integer to count from zero."
+    },
+    {
+     "id": "06-core.loops.c8",
+     "text": "Your go.mod file must declare version 1.22 or newer for this to work.",
+     "subtitle": "Your go.mod file must declare version 1.22 or newer for this to work."
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "06-core.range",
+   "title": "Walking collections with range",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.range.c0",
+     "text": "To walk a collection, use range.",
+     "subtitle": "To walk a collection, use range."
+    },
+    {
+     "id": "06-core.range.c1",
+     "text": "On a slice, range gives the index and a copy of the element.",
+     "subtitle": "On a slice, range gives the index and a copy of the element."
+    },
+    {
+     "id": "06-core.range.c2",
+     "text": "We skip the index with an underscore.",
+     "subtitle": "We skip the index with an underscore."
+    },
+    {
+     "id": "06-core.range.c3",
+     "text": "If you write only one variable, you get the index, not the value.",
+     "subtitle": "If you write only one variable, you get the index, not the value."
+    },
+    {
+     "id": "06-core.range.c4",
+     "text": "The first price is added to the total.",
+     "subtitle": "The first price is added to the total."
+    },
+    {
+     "id": "06-core.range.c5",
+     "text": "For the zero, continue skips straight to the next round.",
+     "subtitle": "For the zero, continue skips straight to the next round."
+    },
+    {
+     "id": "06-core.range.c6",
+     "text": "Like a guard clause, continue keeps the rest of the loop body flat.",
+     "subtitle": "Like a guard clause, continue keeps the rest of the loop body flat."
+    },
+    {
+     "id": "06-core.range.c7",
+     "text": "The last price brings the total to 750.",
+     "subtitle": "The last price brings the total to 750."
+    },
+    {
+     "id": "06-core.range.c8",
+     "text": "The same keyword walks maps and strings. A nil slice or map just gives zero rounds.",
+     "subtitle": "The same keyword walks maps and strings. A nil slice or map just gives zero rounds."
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "06-core.predict-break",
+   "title": "Predict: break inside a switch",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.predict-break.c0",
+     "text": "This loop handles commands. When it sees stop, it breaks.",
+     "subtitle": "This loop handles commands. When it sees stop, it breaks."
+    },
+    {
+     "id": "06-core.predict-break.c1",
+     "text": "Which lines are printed?",
+     "subtitle": "Which lines are printed?"
+    },
+    {
+     "id": "06-core.predict-break.c2",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "06-core.predict-break.c3",
+     "text": "All three commands are printed, including stop.",
+     "subtitle": "All three commands are printed, including stop."
+    },
+    {
+     "id": "06-core.predict-break.c4",
+     "text": "A break leaves only the innermost loop or switch.",
+     "subtitle": "A break leaves only the innermost loop or switch."
+    },
+    {
+     "id": "06-core.predict-break.c5",
+     "text": "You stepped out of the room, but you are still in the building.",
+     "subtitle": "You stepped out of the room, but you are still in the building."
+    },
+    {
+     "id": "06-core.predict-break.c6",
+     "text": "To leave the loop, return from the function, or put a label on the loop.",
+     "subtitle": "To leave the loop, return from the function, or put a label on the loop."
+    },
+    {
+     "id": "06-core.predict-break.c7",
+     "text": "Often the simplest fix is to check for stop with a plain if before the switch.",
+     "subtitle": "Often the simplest fix is to check for stop with a plain if before the switch."
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "06-core.trace",
+   "title": "Worked trace: a discount at checkout",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.trace.c0",
+     "text": "Let us combine these tools in one checkout function.",
+     "subtitle": "Let us combine these tools in one checkout function."
+    },
+    {
+     "id": "06-core.trace.c1",
+     "text": "The guard checks for a negative price. Ours passes.",
+     "subtitle": "The guard checks for a negative price. Ours passes."
+    },
+    {
+     "id": "06-core.trace.c2",
+     "text": "Had it been negative, the function would have stopped right there.",
+     "subtitle": "Had it been negative, the function would have stopped right there."
+    },
+    {
+     "id": "06-core.trace.c3",
+     "text": "The switch looks up the code and selects 25 percent.",
+     "subtitle": "The switch looks up the code and selects 25 percent."
+    },
+    {
+     "id": "06-core.trace.c4",
+     "text": "Now the math. Multiply the price by 75, then divide by 100.",
+     "subtitle": "Now the math. Multiply the price by 75, then divide by 100."
+    },
+    {
+     "id": "06-core.trace.c5",
+     "text": "Integer division drops the fraction, leaving the whole number on screen.",
+     "subtitle": "Integer division drops the fraction, leaving the whole number on screen."
+    },
+    {
+     "id": "06-core.trace.c6",
+     "text": "With an unknown code, the default branch returns an error instead.",
+     "subtitle": "With an unknown code, the default branch returns an error instead."
+    },
+    {
+     "id": "06-core.trace.c7",
+     "text": "The caller then checks the error before trusting the price.",
+     "subtitle": "The caller then checks the error before trusting the price."
+    },
+    {
+     "id": "06-core.trace.c8",
+     "text": "Check, choose, compute. Many Go handlers follow this shape.",
+     "subtitle": "Check, choose, compute. Many Go handlers follow this shape."
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "06-core.panic",
+   "title": "panic is the fire alarm",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.panic.c0",
+     "text": "A panic is a fire alarm. It is for bugs and impossible states, not for bad user input.",
+     "subtitle": "A panic is a fire alarm. It is for bugs and impossible states, not for bad user input."
+    },
+    {
+     "id": "06-core.panic.c1",
+     "text": "Reading past the end of a slice is one example of a runtime panic.",
+     "subtitle": "Reading past the end of a slice is one example of a runtime panic."
+    },
+    {
+     "id": "06-core.panic.c2",
+     "text": "When a panic starts, normal work stops and deferred calls run.",
+     "subtitle": "When a panic starts, normal work stops and deferred calls run."
+    },
+    {
+     "id": "06-core.panic.c3",
+     "text": "Inside a deferred function, recover can stop the panic.",
+     "subtitle": "Inside a deferred function, recover can stop the panic."
+    },
+    {
+     "id": "06-core.panic.c4",
+     "text": "It must be called directly by that deferred function.",
+     "subtitle": "It must be called directly by that deferred function."
+    },
+    {
+     "id": "06-core.panic.c5",
+     "text": "Calling recover in normal flow does nothing useful.",
+     "subtitle": "Calling recover in normal flow does nothing useful."
+    },
+    {
+     "id": "06-core.panic.c6",
+     "text": "After recovery, the wrapper returns and the caller carries on.",
+     "subtitle": "After recovery, the wrapper returns and the caller carries on."
+    },
+    {
+     "id": "06-core.panic.c7",
+     "text": "Execution does not resume at the line that panicked.",
+     "subtitle": "Execution does not resume at the line that panicked."
+    },
+    {
+     "id": "06-core.panic.c8",
+     "text": "Servers use this to isolate one failing request. Without recover, the program crashes.",
+     "subtitle": "Servers use this to isolate one failing request. Without recover, the program crashes."
+    },
+    {
+     "id": "06-core.panic.c9",
+     "text": "For anything you expect to go wrong, return an error.",
+     "subtitle": "For anything you expect to go wrong, return an error."
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "06-core.batch",
+   "title": "Skipping bad input in a batch",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.batch.c0",
+     "text": "Here is a pattern you will write often: import a list and skip the broken rows.",
+     "subtitle": "Here is a pattern you will write often: import a list and skip the broken rows."
+    },
+    {
+     "id": "06-core.batch.c1",
+     "text": "The first value parses cleanly and is appended.",
+     "subtitle": "The first value parses cleanly and is appended."
+    },
+    {
+     "id": "06-core.batch.c2",
+     "text": "The second fails. We count it and move on.",
+     "subtitle": "The second fails. We count it and move on."
+    },
+    {
+     "id": "06-core.batch.c3",
+     "text": "One bad row does not stop the whole import.",
+     "subtitle": "One bad row does not stop the whole import."
+    },
+    {
+     "id": "06-core.batch.c4",
+     "text": "The third value is fine, so it joins the list.",
+     "subtitle": "The third value is fine, so it joins the list."
+    },
+    {
+     "id": "06-core.batch.c5",
+     "text": "At the end we have the valid prices and an honest count of failures.",
+     "subtitle": "At the end we have the valid prices and an honest count of failures."
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "06-core.search",
+   "title": "Leaving a search early",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.search.c0",
+     "text": "One more everyday loop: find the first match and stop.",
+     "subtitle": "One more everyday loop: find the first match and stop."
+    },
+    {
+     "id": "06-core.search.c1",
+     "text": "We start with minus one, meaning not found yet.",
+     "subtitle": "We start with minus one, meaning not found yet."
+    },
+    {
+     "id": "06-core.search.c2",
+     "text": "The first two IDs do not match, so the loop moves on.",
+     "subtitle": "The first two IDs do not match, so the loop moves on."
+    },
+    {
+     "id": "06-core.search.c3",
+     "text": "The third matches. We record its index and break out.",
+     "subtitle": "The third matches. We record its index and break out."
+    },
+    {
+     "id": "06-core.search.c4",
+     "text": "The last ID is never examined.",
+     "subtitle": "The last ID is never examined."
+    },
+    {
+     "id": "06-core.search.c5",
+     "text": "For simple lookups like this, the standard slices package has ready-made helpers too.",
+     "subtitle": "For simple lookups like this, the standard slices package has ready-made helpers too."
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "06-core.decide",
+   "title": "Choosing the right construct",
+   "phaseTag": "DECISION",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.decide.c0",
+     "text": "When you sit down to write, use this quick guide.",
+     "subtitle": "When you sit down to write, use this quick guide."
+    },
+    {
+     "id": "06-core.decide.c1",
+     "text": "An error or invalid input calls for a guard clause.",
+     "subtitle": "An error or invalid input calls for a guard clause."
+    },
+    {
+     "id": "06-core.decide.c2",
+     "text": "A temporary value needed in one branch fits an if with setup.",
+     "subtitle": "A temporary value needed in one branch fits an if with setup."
+    },
+    {
+     "id": "06-core.decide.c3",
+     "text": "Three or more alternatives usually read better as a switch.",
+     "subtitle": "Three or more alternatives usually read better as a switch."
+    },
+    {
+     "id": "06-core.decide.c4",
+     "text": "Walking a collection is a job for range.",
+     "subtitle": "Walking a collection is a job for range."
+    },
+    {
+     "id": "06-core.decide.c5",
+     "text": "And a bug that should be impossible may justify a panic.",
+     "subtitle": "And a bug that should be impossible may justify a panic."
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "06-core.recap",
+   "title": "Lesson recap",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "06-core.recap.c0",
+     "text": "One last lesson recap.",
+     "subtitle": "One last lesson recap."
+    },
+    {
+     "id": "06-core.recap.c1",
+     "text": "Return early on failure, and keep the happy path flat.",
+     "subtitle": "Return early on failure, and keep the happy path flat."
+    },
+    {
+     "id": "06-core.recap.c2",
+     "text": "Switch cases do not fall through, and every loop is a for.",
+     "subtitle": "Switch cases do not fall through, and every loop is a for."
+    },
+    {
+     "id": "06-core.recap.c3",
+     "text": "Use errors for expected problems.",
+     "subtitle": "Use errors for expected problems."
+    },
+    {
+     "id": "06-core.recap.c4",
+     "text": "Watch for a break that only leaves a switch, and for unchecked errors.",
+     "subtitle": "Watch for a break that only leaves a switch, and for unchecked errors."
+    },
+    {
+     "id": "06-core.recap.c5",
+     "text": "Safe to postpone: fallthrough, panic details, and small state machines.",
+     "subtitle": "Safe to postpone: fallthrough, panic details, and small state machines."
+    },
+    {
+     "id": "06-core.recap.c6",
+     "text": "That completes the six lessons.",
+     "subtitle": "That completes the six lessons."
+    }
+   ]
+  }
+ ]
+}

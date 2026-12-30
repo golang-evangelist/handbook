@@ -1,0 +1,122 @@
+0:00:00 Go Getting Started
+0:00:43 How to learn from this lecture
+0:01:19 The 80/20 principle
+0:01:56 The vital ideas of this module
+0:02:43 01.01 · Introduction
+0:02:54 01.01 · The problem Go was built for
+0:03:44 01.01 · Fewer decisions, on purpose
+0:04:26 01.01 · From source to a running process
+0:05:18 01.01 · Your first Go program
+0:06:05 01.01 · Imports must be explicit
+0:06:34 01.01 · Predict: adding two values
+0:07:17 01.01 · go run versus go build
+0:07:56 01.01 · Memory cleans itself up
+0:08:37 01.01 · Goroutines: many tasks, few threads
+0:09:27 01.01 · Predict: two print calls
+0:10:08 01.01 · Three ideas you will meet again
+0:10:42 01.01 · Building blocks, not family trees
+0:11:10 01.01 · Lesson recap
+0:11:44 01.02 · Starting a Project
+0:11:57 01.02 · Module, package, file
+0:12:49 01.02 · Creating a module
+0:13:39 01.02 · A layout that scales
+0:14:30 01.02 · Predict: importing a package
+0:15:14 01.02 · Calling code in another package
+0:16:16 01.02 · Two locks on your code
+0:16:52 01.02 · Predict: building with a format bug
+0:17:29 01.02 · The daily loop
+0:18:07 01.02 · Dependencies and go.sum
+0:18:46 01.02 · Why this pays off
+0:19:12 01.02 · Lesson recap
+0:19:44 01.03 · Working with Primitive Data Types
+0:19:58 01.03 · Every variable has a type and a value
+0:20:44 01.03 · Booleans are not numbers
+0:21:12 01.03 · Two ways to declare
+0:21:52 01.03 · Choosing a number type
+0:22:34 01.03 · Predict: mixing two integers
+0:23:16 01.03 · Why money lives in cents
+0:23:53 01.03 · Strings are bytes
+0:24:43 01.03 · Predict: ranging over text
+0:25:27 01.03 · Constants and iota
+0:26:12 01.03 · Pointers: an address, not a copy
+0:26:52 01.03 · Predict: two function calls
+0:27:42 01.03 · Which type for which job
+0:28:06 01.03 · One invoice, every choice
+0:28:34 01.03 · Lesson recap
+0:29:07 01.04 · Working with Collections
+0:29:20 01.04 · Four containers, four contracts
+0:29:56 01.04 · Array: the egg carton
+0:30:42 01.04 · Slice: a header over a shelf
+0:31:48 01.04 · append: moving house
+0:32:44 01.04 · Predict: append to a subslice
+0:33:34 01.04 · Safe copies & full slice expression
+0:34:33 01.04 · Range over a slice: copy vs index
+0:35:26 01.04 · Map: the cloakroom
+0:36:07 01.04 · Map rules: comma-ok, keys & order
+0:37:17 01.04 · Struct: a form with named boxes
+0:38:04 01.04 · Predict: copying a struct
+0:39:01 01.04 · Sets & choosing the right container
+0:39:52 01.04 · Lesson recap
+0:40:53 01.05 · Creating Functions and Methods
+0:41:06 01.05 · Anatomy of a function
+0:41:50 01.05 · Errors are return values
+0:42:41 01.05 · Check the error first
+0:43:21 01.05 · Any number of arguments
+0:44:06 01.05 · defer: cleanup on the way out
+0:44:48 01.05 · Predict: a deferred print
+0:45:28 01.05 · Methods and receivers
+0:46:07 01.05 · Predict: crediting an account
+0:46:51 01.05 · Choosing a receiver
+0:47:24 01.05 · Predict: a method on a pointer
+0:47:52 01.05 · Composition instead of inheritance
+0:48:31 01.05 · Putting it together
+0:49:00 01.05 · Lesson recap
+0:49:37 01.06 · Controlling Program Flow
+0:49:50 01.06 · Guard clauses keep the path flat
+0:50:45 01.06 · Predict: a variable inside if
+0:51:27 01.06 · switch without surprises
+0:52:11 01.06 · switch as a cleaner if chain
+0:52:45 01.06 · One loop keyword: for
+0:53:31 01.06 · Walking collections with range
+0:54:12 01.06 · Predict: break inside a switch
+0:54:46 01.06 · Worked trace: a discount at checkout
+0:55:30 01.06 · panic is the fire alarm
+0:56:19 01.06 · Skipping bad input in a batch
+0:56:47 01.06 · Leaving a search early
+0:57:15 01.06 · Choosing the right construct
+0:57:41 01.06 · Lesson recap
+0:58:10 The whole module on one page
+0:58:49 Self-test: questions 1 to 3
+0:59:37 Self-test: questions 4 to 6
+1:00:20 Where to go from here
+1:00:41 Deep dive: the remaining material
+1:00:55 Deep dive 01.01 · Compatibility and formatting
+1:01:42 Deep dive 01.01 · Inside the toolchain
+1:02:21 Deep dive 01.01 · Arguments and runtime info
+1:02:55 Deep dive 01.01 · Watching goroutines interleave
+1:03:17 Deep dive 01.01 · Where Go fits
+1:03:53 Deep dive 01.02 · Before modules
+1:04:29 Deep dive 01.02 · Several commands, one module
+1:05:06 Deep dive 01.02 · Project habits and trade-offs
+1:05:44 Deep dive 01.02 · Folder names and package names
+1:06:09 Deep dive 01.03 · More types and literals
+1:06:43 Deep dive 01.03 · Typed and untyped constants
+1:07:25 Deep dive 01.03 · new and choosing types
+1:07:57 Deep dive 01.03 · Overflow and conversions in practice
+1:08:16 Deep dive 01.03 · Between numbers and text
+1:08:36 Deep dive 01.04 · make: length or capacity
+1:09:05 Deep dive 01.04 · More slice tools
+1:09:41 Deep dive 01.04 · Structs stored in a map
+1:09:58 Deep dive 01.04 · Literals and exported fields
+1:10:29 Deep dive 01.04 · Sorting, layout and shared maps
+1:11:05 Deep dive 01.05 · Named results and wrapped errors
+1:11:36 Deep dive 01.05 · defer inside a loop
+1:11:58 Deep dive 01.05 · Method sets and function values
+1:12:40 Deep dive 01.05 · Letting defer set a result
+1:13:00 Deep dive 01.05 · Review checklist for functions
+1:13:24 Deep dive 01.06 · Less common flow tools
+1:13:52 Deep dive 01.06 · A tiny state machine
+1:14:23 Deep dive 01.06 · Habits from other languages
+1:14:46 Deep dive 01.06 · Loop variables and shadowing
+1:15:07 Deep dive 01.06 · Four questions for any review
+1:15:24 Next steps

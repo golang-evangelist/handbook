@@ -1,0 +1,2101 @@
+{
+  "lesson": "01.04",
+  "lessonContext": "Working with Collections",
+  "moduleLabel": "BASIC / MODULE.01 · 04 / 06",
+  "fps": 24,
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "scenes": [
+    {
+      "index": 0,
+      "id": "scene0_divider",
+      "title": "Working with Collections",
+      "phaseTag": "LESSON DIVIDER",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s0_c0",
+          "text": "Lesson 01.04: Working with Collections.",
+          "subtitle": "Lesson 01.04: Working with Collections.",
+          "start": 0.5,
+          "end": 4.875,
+          "duration": 4.375
+        },
+        {
+          "id": "s0_c1",
+          "text": "Arrays, slices, maps, structs — and how Go shares memory under the hood.",
+          "subtitle": "Arrays, slices, maps, structs — and how Go shares memory under the hood.",
+          "start": 4.875,
+          "end": 11.25,
+          "duration": 6.375
+        }
+      ],
+      "start": 0.0,
+      "end": 12.833333
+    },
+    {
+      "index": 1,
+      "id": "scene1_roadmap",
+      "title": "Four containers, four contracts",
+      "phaseTag": "ROADMAP",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s1_c0",
+          "text": "Almost every Go program gathers data into one of four built-in containers.",
+          "subtitle": "Almost every Go program gathers data into one of four built-in containers.",
+          "start": 12.833333,
+          "end": 18.375,
+          "duration": 5.5417
+        },
+        {
+          "id": "s1_c1",
+          "text": "An array is an egg carton: fixed length baked into its type, copied in full.",
+          "subtitle": "An array is an egg carton: fixed length baked into its type, copied in full.",
+          "start": 18.375,
+          "end": 24.125,
+          "duration": 5.75
+        },
+        {
+          "id": "s1_c2",
+          "text": "A slice is a movable window over a shared shelf. It is your daily workhorse.",
+          "subtitle": "A slice is a movable window over a shared shelf. It is your daily workhorse.",
+          "start": 24.125,
+          "end": 29.916667,
+          "duration": 5.7917
+        },
+        {
+          "id": "s1_c3",
+          "text": "A map is a cloakroom: hand over a key, get back a value in constant time.",
+          "subtitle": "A map is a cloakroom: hand over a key, get back a value in constant time.",
+          "start": 29.916667,
+          "end": 35.625,
+          "duration": 5.7083
+        },
+        {
+          "id": "s1_c4",
+          "text": "And a struct is a printed form with named, typed boxes for a single record.",
+          "subtitle": "And a struct is a printed form with named, typed boxes for a single record.",
+          "start": 35.625,
+          "end": 41.125,
+          "duration": 5.5
+        },
+        {
+          "id": "s1_c5",
+          "text": "Know which ones copy data and which ones share memory, and subtle bugs vanish.",
+          "subtitle": "Know which ones copy data and which ones share memory, and subtle bugs vanish.",
+          "start": 41.125,
+          "end": 46.708333,
+          "duration": 5.5833
+        }
+      ],
+      "start": 12.833333,
+      "end": 48.125
+    },
+    {
+      "index": 2,
+      "id": "scene2_array",
+      "title": "Array: the egg carton",
+      "phaseTag": "MENTAL MODEL",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s2_c0",
+          "text": "Start with an array. Picture a three-slot egg carton sitting directly in memory.",
+          "subtitle": "Start with an array. Picture a three-slot egg carton sitting directly in memory.",
+          "start": 48.125,
+          "end": 53.958333,
+          "duration": 5.8333
+        },
+        {
+          "id": "s2_c1",
+          "text": "On the left, fixed holds three integers: 10, 20, and 30.",
+          "subtitle": "On the left, fixed holds three integers: 10, 20, and 30.",
+          "start": 53.958333,
+          "end": 59.875,
+          "duration": 5.9167
+        },
+        {
+          "id": "s2_c2",
+          "text": "When you assign copied equals fixed, Go copies the entire carton, element by element.",
+          "subtitle": "When you assign copied equals fixed, Go copies the entire carton, element by element.",
+          "start": 59.875,
+          "end": 66.458333,
+          "duration": 6.5833
+        },
+        {
+          "id": "s2_c3",
+          "text": "Now change copied slot zero to 99.",
+          "subtitle": "Now change copied slot zero to 99.",
+          "start": 66.458333,
+          "end": 69.708333,
+          "duration": 3.25
+        },
+        {
+          "id": "s2_c4",
+          "text": "Watch the right: copied updates to 99, while fixed slot zero stays untouched at 10.",
+          "subtitle": "Watch the right: copied updates to 99, while fixed slot zero stays untouched at 10.",
+          "start": 69.708333,
+          "end": 76.458333,
+          "duration": 6.75
+        },
+        {
+          "id": "s2_c5",
+          "text": "One crucial rule: length is part of the type. A three-int array and a four-int array are completely different types.",
+          "subtitle": "One crucial rule: length is part of the type. A three-int array and a four-int array are completely different types.",
+          "start": 76.458333,
+          "end": 84.791667,
+          "duration": 8.3333
+        },
+        {
+          "id": "s2_c6",
+          "text": "Because arrays cannot grow and always copy everything, you rarely use them directly in Go.",
+          "subtitle": "Because arrays cannot grow and always copy everything, you rarely use them directly in Go.",
+          "start": 84.791667,
+          "end": 91.333333,
+          "duration": 6.5417
+        }
+      ],
+      "start": 48.125,
+      "end": 92.75
+    },
+    {
+      "index": 3,
+      "id": "scene3_slice",
+      "title": "Slice: a header over a shelf",
+      "phaseTag": "80/20 - VITAL FEW",
+      "cues": [
+        {
+          "id": "s3_c0",
+          "text": "When you see the 80/20 tag, lock this screen into memory.",
+          "subtitle": "When you see the 80/20 tag, lock this screen into memory.",
+          "start": 92.75,
+          "end": 97.0,
+          "duration": 4.25
+        },
+        {
+          "id": "s3_c1",
+          "text": "A slice is not the elements themselves. It is a tiny three-field header.",
+          "subtitle": "A slice is not the elements themselves. It is a tiny three-field header.",
+          "start": 97.0,
+          "end": 102.5,
+          "duration": 5.5
+        },
+        {
+          "id": "s3_c2",
+          "text": "Look at the header on the right: a pointer to a backing array, a length, and a capacity.",
+          "subtitle": "Look at the header on the right: a pointer to a backing array, a length, and a capacity.",
+          "start": 102.5,
+          "end": 109.0,
+          "duration": 6.5
+        },
+        {
+          "id": "s3_c3",
+          "text": "Here, make allocates a six-slot shelf, with three active slots filled: 10, 20, and 30.",
+          "subtitle": "Here, make allocates a six-slot shelf, with three active slots filled: 10, 20, and 30.",
+          "start": 109.0,
+          "end": 117.0,
+          "duration": 8.0
+        },
+        {
+          "id": "s3_c4",
+          "text": "The turquoise bracket shows length: three elements you can read right now.",
+          "subtitle": "The turquoise bracket shows length: three elements you can read right now.",
+          "start": 117.0,
+          "end": 121.958333,
+          "duration": 4.9583
+        },
+        {
+          "id": "s3_c5",
+          "text": "The dashed amber bracket shows capacity: six total slots before Go must allocate a bigger shelf.",
+          "subtitle": "The dashed amber bracket shows capacity: six total slots before Go must allocate a bigger shelf.",
+          "start": 121.958333,
+          "end": 129.541667,
+          "duration": 7.5833
+        },
+        {
+          "id": "s3_c6",
+          "text": "Now slice it: t equals s from index one to three.",
+          "subtitle": "Now slice it: t equals s from index one to three.",
+          "start": 129.541667,
+          "end": 133.708333,
+          "duration": 4.1667
+        },
+        {
+          "id": "s3_c7",
+          "text": "Notice what happens: t gets its own header, pointing into slot one of the exact same shelf.",
+          "subtitle": "Notice what happens: t gets its own header, pointing into slot one of the exact same shelf.",
+          "start": 133.708333,
+          "end": 140.333333,
+          "duration": 6.625
+        },
+        {
+          "text": "Finally, a nil slice has no backing shelf, while an empty literal is non-nil — both have length zero, work with append, and marshal to null versus empty brackets in standard encoding/json.",
+          "subtitle": "Finally, a nil slice has no backing shelf, while an empty literal is non-nil — both have length zero, work with append, and marshal to null versus empty brackets in standard encoding/json.",
+          "start": 140.333333,
+          "end": 154.916667,
+          "duration": 14.5833
+        }
+      ],
+      "start": 92.75,
+      "end": 156.333333
+    },
+    {
+      "index": 4,
+      "id": "scene4_append",
+      "title": "append: moving house",
+      "phaseTag": "HOW IT WORKS",
+      "cues": [
+        {
+          "id": "s4_c0",
+          "text": "What happens when you append to a slice whose shelf is already full?",
+          "subtitle": "What happens when you append to a slice whose shelf is already full?",
+          "start": 156.333333,
+          "end": 160.583333,
+          "duration": 4.25
+        },
+        {
+          "id": "s4_c1",
+          "text": "Here, s has length four and capacity four. Every slot on the shelf is taken.",
+          "subtitle": "Here, s has length four and capacity four. Every slot on the shelf is taken.",
+          "start": 160.583333,
+          "end": 166.75,
+          "duration": 6.1667
+        },
+        {
+          "id": "s4_c2",
+          "text": "Now we call s equals append s, 50.",
+          "subtitle": "Now we call s equals append s, 50.",
+          "start": 166.75,
+          "end": 170.041667,
+          "duration": 3.2917
+        },
+        {
+          "id": "s4_c3",
+          "text": "Go cannot stretch the old array in place. Instead, it moves house.",
+          "subtitle": "Go cannot stretch the old array in place. Instead, it moves house.",
+          "start": 170.041667,
+          "end": 175.625,
+          "duration": 5.5833
+        },
+        {
+          "text": "First, it allocates a bigger backing array — roughly double for small slices, tapering toward 1.25x as slices grow large. Here, four slots grow to eight.",
+          "subtitle": "First, it allocates a bigger backing array — roughly double for small slices, tapering toward 1.25x as slices grow large. Here, four slots grow to eight.",
+          "start": 175.625,
+          "end": 188.458333,
+          "duration": 12.8333
+        },
+        {
+          "id": "s4_c5",
+          "text": "Next, it copies 10, 20, 30, and 40 across, and drops 50 into slot four.",
+          "subtitle": "Next, it copies 10, 20, 30, and 40 across, and drops 50 into slot four.",
+          "start": 188.458333,
+          "end": 196.291667,
+          "duration": 7.8333
+        },
+        {
+          "id": "s4_c6",
+          "text": "Finally, append returns an updated header pointing to the new shelf, with length five and capacity eight.",
+          "subtitle": "Finally, append returns an updated header pointing to the new shelf, with length five and capacity eight.",
+          "start": 196.291667,
+          "end": 203.75,
+          "duration": 7.4583
+        },
+        {
+          "id": "s4_c7",
+          "text": "That is why you must always assign the result back: s equals append s, x.",
+          "subtitle": "That is why you must always assign the result back: s equals append s, x.",
+          "start": 203.75,
+          "end": 209.833333,
+          "duration": 6.0833
+        }
+      ],
+      "start": 156.333333,
+      "end": 211.25
+    },
+    {
+      "index": 5,
+      "id": "scene5_predict_slice",
+      "title": "Predict: append to a subslice",
+      "phaseTag": "PREDICT",
+      "cues": [
+        {
+          "text": "Time for another active prediction. Trace this carefully.",
+          "subtitle": "Time for another active prediction. Trace this carefully.",
+          "start": 211.25,
+          "end": 215.75,
+          "duration": 4.5
+        },
+        {
+          "text": "We start with base: five integers, 10 through 50, on one backing shelf.",
+          "subtitle": "We start with base: five integers, 10 through 50, on one backing shelf.",
+          "start": 215.75,
+          "end": 221.75,
+          "duration": 6.0
+        },
+        {
+          "text": "Line two takes a subslice: head equals base up to index three.",
+          "subtitle": "Line two takes a subslice: head equals base up to index three.",
+          "start": 221.75,
+          "end": 226.583333,
+          "duration": 4.8333
+        },
+        {
+          "text": "Pause and check two things: what is head's capacity, and when line three appends 999 to head, what does base slot three print?",
+          "subtitle": "Pause and check two things: what is head's capacity, and when line three appends 999 to head, what does base slot three print?",
+          "start": 226.583333,
+          "end": 236.166667,
+          "duration": 9.5833
+        },
+        {
+          "silent": true,
+          "duration": 4.0,
+          "text": "",
+          "subtitle": "",
+          "start": 236.416667,
+          "end": 240.416667
+        },
+        {
+          "text": "head had capacity five — two spare slots! So append did not move house.",
+          "subtitle": "head had capacity five — two spare slots! So append did not move house.",
+          "start": 240.625,
+          "end": 246.541667,
+          "duration": 5.9167
+        },
+        {
+          "text": "Watch the right: head's length grows to four, and append writes 999 right over base's 40 in place.",
+          "subtitle": "Watch the right: head's length grows to four, and append writes 999 right over base's 40 in place.",
+          "start": 246.541667,
+          "end": 254.916667,
+          "duration": 8.375
+        },
+        {
+          "text": "That is why base slot three prints 999.",
+          "subtitle": "That is why base slot three prints 999.",
+          "start": 254.916667,
+          "end": 258.916667,
+          "duration": 4.0
+        }
+      ],
+      "start": 211.25,
+      "end": 260.333333
+    },
+    {
+      "index": 6,
+      "id": "scene6_safe_copies",
+      "title": "Safe copies & full slice expression",
+      "phaseTag": "HOW IT WORKS",
+      "cues": [
+        {
+          "text": "So how do you stop a subslice from silently corrupting your original data?",
+          "subtitle": "So how do you stop a subslice from silently corrupting your original data?",
+          "start": 260.333333,
+          "end": 265.333333,
+          "duration": 5.0
+        },
+        {
+          "text": "Go gives you three tools — and one critical distinction.",
+          "subtitle": "Go gives you three tools — and one critical distinction.",
+          "start": 265.333333,
+          "end": 269.208333,
+          "duration": 3.875
+        },
+        {
+          "text": "First, the full slice expression: base colon three colon three caps capacity at three, forcing append to move house.",
+          "subtitle": "First, the full slice expression: base colon three colon three caps capacity at three, forcing append to move house.",
+          "start": 269.208333,
+          "end": 278.541667,
+          "duration": 9.3333
+        },
+        {
+          "text": "Careful: it protects only against append! Writing head slot zero equals 777 still changes base slot zero because slots zero to two are still shared.",
+          "subtitle": "Careful: it protects only against append! Writing head slot zero equals 777 still changes base slot zero because slots zero to two are still shared.",
+          "start": 278.541667,
+          "end": 290.916667,
+          "duration": 12.375
+        },
+        {
+          "text": "For full element isolation, allocate a fresh slice with make and copy the elements explicitly with built-in copy.",
+          "subtitle": "For full element isolation, allocate a fresh slice with make and copy the elements explicitly with built-in copy.",
+          "start": 290.916667,
+          "end": 298.916667,
+          "duration": 8.0
+        },
+        {
+          "text": "Or in modern Go, call slices.Clone — one crisp line that allocates a brand-new backing array.",
+          "subtitle": "Or in modern Go, call slices.Clone — one crisp line that allocates a brand-new backing array.",
+          "start": 298.916667,
+          "end": 306.166667,
+          "duration": 7.25
+        },
+        {
+          "text": "Just remember: slices.Clone is a shallow copy. For slices of pointers or nested slices, inner targets are still shared.",
+          "subtitle": "Just remember: slices.Clone is a shallow copy. For slices of pointers or nested slices, inner targets are still shared.",
+          "start": 306.166667,
+          "end": 316.375,
+          "duration": 10.2083
+        }
+      ],
+      "start": 260.333333,
+      "end": 317.791667
+    },
+    {
+      "index": 7,
+      "id": "scene7_range_slice",
+      "title": "Range over a slice: copy vs index",
+      "phaseTag": "80/20 - VITAL FEW",
+      "cues": [
+        {
+          "text": "One more slice trap that trips up almost every Go newcomer: ranging over a slice to update elements.",
+          "subtitle": "One more slice trap that trips up almost every Go newcomer: ranging over a slice to update elements.",
+          "start": 317.791667,
+          "end": 325.416667,
+          "duration": 7.625
+        },
+        {
+          "text": "Look at the first loop on the left: for underscore, it equals range items, it.Price times-equals two.",
+          "subtitle": "Look at the first loop on the left: for underscore, it equals range items, it.Price times-equals two.",
+          "start": 325.416667,
+          "end": 333.083333,
+          "duration": 7.6667
+        },
+        {
+          "text": "Each iteration copies the element into a detached temporary variable called it.",
+          "subtitle": "Each iteration copies the element into a detached temporary variable called it.",
+          "start": 333.083333,
+          "end": 338.375,
+          "duration": 5.2917
+        },
+        {
+          "text": "Watch the right: you are doubling the price on that temporary copy — the real slot on the shelf never changes!",
+          "subtitle": "Watch the right: you are doubling the price on that temporary copy — the real slot on the shelf never changes!",
+          "start": 338.375,
+          "end": 345.916667,
+          "duration": 7.5417
+        },
+        {
+          "text": "Now look at the second loop: for i equals range items, items of i dot Price times-equals two.",
+          "subtitle": "Now look at the second loop: for i equals range items, items of i dot Price times-equals two.",
+          "start": 345.916667,
+          "end": 353.333333,
+          "duration": 7.4167
+        },
+        {
+          "text": "Indexing directly into items reaches straight into the backing shelf and mutates the original element in place.",
+          "subtitle": "Indexing directly into items reaches straight into the backing shelf and mutates the original element in place.",
+          "start": 353.333333,
+          "end": 361.166667,
+          "duration": 7.8333
+        },
+        {
+          "text": "Same core rule as always: range values are copies; index into the slice when you want to mutate.",
+          "subtitle": "Same core rule as always: range values are copies; index into the slice when you want to mutate.",
+          "start": 361.166667,
+          "end": 368.291667,
+          "duration": 7.125
+        }
+      ],
+      "start": 317.791667,
+      "end": 369.708333
+    },
+    {
+      "index": 8,
+      "id": "scene8_map",
+      "title": "Map: the cloakroom",
+      "phaseTag": "MENTAL MODEL",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s7_c0",
+          "text": "Next up: maps. Think of a map as a cloakroom where every key is a ticket to a hook.",
+          "subtitle": "Next up: maps. Think of a map as a cloakroom where every key is a ticket to a hook.",
+          "start": 369.708333,
+          "end": 376.375,
+          "duration": 6.6667
+        },
+        {
+          "id": "s7_c1",
+          "text": "Look at line one: var m map of string to int. Its zero value is nil.",
+          "subtitle": "Look at line one: var m map of string to int. Its zero value is nil.",
+          "start": 376.375,
+          "end": 382.125,
+          "duration": 5.75
+        },
+        {
+          "id": "s7_c2",
+          "text": "Reading from a nil map is actually safe: Go simply hands back the zero value, zero.",
+          "subtitle": "Reading from a nil map is actually safe: Go simply hands back the zero value, zero.",
+          "start": 382.125,
+          "end": 389.208333,
+          "duration": 7.0833
+        },
+        {
+          "id": "s7_c3",
+          "text": "But try to write m of go equals one into a nil map — instant runtime panic.",
+          "subtitle": "But try to write m of go equals one into a nil map — instant runtime panic.",
+          "start": 389.208333,
+          "end": 394.625,
+          "duration": 5.4167
+        },
+        {
+          "id": "s7_c4",
+          "text": "There is no cloakroom rack yet to hang that coat on.",
+          "subtitle": "There is no cloakroom rack yet to hang that coat on.",
+          "start": 394.625,
+          "end": 398.0,
+          "duration": 3.375
+        },
+        {
+          "id": "s7_c5",
+          "text": "Always initialize a map first with make or a map literal.",
+          "subtitle": "Always initialize a map first with make or a map literal.",
+          "start": 398.0,
+          "end": 402.291667,
+          "duration": 4.2917
+        },
+        {
+          "id": "s7_c6",
+          "text": "Once the rack exists, writing m of go equals one hangs the ticket cleanly and safely.",
+          "subtitle": "Once the rack exists, writing m of go equals one hangs the ticket cleanly and safely.",
+          "start": 402.291667,
+          "end": 408.541667,
+          "duration": 6.25
+        }
+      ],
+      "start": 369.708333,
+      "end": 409.958333
+    },
+    {
+      "index": 9,
+      "id": "scene9_map_rules",
+      "title": "Map rules: comma-ok, keys & order",
+      "phaseTag": "HOW IT WORKS",
+      "cues": [
+        {
+          "text": "Four vital map rules will save you hours of debugging.",
+          "subtitle": "Four vital map rules will save you hours of debugging.",
+          "start": 409.958333,
+          "end": 413.791667,
+          "duration": 3.8333
+        },
+        {
+          "text": "First: a missing key returns the value type's zero value, so missing looks identical to a stored zero.",
+          "subtitle": "First: a missing key returns the value type's zero value, so missing looks identical to a stored zero.",
+          "start": 413.791667,
+          "end": 422.0,
+          "duration": 8.2083
+        },
+        {
+          "text": "Use comma-ok: v, ok equals m of go. Now ok is false when missing, true when present.",
+          "subtitle": "Use comma-ok: v, ok equals m of go. Now ok is false when missing, true when present.",
+          "start": 422.0,
+          "end": 429.708333,
+          "duration": 7.7083
+        },
+        {
+          "text": "To remove an entry, call delete m, key — completely safe even when the key is missing.",
+          "subtitle": "To remove an entry, call delete m, key — completely safe even when the key is missing.",
+          "start": 429.708333,
+          "end": 436.583333,
+          "duration": 6.875
+        },
+        {
+          "text": "Second: map keys must be comparable with double equals. Arrays work only if their element type T is comparable; slices, maps, and functions fail to compile.",
+          "subtitle": "Second: map keys must be comparable with double equals. Arrays work only if their element type T is comparable; slices, maps, and functions fail to compile.",
+          "start": 436.583333,
+          "end": 448.541667,
+          "duration": 11.9583
+        },
+        {
+          "text": "Third: map iteration order is intentionally randomized — even between two range loops in the exact same run.",
+          "subtitle": "Third: map iteration order is intentionally randomized — even between two range loops in the exact same run.",
+          "start": 448.541667,
+          "end": 457.041667,
+          "duration": 8.5
+        },
+        {
+          "text": "Need deterministic order? In Go 1.23 and later, call slices.Sorted over maps.Keys of m.",
+          "subtitle": "Need deterministic order? In Go 1.23 and later, call slices.Sorted over maps.Keys of m.",
+          "start": 457.041667,
+          "end": 465.791667,
+          "duration": 8.75
+        },
+        {
+          "text": "Fourth: a standard Go map is not safe for concurrent writes — concurrent writes crash with a fatal runtime error; use a mutex or sync.Map later.",
+          "subtitle": "Fourth: a standard Go map is not safe for concurrent writes — concurrent writes crash with a fatal runtime error; use a mutex or sync.Map later.",
+          "start": 465.791667,
+          "end": 477.333333,
+          "duration": 11.5417
+        }
+      ],
+      "start": 409.958333,
+      "end": 478.75
+    },
+    {
+      "index": 10,
+      "id": "scene10_struct",
+      "title": "Struct: a form with named boxes",
+      "phaseTag": "MENTAL MODEL",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s9_c0",
+          "text": "Our fourth container is the struct: a printed form with fixed, named, typed boxes.",
+          "subtitle": "Our fourth container is the struct: a printed form with fixed, named, typed boxes.",
+          "start": 478.75,
+          "end": 485.625,
+          "duration": 6.875
+        },
+        {
+          "id": "s9_c1",
+          "text": "Here is our Account record, still storing money safely in integer cents.",
+          "subtitle": "Here is our Account record, still storing money safely in integer cents.",
+          "start": 485.625,
+          "end": 490.333333,
+          "duration": 4.7083
+        },
+        {
+          "id": "s9_c2",
+          "text": "Unlike a map, the compiler checks every field name and type before your code ever runs.",
+          "subtitle": "Unlike a map, the compiler checks every field name and type before your code ever runs.",
+          "start": 490.333333,
+          "end": 496.583333,
+          "duration": 6.25
+        },
+        {
+          "id": "s9_c3",
+          "text": "On line seven, we build an Account with a composite literal using named fields.",
+          "subtitle": "On line seven, we build an Account with a composite literal using named fields.",
+          "start": 496.583333,
+          "end": 502.083333,
+          "duration": 5.5
+        },
+        {
+          "id": "s9_c4",
+          "text": "Watch the form on the right fill in: ID one, Owner Marko, BalanceCents 2500.",
+          "subtitle": "Watch the form on the right fill in: ID one, Owner Marko, BalanceCents 2500.",
+          "start": 502.083333,
+          "end": 509.166667,
+          "duration": 7.0833
+        },
+        {
+          "id": "s9_c5",
+          "text": "Notice what we left out: Active. Go automatically fills any omitted field with its zero value, false.",
+          "subtitle": "Notice what we left out: Active. Go automatically fills any omitted field with its zero value, false.",
+          "start": 509.166667,
+          "end": 516.958333,
+          "duration": 7.7917
+        },
+        {
+          "id": "s9_c6",
+          "text": "Always prefer named fields in struct literals so reordering fields later never breaks callers.",
+          "subtitle": "Always prefer named fields in struct literals so reordering fields later never breaks callers.",
+          "start": 516.958333,
+          "end": 523.625,
+          "duration": 6.6667
+        }
+      ],
+      "start": 478.75,
+      "end": 525.041667
+    },
+    {
+      "index": 11,
+      "id": "scene11_predict_struct",
+      "title": "Predict: copying a struct",
+      "phaseTag": "PREDICT",
+      "cues": [
+        {
+          "text": "Second active prediction. Structs are values, so assignment copies every field.",
+          "subtitle": "Second active prediction. Structs are values, so assignment copies every field.",
+          "start": 525.041667,
+          "end": 531.5,
+          "duration": 6.4583
+        },
+        {
+          "text": "Look at Order on the left: its Items field is a slice of strings.",
+          "subtitle": "Look at Order on the left: its Items field is a slice of strings.",
+          "start": 531.5,
+          "end": 536.416667,
+          "duration": 4.9167
+        },
+        {
+          "text": "We create order a holding book, then assign b equals a.",
+          "subtitle": "We create order a holding book, then assign b equals a.",
+          "start": 536.416667,
+          "end": 540.916667,
+          "duration": 4.5
+        },
+        {
+          "text": "Next, line four sets b.Items slot zero to pen. What does fmt.Println of a.Items slot zero print? Pause and predict.",
+          "subtitle": "Next, line four sets b.Items slot zero to pen. What does fmt.Println of a.Items slot zero print? Pause and predict.",
+          "start": 540.916667,
+          "end": 551.708333,
+          "duration": 10.7917
+        },
+        {
+          "silent": true,
+          "duration": 4.0,
+          "text": "",
+          "subtitle": "",
+          "start": 551.958333,
+          "end": 555.958333
+        },
+        {
+          "text": "It prints pen! Copying a struct copies its slice header, so both a and b still point to the exact same backing array.",
+          "subtitle": "It prints pen! Copying a struct copies its slice header, so both a and b still point to the exact same backing array.",
+          "start": 556.166667,
+          "end": 565.541667,
+          "duration": 9.375
+        },
+        {
+          "text": "Watch the right: changing b.Items slot zero overwrites book with pen for both structs — a shallow copy.",
+          "subtitle": "Watch the right: changing b.Items slot zero overwrites book with pen for both structs — a shallow copy.",
+          "start": 565.541667,
+          "end": 573.5,
+          "duration": 7.9583
+        },
+        {
+          "text": "When you need full independence, explicitly clone the inner slice with slices.Clone.",
+          "subtitle": "When you need full independence, explicitly clone the inner slice with slices.Clone.",
+          "start": 573.5,
+          "end": 579.708333,
+          "duration": 6.2083
+        }
+      ],
+      "start": 525.041667,
+      "end": 581.125
+    },
+    {
+      "index": 12,
+      "id": "scene12_decision",
+      "title": "Sets & choosing the right container",
+      "phaseTag": "DECISION",
+      "cues": [
+        {
+          "text": "One bonus idiom before we choose: Go has no built-in Set type.",
+          "subtitle": "One bonus idiom before we choose: Go has no built-in Set type.",
+          "start": 581.125,
+          "end": 586.416667,
+          "duration": 5.2917
+        },
+        {
+          "text": "Use a map to an empty struct: seen equals map of string to struct empty braces — zero-byte values.",
+          "subtitle": "Use a map to an empty struct: seen equals map of string to struct empty braces — zero-byte values.",
+          "start": 586.416667,
+          "end": 593.875,
+          "duration": 7.4583
+        },
+        {
+          "text": "Insert a member with seen of go equals struct empty braces empty braces, and test membership with underscore, ok equals seen of go.",
+          "subtitle": "Insert a member with seen of go equals struct empty braces empty braces, and test membership with underscore, ok equals seen of go.",
+          "start": 593.875,
+          "end": 603.708333,
+          "duration": 9.8333
+        },
+        {
+          "text": "Now, four rules for picking the right container in real code.",
+          "subtitle": "Now, four rules for picking the right container in real code.",
+          "start": 603.708333,
+          "end": 607.958333,
+          "duration": 4.25
+        },
+        {
+          "text": "Fixed size known at compile time, like a 32-byte hash? Reach for an Array.",
+          "subtitle": "Fixed size known at compile time, like a 32-byte hash? Reach for an Array.",
+          "start": 607.958333,
+          "end": 613.958333,
+          "duration": 6.0
+        },
+        {
+          "text": "Dynamic ordered list of items? Slice is your default choice ninety-nine percent of the time.",
+          "subtitle": "Dynamic ordered list of items? Slice is your default choice ninety-nine percent of the time.",
+          "start": 613.958333,
+          "end": 620.583333,
+          "duration": 6.625
+        },
+        {
+          "text": "Fast lookup by key or membership in a set? Use a Map. Fixed group of named fields for one entity? Always define a Struct.",
+          "subtitle": "Fast lookup by key or membership in a set? Use a Map. Fixed group of named fields for one entity? Always define a Struct.",
+          "start": 620.583333,
+          "end": 630.416667,
+          "duration": 9.8333
+        }
+      ],
+      "start": 581.125,
+      "end": 631.833333
+    },
+    {
+      "index": 13,
+      "id": "scene13_recap",
+      "title": "Lesson recap",
+      "phaseTag": "RECAP",
+      "cues": [
+        {
+          "text": "Let's lock in Lesson 01.04 with our three-column recap.",
+          "subtitle": "Let's lock in Lesson 01.04 with our three-column recap.",
+          "start": 631.833333,
+          "end": 636.458333,
+          "duration": 4.625
+        },
+        {
+          "text": "The vital few: arrays copy everything; slices are three-field headers over a shared shelf, and range values are copies.",
+          "subtitle": "The vital few: arrays copy everything; slices are three-field headers over a shared shelf, and range values are copies.",
+          "start": 636.458333,
+          "end": 646.0,
+          "duration": 9.5417
+        },
+        {
+          "text": "Always assign append back, initialize maps before writing, check presence with comma-ok, and model records with structs.",
+          "subtitle": "Always assign append back, initialize maps before writing, check presence with comma-ok, and model records with structs.",
+          "start": 646.0,
+          "end": 655.208333,
+          "duration": 9.2083
+        },
+        {
+          "text": "Classic mistakes to dodge: writing to a nil map, appending to a slice parameter inside a function without returning it, and uncapped subslices overwriting base.",
+          "subtitle": "Classic mistakes to dodge: writing to a nil map, appending to a slice parameter inside a function without returning it, and uncapped subslices overwriting base.",
+          "start": 655.208333,
+          "end": 667.333333,
+          "duration": 12.125
+        },
+        {
+          "text": "Also watch mutating a range loop copy, assuming map order, or forgetting shallow struct copies.",
+          "subtitle": "Also watch mutating a range loop copy, assuming map order, or forgetting shallow struct copies.",
+          "start": 667.333333,
+          "end": 674.916667,
+          "duration": 7.5833
+        },
+        {
+          "text": "Safe to postpone for now: custom sorting, struct memory padding, concurrent sync.Map, and struct embedding.",
+          "subtitle": "Safe to postpone for now: custom sorting, struct memory padding, concurrent sync.Map, and struct embedding.",
+          "start": 674.916667,
+          "end": 683.791667,
+          "duration": 8.875
+        },
+        {
+          "text": "Collections mastered. Next up: Lesson 01.05, Creating Functions and Methods.",
+          "subtitle": "Collections mastered. Next up: Lesson 01.05, Creating Functions and Methods.",
+          "start": 683.791667,
+          "end": 691.416667,
+          "duration": 7.625
+        }
+      ],
+      "start": 631.833333,
+      "end": 692.916667
+    }
+  ],
+  "totalDuration": 692.916667,
+  "totalFrames": 16630,
+  "totalWords": 1494,
+  "wpm": 129.4,
+  "hasVoiceover": true,
+  "audioDuration": 693.0,
+  "subtitles": [
+    {
+      "start": 0.571,
+      "end": 4.773,
+      "lines": [
+        "Lesson 01.04: Working with Collections."
+      ],
+      "text": "Lesson 01.04: Working with Collections."
+    },
+    {
+      "start": 4.773,
+      "end": 11.091,
+      "lines": [
+        "Arrays, slices, maps, structs —",
+        "and how Go shares memory under the hood."
+      ],
+      "text": "Arrays, slices, maps, structs — and how Go shares memory under the hood."
+    },
+    {
+      "start": 12.904,
+      "end": 18.284,
+      "lines": [
+        "Almost every Go program gathers data",
+        "into one of four built-in containers."
+      ],
+      "text": "Almost every Go program gathers data into one of four built-in containers."
+    },
+    {
+      "start": 18.284,
+      "end": 24.096,
+      "lines": [
+        "An array is an egg carton: fixed length",
+        "baked into its type, copied in full."
+      ],
+      "text": "An array is an egg carton: fixed length baked into its type, copied in full."
+    },
+    {
+      "start": 24.096,
+      "end": 29.863,
+      "lines": [
+        "A slice is a movable window over a",
+        "shared shelf. It is your daily workhorse."
+      ],
+      "text": "A slice is a movable window over a shared shelf. It is your daily workhorse."
+    },
+    {
+      "start": 29.863,
+      "end": 35.569,
+      "lines": [
+        "A map is a cloakroom: hand over a key,",
+        "get back a value in constant time."
+      ],
+      "text": "A map is a cloakroom: hand over a key, get back a value in constant time."
+    },
+    {
+      "start": 35.569,
+      "end": 41.095,
+      "lines": [
+        "And a struct is a printed form with named,",
+        "typed boxes for a single record."
+      ],
+      "text": "And a struct is a printed form with named, typed boxes for a single record."
+    },
+    {
+      "start": 41.095,
+      "end": 46.552,
+      "lines": [
+        "Know which ones copy data and which ones",
+        "share memory, and subtle bugs vanish."
+      ],
+      "text": "Know which ones copy data and which ones share memory, and subtle bugs vanish."
+    },
+    {
+      "start": 48.196,
+      "end": 53.938,
+      "lines": [
+        "Start with an array. Picture a three-slot",
+        "egg carton sitting directly in memory."
+      ],
+      "text": "Start with an array. Picture a three-slot egg carton sitting directly in memory."
+    },
+    {
+      "start": 53.938,
+      "end": 59.84,
+      "lines": [
+        "On the left, fixed holds three",
+        "integers: 10, 20, and 30."
+      ],
+      "text": "On the left, fixed holds three integers: 10, 20, and 30."
+    },
+    {
+      "start": 59.84,
+      "end": 66.423,
+      "lines": [
+        "When you assign copied equals fixed, Go",
+        "copies the entire carton, element by element."
+      ],
+      "text": "When you assign copied equals fixed, Go copies the entire carton, element by element."
+    },
+    {
+      "start": 66.423,
+      "end": 69.653,
+      "lines": [
+        "Now change copied slot zero to 99."
+      ],
+      "text": "Now change copied slot zero to 99."
+    },
+    {
+      "start": 69.653,
+      "end": 76.432,
+      "lines": [
+        "Watch the right: copied updates to 99,",
+        "while fixed slot zero stays untouched at 10."
+      ],
+      "text": "Watch the right: copied updates to 99, while fixed slot zero stays untouched at 10."
+    },
+    {
+      "start": 76.432,
+      "end": 79.843,
+      "lines": [
+        "One crucial rule: length is part of the type."
+      ],
+      "text": "One crucial rule: length is part of the type."
+    },
+    {
+      "start": 79.843,
+      "end": 84.735,
+      "lines": [
+        "A three-int array and a four-int",
+        "array are completely different types."
+      ],
+      "text": "A three-int array and a four-int array are completely different types."
+    },
+    {
+      "start": 84.735,
+      "end": 88.705,
+      "lines": [
+        "Because arrays cannot grow",
+        "and always copy everything,"
+      ],
+      "text": "Because arrays cannot grow and always copy everything,"
+    },
+    {
+      "start": 88.705,
+      "end": 91.204,
+      "lines": [
+        "you rarely use them directly in Go."
+      ],
+      "text": "you rarely use them directly in Go."
+    },
+    {
+      "start": 92.821,
+      "end": 96.887,
+      "lines": [
+        "When you see the 80/20 tag,",
+        "lock this screen into memory."
+      ],
+      "text": "When you see the 80/20 tag, lock this screen into memory."
+    },
+    {
+      "start": 96.887,
+      "end": 102.442,
+      "lines": [
+        "A slice is not the elements themselves.",
+        "It is a tiny three-field header."
+      ],
+      "text": "A slice is not the elements themselves. It is a tiny three-field header."
+    },
+    {
+      "start": 102.442,
+      "end": 108.979,
+      "lines": [
+        "Look at the header on the right: a pointer",
+        "to a backing array, a length, and a capacity."
+      ],
+      "text": "Look at the header on the right: a pointer to a backing array, a length, and a capacity."
+    },
+    {
+      "start": 108.979,
+      "end": 116.965,
+      "lines": [
+        "Here, make allocates a six-slot shelf, with",
+        "three active slots filled: 10, 20, and 30."
+      ],
+      "text": "Here, make allocates a six-slot shelf, with three active slots filled: 10, 20, and 30."
+    },
+    {
+      "start": 116.965,
+      "end": 121.932,
+      "lines": [
+        "The turquoise bracket shows length:",
+        "three elements you can read right now."
+      ],
+      "text": "The turquoise bracket shows length: three elements you can read right now."
+    },
+    {
+      "start": 121.932,
+      "end": 125.133,
+      "lines": [
+        "The dashed amber bracket shows capacity:"
+      ],
+      "text": "The dashed amber bracket shows capacity:"
+    },
+    {
+      "start": 125.133,
+      "end": 129.496,
+      "lines": [
+        "six total slots before Go",
+        "must allocate a bigger shelf."
+      ],
+      "text": "six total slots before Go must allocate a bigger shelf."
+    },
+    {
+      "start": 129.496,
+      "end": 133.662,
+      "lines": [
+        "Now slice it: t equals s",
+        "from index one to three."
+      ],
+      "text": "Now slice it: t equals s from index one to three."
+    },
+    {
+      "start": 133.662,
+      "end": 137.029,
+      "lines": [
+        "Notice what happens: t gets its own header,"
+      ],
+      "text": "Notice what happens: t gets its own header,"
+    },
+    {
+      "start": 137.029,
+      "end": 140.29,
+      "lines": [
+        "pointing into slot one",
+        "of the exact same shelf."
+      ],
+      "text": "pointing into slot one of the exact same shelf."
+    },
+    {
+      "start": 140.29,
+      "end": 146.253,
+      "lines": [
+        "Finally, a nil slice has no backing shelf,",
+        "while an empty literal is non-nil —"
+      ],
+      "text": "Finally, a nil slice has no backing shelf, while an empty literal is non-nil —"
+    },
+    {
+      "start": 146.253,
+      "end": 149.453,
+      "lines": [
+        "both have length zero, work with append,"
+      ],
+      "text": "both have length zero, work with append,"
+    },
+    {
+      "start": 149.453,
+      "end": 154.775,
+      "lines": [
+        "and marshal to null versus empty",
+        "brackets in standard encoding/json."
+      ],
+      "text": "and marshal to null versus empty brackets in standard encoding/json."
+    },
+    {
+      "start": 156.404,
+      "end": 160.5,
+      "lines": [
+        "What happens when you append to a",
+        "slice whose shelf is already full?"
+      ],
+      "text": "What happens when you append to a slice whose shelf is already full?"
+    },
+    {
+      "start": 160.5,
+      "end": 166.69,
+      "lines": [
+        "Here, s has length four and capacity four.",
+        "Every slot on the shelf is taken."
+      ],
+      "text": "Here, s has length four and capacity four. Every slot on the shelf is taken."
+    },
+    {
+      "start": 166.69,
+      "end": 169.981,
+      "lines": [
+        "Now we call s equals append s, 50."
+      ],
+      "text": "Now we call s equals append s, 50."
+    },
+    {
+      "start": 169.981,
+      "end": 175.567,
+      "lines": [
+        "Go cannot stretch the old array",
+        "in place. Instead, it moves house."
+      ],
+      "text": "Go cannot stretch the old array in place. Instead, it moves house."
+    },
+    {
+      "start": 175.567,
+      "end": 181.364,
+      "lines": [
+        "First, it allocates a bigger backing",
+        "array — roughly double for small slices,"
+      ],
+      "text": "First, it allocates a bigger backing array — roughly double for small slices,"
+    },
+    {
+      "start": 181.364,
+      "end": 188.414,
+      "lines": [
+        "tapering toward 1.25x as slices grow",
+        "large. Here, four slots grow to eight."
+      ],
+      "text": "tapering toward 1.25x as slices grow large. Here, four slots grow to eight."
+    },
+    {
+      "start": 188.414,
+      "end": 196.249,
+      "lines": [
+        "Next, it copies 10, 20, 30, and 40",
+        "across, and drops 50 into slot four."
+      ],
+      "text": "Next, it copies 10, 20, 30, and 40 across, and drops 50 into slot four."
+    },
+    {
+      "start": 196.249,
+      "end": 200.899,
+      "lines": [
+        "Finally, append returns an updated",
+        "header pointing to the new shelf,"
+      ],
+      "text": "Finally, append returns an updated header pointing to the new shelf,"
+    },
+    {
+      "start": 200.899,
+      "end": 203.692,
+      "lines": [
+        "with length five and capacity eight."
+      ],
+      "text": "with length five and capacity eight."
+    },
+    {
+      "start": 203.692,
+      "end": 209.708,
+      "lines": [
+        "That is why you must always assign",
+        "the result back: s equals append s, x."
+      ],
+      "text": "That is why you must always assign the result back: s equals append s, x."
+    },
+    {
+      "start": 211.321,
+      "end": 215.704,
+      "lines": [
+        "Time for another active",
+        "prediction. Trace this carefully."
+      ],
+      "text": "Time for another active prediction. Trace this carefully."
+    },
+    {
+      "start": 215.704,
+      "end": 221.728,
+      "lines": [
+        "We start with base: five integers,",
+        "10 through 50, on one backing shelf."
+      ],
+      "text": "We start with base: five integers, 10 through 50, on one backing shelf."
+    },
+    {
+      "start": 221.728,
+      "end": 226.558,
+      "lines": [
+        "Line two takes a subslice:",
+        "head equals base up to index three."
+      ],
+      "text": "Line two takes a subslice: head equals base up to index three."
+    },
+    {
+      "start": 226.558,
+      "end": 230.136,
+      "lines": [
+        "Pause and check two things:",
+        "what is head's capacity,"
+      ],
+      "text": "Pause and check two things: what is head's capacity,"
+    },
+    {
+      "start": 230.136,
+      "end": 236.032,
+      "lines": [
+        "and when line three appends 999 to head,",
+        "what does base slot three print?"
+      ],
+      "text": "and when line three appends 999 to head, what does base slot three print?"
+    },
+    {
+      "start": 240.696,
+      "end": 246.498,
+      "lines": [
+        "head had capacity five — two spare",
+        "slots! So append did not move house."
+      ],
+      "text": "head had capacity five — two spare slots! So append did not move house."
+    },
+    {
+      "start": 246.498,
+      "end": 249.804,
+      "lines": [
+        "Watch the right: head's length grows to four,"
+      ],
+      "text": "Watch the right: head's length grows to four,"
+    },
+    {
+      "start": 249.804,
+      "end": 254.862,
+      "lines": [
+        "and append writes 999 right",
+        "over base's 40 in place."
+      ],
+      "text": "and append writes 999 right over base's 40 in place."
+    },
+    {
+      "start": 254.862,
+      "end": 258.764,
+      "lines": [
+        "That is why base slot three prints 999."
+      ],
+      "text": "That is why base slot three prints 999."
+    },
+    {
+      "start": 260.404,
+      "end": 265.24,
+      "lines": [
+        "So how do you stop a subslice from",
+        "silently corrupting your original data?"
+      ],
+      "text": "So how do you stop a subslice from silently corrupting your original data?"
+    },
+    {
+      "start": 265.24,
+      "end": 269.15,
+      "lines": [
+        "Go gives you three tools —",
+        "and one critical distinction."
+      ],
+      "text": "Go gives you three tools — and one critical distinction."
+    },
+    {
+      "start": 269.15,
+      "end": 276.276,
+      "lines": [
+        "First, the full slice expression: base colon",
+        "three colon three caps capacity at three,"
+      ],
+      "text": "First, the full slice expression: base colon three colon three caps capacity at three,"
+    },
+    {
+      "start": 276.276,
+      "end": 278.51,
+      "lines": [
+        "forcing append to move house."
+      ],
+      "text": "forcing append to move house."
+    },
+    {
+      "start": 278.51,
+      "end": 281.741,
+      "lines": [
+        "Careful: it protects only against append!"
+      ],
+      "text": "Careful: it protects only against append!"
+    },
+    {
+      "start": 281.741,
+      "end": 288.952,
+      "lines": [
+        "Writing head slot zero equals 777 still",
+        "changes base slot zero because slots zero"
+      ],
+      "text": "Writing head slot zero equals 777 still changes base slot zero because slots zero"
+    },
+    {
+      "start": 288.952,
+      "end": 290.889,
+      "lines": [
+        "to two are still shared."
+      ],
+      "text": "to two are still shared."
+    },
+    {
+      "start": 290.889,
+      "end": 293.003,
+      "lines": [
+        "For full element isolation,"
+      ],
+      "text": "For full element isolation,"
+    },
+    {
+      "start": 293.003,
+      "end": 298.875,
+      "lines": [
+        "allocate a fresh slice with make and copy",
+        "the elements explicitly with built-in copy."
+      ],
+      "text": "allocate a fresh slice with make and copy the elements explicitly with built-in copy."
+    },
+    {
+      "start": 298.875,
+      "end": 302.468,
+      "lines": [
+        "Or in modern Go, call slices.Clone —"
+      ],
+      "text": "Or in modern Go, call slices.Clone —"
+    },
+    {
+      "start": 302.468,
+      "end": 306.122,
+      "lines": [
+        "one crisp line that allocates",
+        "a brand-new backing array."
+      ],
+      "text": "one crisp line that allocates a brand-new backing array."
+    },
+    {
+      "start": 306.122,
+      "end": 314.063,
+      "lines": [
+        "Just remember: slices.Clone is a shallow copy.",
+        "For slices of pointers or nested slices,"
+      ],
+      "text": "Just remember: slices.Clone is a shallow copy. For slices of pointers or nested slices,"
+    },
+    {
+      "start": 314.063,
+      "end": 316.214,
+      "lines": [
+        "inner targets are still shared."
+      ],
+      "text": "inner targets are still shared."
+    },
+    {
+      "start": 317.863,
+      "end": 322.286,
+      "lines": [
+        "One more slice trap that trips",
+        "up almost every Go newcomer:"
+      ],
+      "text": "One more slice trap that trips up almost every Go newcomer:"
+    },
+    {
+      "start": 322.286,
+      "end": 325.31,
+      "lines": [
+        "ranging over a slice to update elements."
+      ],
+      "text": "ranging over a slice to update elements."
+    },
+    {
+      "start": 325.31,
+      "end": 329.306,
+      "lines": [
+        "Look at the first loop on the",
+        "left: for underscore, it equals"
+      ],
+      "text": "Look at the first loop on the left: for underscore, it equals"
+    },
+    {
+      "start": 329.306,
+      "end": 333.025,
+      "lines": [
+        "range items, it.Price times-equals two."
+      ],
+      "text": "range items, it.Price times-equals two."
+    },
+    {
+      "start": 333.025,
+      "end": 338.354,
+      "lines": [
+        "Each iteration copies the element into",
+        "a detached temporary variable called it."
+      ],
+      "text": "Each iteration copies the element into a detached temporary variable called it."
+    },
+    {
+      "start": 338.354,
+      "end": 342.988,
+      "lines": [
+        "Watch the right: you are doubling",
+        "the price on that temporary copy —"
+      ],
+      "text": "Watch the right: you are doubling the price on that temporary copy —"
+    },
+    {
+      "start": 342.988,
+      "end": 345.887,
+      "lines": [
+        "the real slot on the shelf never changes!"
+      ],
+      "text": "the real slot on the shelf never changes!"
+    },
+    {
+      "start": 345.887,
+      "end": 350.325,
+      "lines": [
+        "Now look at the second loop:",
+        "for i equals range items,"
+      ],
+      "text": "Now look at the second loop: for i equals range items,"
+    },
+    {
+      "start": 350.325,
+      "end": 353.299,
+      "lines": [
+        "items of i dot Price times-equals two."
+      ],
+      "text": "items of i dot Price times-equals two."
+    },
+    {
+      "start": 353.299,
+      "end": 358.789,
+      "lines": [
+        "Indexing directly into items reaches",
+        "straight into the backing shelf and mutates"
+      ],
+      "text": "Indexing directly into items reaches straight into the backing shelf and mutates"
+    },
+    {
+      "start": 358.789,
+      "end": 361.135,
+      "lines": [
+        "the original element in place."
+      ],
+      "text": "the original element in place."
+    },
+    {
+      "start": 361.135,
+      "end": 365.452,
+      "lines": [
+        "Same core rule as always:",
+        "range values are copies;"
+      ],
+      "text": "Same core rule as always: range values are copies;"
+    },
+    {
+      "start": 365.452,
+      "end": 368.147,
+      "lines": [
+        "index into the slice when you want to mutate."
+      ],
+      "text": "index into the slice when you want to mutate."
+    },
+    {
+      "start": 369.779,
+      "end": 376.351,
+      "lines": [
+        "Next up: maps. Think of a map as a cloakroom",
+        "where every key is a ticket to a hook."
+      ],
+      "text": "Next up: maps. Think of a map as a cloakroom where every key is a ticket to a hook."
+    },
+    {
+      "start": 376.351,
+      "end": 382.103,
+      "lines": [
+        "Look at line one: var m map of",
+        "string to int. Its zero value is nil."
+      ],
+      "text": "Look at line one: var m map of string to int. Its zero value is nil."
+    },
+    {
+      "start": 382.103,
+      "end": 389.153,
+      "lines": [
+        "Reading from a nil map is actually safe:",
+        "Go simply hands back the zero value, zero."
+      ],
+      "text": "Reading from a nil map is actually safe: Go simply hands back the zero value, zero."
+    },
+    {
+      "start": 389.153,
+      "end": 394.573,
+      "lines": [
+        "But try to write m of go equals one",
+        "into a nil map — instant runtime panic."
+      ],
+      "text": "But try to write m of go equals one into a nil map — instant runtime panic."
+    },
+    {
+      "start": 394.573,
+      "end": 397.97,
+      "lines": [
+        "There is no cloakroom rack",
+        "yet to hang that coat on."
+      ],
+      "text": "There is no cloakroom rack yet to hang that coat on."
+    },
+    {
+      "start": 397.97,
+      "end": 402.257,
+      "lines": [
+        "Always initialize a map first",
+        "with make or a map literal."
+      ],
+      "text": "Always initialize a map first with make or a map literal."
+    },
+    {
+      "start": 402.257,
+      "end": 408.379,
+      "lines": [
+        "Once the rack exists, writing m of go equals",
+        "one hangs the ticket cleanly and safely."
+      ],
+      "text": "Once the rack exists, writing m of go equals one hangs the ticket cleanly and safely."
+    },
+    {
+      "start": 410.029,
+      "end": 413.869,
+      "lines": [
+        "Four vital map rules will",
+        "save you hours of debugging."
+      ],
+      "text": "Four vital map rules will save you hours of debugging."
+    },
+    {
+      "start": 413.869,
+      "end": 418.821,
+      "lines": [
+        "First: a missing key returns",
+        "the value type's zero value,"
+      ],
+      "text": "First: a missing key returns the value type's zero value,"
+    },
+    {
+      "start": 418.821,
+      "end": 422.083,
+      "lines": [
+        "so missing looks identical to a stored zero."
+      ],
+      "text": "so missing looks identical to a stored zero."
+    },
+    {
+      "start": 422.083,
+      "end": 429.789,
+      "lines": [
+        "Use comma-ok: v, ok equals m of go. Now ok",
+        "is false when missing, true when present."
+      ],
+      "text": "Use comma-ok: v, ok equals m of go. Now ok is false when missing, true when present."
+    },
+    {
+      "start": 429.789,
+      "end": 436.643,
+      "lines": [
+        "To remove an entry, call delete m, key —",
+        "completely safe even when the key is missing."
+      ],
+      "text": "To remove an entry, call delete m, key — completely safe even when the key is missing."
+    },
+    {
+      "start": 436.643,
+      "end": 440.905,
+      "lines": [
+        "Second: map keys must be",
+        "comparable with double equals."
+      ],
+      "text": "Second: map keys must be comparable with double equals."
+    },
+    {
+      "start": 440.905,
+      "end": 446.279,
+      "lines": [
+        "Arrays work only if their element",
+        "type T is comparable; slices, maps,"
+      ],
+      "text": "Arrays work only if their element type T is comparable; slices, maps,"
+    },
+    {
+      "start": 446.279,
+      "end": 448.616,
+      "lines": [
+        "and functions fail to compile."
+      ],
+      "text": "and functions fail to compile."
+    },
+    {
+      "start": 448.616,
+      "end": 453.07,
+      "lines": [
+        "Third: map iteration order",
+        "is intentionally randomized —"
+      ],
+      "text": "Third: map iteration order is intentionally randomized —"
+    },
+    {
+      "start": 453.07,
+      "end": 457.096,
+      "lines": [
+        "even between two range",
+        "loops in the exact same run."
+      ],
+      "text": "even between two range loops in the exact same run."
+    },
+    {
+      "start": 457.096,
+      "end": 465.843,
+      "lines": [
+        "Need deterministic order? In Go 1.23 and",
+        "later, call slices.Sorted over maps.Keys of m."
+      ],
+      "text": "Need deterministic order? In Go 1.23 and later, call slices.Sorted over maps.Keys of m."
+    },
+    {
+      "start": 465.843,
+      "end": 470.477,
+      "lines": [
+        "Fourth: a standard Go map is",
+        "not safe for concurrent writes —"
+      ],
+      "text": "Fourth: a standard Go map is not safe for concurrent writes —"
+    },
+    {
+      "start": 470.477,
+      "end": 477.143,
+      "lines": [
+        "concurrent writes crash with a fatal runtime",
+        "error; use a mutex or sync.Map later."
+      ],
+      "text": "concurrent writes crash with a fatal runtime error; use a mutex or sync.Map later."
+    },
+    {
+      "start": 478.821,
+      "end": 485.529,
+      "lines": [
+        "Our fourth container is the struct:",
+        "a printed form with fixed, named, typed boxes."
+      ],
+      "text": "Our fourth container is the struct: a printed form with fixed, named, typed boxes."
+    },
+    {
+      "start": 485.529,
+      "end": 490.299,
+      "lines": [
+        "Here is our Account record, still",
+        "storing money safely in integer cents."
+      ],
+      "text": "Here is our Account record, still storing money safely in integer cents."
+    },
+    {
+      "start": 490.299,
+      "end": 496.549,
+      "lines": [
+        "Unlike a map, the compiler checks every field",
+        "name and type before your code ever runs."
+      ],
+      "text": "Unlike a map, the compiler checks every field name and type before your code ever runs."
+    },
+    {
+      "start": 496.549,
+      "end": 502.06,
+      "lines": [
+        "On line seven, we build an Account with",
+        "a composite literal using named fields."
+      ],
+      "text": "On line seven, we build an Account with a composite literal using named fields."
+    },
+    {
+      "start": 502.06,
+      "end": 509.14,
+      "lines": [
+        "Watch the form on the right fill in:",
+        "ID one, Owner Marko, BalanceCents 2500."
+      ],
+      "text": "Watch the form on the right fill in: ID one, Owner Marko, BalanceCents 2500."
+    },
+    {
+      "start": 509.14,
+      "end": 511.706,
+      "lines": [
+        "Notice what we left out: Active."
+      ],
+      "text": "Notice what we left out: Active."
+    },
+    {
+      "start": 511.706,
+      "end": 516.93,
+      "lines": [
+        "Go automatically fills any omitted",
+        "field with its zero value, false."
+      ],
+      "text": "Go automatically fills any omitted field with its zero value, false."
+    },
+    {
+      "start": 516.93,
+      "end": 520.925,
+      "lines": [
+        "Always prefer named fields in",
+        "struct literals so reordering"
+      ],
+      "text": "Always prefer named fields in struct literals so reordering"
+    },
+    {
+      "start": 520.925,
+      "end": 523.49,
+      "lines": [
+        "fields later never breaks callers."
+      ],
+      "text": "fields later never breaks callers."
+    },
+    {
+      "start": 525.113,
+      "end": 531.566,
+      "lines": [
+        "Second active prediction. Structs are",
+        "values, so assignment copies every field."
+      ],
+      "text": "Second active prediction. Structs are values, so assignment copies every field."
+    },
+    {
+      "start": 531.566,
+      "end": 536.499,
+      "lines": [
+        "Look at Order on the left:",
+        "its Items field is a slice of strings."
+      ],
+      "text": "Look at Order on the left: its Items field is a slice of strings."
+    },
+    {
+      "start": 536.499,
+      "end": 541.006,
+      "lines": [
+        "We create order a holding book,",
+        "then assign b equals a."
+      ],
+      "text": "We create order a holding book, then assign b equals a."
+    },
+    {
+      "start": 541.006,
+      "end": 545.495,
+      "lines": [
+        "Next, line four sets b.Items slot zero to pen."
+      ],
+      "text": "Next, line four sets b.Items slot zero to pen."
+    },
+    {
+      "start": 545.495,
+      "end": 551.541,
+      "lines": [
+        "What does fmt.Println of a.Items",
+        "slot zero print? Pause and predict."
+      ],
+      "text": "What does fmt.Println of a.Items slot zero print? Pause and predict."
+    },
+    {
+      "start": 556.238,
+      "end": 560.741,
+      "lines": [
+        "It prints pen! Copying a",
+        "struct copies its slice header,"
+      ],
+      "text": "It prints pen! Copying a struct copies its slice header,"
+    },
+    {
+      "start": 560.741,
+      "end": 565.598,
+      "lines": [
+        "so both a and b still point to",
+        "the exact same backing array."
+      ],
+      "text": "so both a and b still point to the exact same backing array."
+    },
+    {
+      "start": 565.598,
+      "end": 571.073,
+      "lines": [
+        "Watch the right: changing b.Items slot",
+        "zero overwrites book with pen for both"
+      ],
+      "text": "Watch the right: changing b.Items slot zero overwrites book with pen for both"
+    },
+    {
+      "start": 571.073,
+      "end": 573.571,
+      "lines": [
+        "structs — a shallow copy."
+      ],
+      "text": "structs — a shallow copy."
+    },
+    {
+      "start": 573.571,
+      "end": 579.542,
+      "lines": [
+        "When you need full independence, explicitly",
+        "clone the inner slice with slices.Clone."
+      ],
+      "text": "When you need full independence, explicitly clone the inner slice with slices.Clone."
+    },
+    {
+      "start": 581.196,
+      "end": 586.476,
+      "lines": [
+        "One bonus idiom before we choose:",
+        "Go has no built-in Set type."
+      ],
+      "text": "One bonus idiom before we choose: Go has no built-in Set type."
+    },
+    {
+      "start": 586.476,
+      "end": 590.884,
+      "lines": [
+        "Use a map to an empty struct:",
+        "seen equals map of string to struct"
+      ],
+      "text": "Use a map to an empty struct: seen equals map of string to struct"
+    },
+    {
+      "start": 590.884,
+      "end": 593.943,
+      "lines": [
+        "empty braces — zero-byte values."
+      ],
+      "text": "empty braces — zero-byte values."
+    },
+    {
+      "start": 593.943,
+      "end": 599.076,
+      "lines": [
+        "Insert a member with seen of go equals",
+        "struct empty braces empty braces,"
+      ],
+      "text": "Insert a member with seen of go equals struct empty braces empty braces,"
+    },
+    {
+      "start": 599.076,
+      "end": 603.783,
+      "lines": [
+        "and test membership with underscore,",
+        "ok equals seen of go."
+      ],
+      "text": "and test membership with underscore, ok equals seen of go."
+    },
+    {
+      "start": 603.783,
+      "end": 608.049,
+      "lines": [
+        "Now, four rules for picking the",
+        "right container in real code."
+      ],
+      "text": "Now, four rules for picking the right container in real code."
+    },
+    {
+      "start": 608.049,
+      "end": 614.049,
+      "lines": [
+        "Fixed size known at compile time,",
+        "like a 32-byte hash? Reach for an Array."
+      ],
+      "text": "Fixed size known at compile time, like a 32-byte hash? Reach for an Array."
+    },
+    {
+      "start": 614.049,
+      "end": 616.455,
+      "lines": [
+        "Dynamic ordered list of items?"
+      ],
+      "text": "Dynamic ordered list of items?"
+    },
+    {
+      "start": 616.455,
+      "end": 620.636,
+      "lines": [
+        "Slice is your default choice",
+        "ninety-nine percent of the time."
+      ],
+      "text": "Slice is your default choice ninety-nine percent of the time."
+    },
+    {
+      "start": 620.636,
+      "end": 625.411,
+      "lines": [
+        "Fast lookup by key or",
+        "membership in a set? Use a Map."
+      ],
+      "text": "Fast lookup by key or membership in a set? Use a Map."
+    },
+    {
+      "start": 625.411,
+      "end": 630.265,
+      "lines": [
+        "Fixed group of named fields for",
+        "one entity? Always define a Struct."
+      ],
+      "text": "Fixed group of named fields for one entity? Always define a Struct."
+    },
+    {
+      "start": 631.904,
+      "end": 636.544,
+      "lines": [
+        "Let's lock in Lesson 01.04",
+        "with our three-column recap."
+      ],
+      "text": "Let's lock in Lesson 01.04 with our three-column recap."
+    },
+    {
+      "start": 636.544,
+      "end": 643.655,
+      "lines": [
+        "The vital few: arrays copy everything; slices",
+        "are three-field headers over a shared shelf,"
+      ],
+      "text": "The vital few: arrays copy everything; slices are three-field headers over a shared shelf,"
+    },
+    {
+      "start": 643.655,
+      "end": 646.091,
+      "lines": [
+        "and range values are copies."
+      ],
+      "text": "and range values are copies."
+    },
+    {
+      "start": 646.091,
+      "end": 652.794,
+      "lines": [
+        "Always assign append back, initialize maps",
+        "before writing, check presence with comma-ok,"
+      ],
+      "text": "Always assign append back, initialize maps before writing, check presence with comma-ok,"
+    },
+    {
+      "start": 652.794,
+      "end": 655.291,
+      "lines": [
+        "and model records with structs."
+      ],
+      "text": "and model records with structs."
+    },
+    {
+      "start": 655.291,
+      "end": 659.156,
+      "lines": [
+        "Classic mistakes to dodge:",
+        "writing to a nil map,"
+      ],
+      "text": "Classic mistakes to dodge: writing to a nil map,"
+    },
+    {
+      "start": 659.156,
+      "end": 664.002,
+      "lines": [
+        "appending to a slice parameter inside",
+        "a function without returning it,"
+      ],
+      "text": "appending to a slice parameter inside a function without returning it,"
+    },
+    {
+      "start": 664.002,
+      "end": 667.398,
+      "lines": [
+        "and uncapped subslices overwriting base."
+      ],
+      "text": "and uncapped subslices overwriting base."
+    },
+    {
+      "start": 667.398,
+      "end": 672.168,
+      "lines": [
+        "Also watch mutating a range",
+        "loop copy, assuming map order,"
+      ],
+      "text": "Also watch mutating a range loop copy, assuming map order,"
+    },
+    {
+      "start": 672.168,
+      "end": 674.971,
+      "lines": [
+        "or forgetting shallow struct copies."
+      ],
+      "text": "or forgetting shallow struct copies."
+    },
+    {
+      "start": 674.971,
+      "end": 679.832,
+      "lines": [
+        "Safe to postpone for now: custom",
+        "sorting, struct memory padding,"
+      ],
+      "text": "Safe to postpone for now: custom sorting, struct memory padding,"
+    },
+    {
+      "start": 679.832,
+      "end": 683.851,
+      "lines": [
+        "concurrent sync.Map, and struct embedding."
+      ],
+      "text": "concurrent sync.Map, and struct embedding."
+    },
+    {
+      "start": 683.851,
+      "end": 691.261,
+      "lines": [
+        "Collections mastered. Next up: Lesson",
+        "01.05, Creating Functions and Methods."
+      ],
+      "text": "Collections mastered. Next up: Lesson 01.05, Creating Functions and Methods."
+    }
+  ]
+}

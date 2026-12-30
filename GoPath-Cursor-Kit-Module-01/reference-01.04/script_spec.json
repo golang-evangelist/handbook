@@ -1,0 +1,567 @@
+{
+  "lesson": "01.04",
+  "lessonContext": "Working with Collections",
+  "moduleLabel": "BASIC / MODULE.01 · 04 / 06",
+  "fps": 24,
+  "voice": "en-US-AndrewNeural",
+  "rate": "-8%",
+  "scenes": [
+    {
+      "index": 0,
+      "id": "scene0_divider",
+      "title": "Working with Collections",
+      "phaseTag": "LESSON DIVIDER",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s0_c0",
+          "text": "Lesson 01.04: Working with Collections.",
+          "subtitle": "Lesson 01.04: Working with Collections."
+        },
+        {
+          "id": "s0_c1",
+          "text": "Arrays, slices, maps, structs — and how Go shares memory under the hood.",
+          "subtitle": "Arrays, slices, maps, structs — and how Go shares memory."
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "id": "scene1_roadmap",
+      "title": "Four containers, four contracts",
+      "phaseTag": "ROADMAP",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s1_c0",
+          "text": "Almost every Go program gathers data into one of four built-in containers.",
+          "subtitle": "Almost every Go program gathers data into four containers."
+        },
+        {
+          "id": "s1_c1",
+          "text": "An array is an egg carton: fixed length baked into its type, copied in full.",
+          "subtitle": "Array: an egg carton — fixed length in its type, copied in full."
+        },
+        {
+          "id": "s1_c2",
+          "text": "A slice is a movable window over a shared shelf. It is your daily workhorse.",
+          "subtitle": "Slice: a window over a shared shelf — your daily workhorse."
+        },
+        {
+          "id": "s1_c3",
+          "text": "A map is a cloakroom: hand over a key, get back a value in constant time.",
+          "subtitle": "Map: a cloakroom — fast key-to-value lookup."
+        },
+        {
+          "id": "s1_c4",
+          "text": "And a struct is a printed form with named, typed boxes for a single record.",
+          "subtitle": "Struct: a form with named, typed boxes for one record."
+        },
+        {
+          "id": "s1_c5",
+          "text": "Know which ones copy data and which ones share memory, and subtle bugs vanish.",
+          "subtitle": "Know what copies vs. what shares memory, and subtle bugs vanish."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "scene2_array",
+      "title": "Array: the egg carton",
+      "phaseTag": "MENTAL MODEL",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s2_c0",
+          "text": "Start with an array. Picture a three-slot egg carton sitting directly in memory.",
+          "subtitle": "An array is a fixed-size egg carton sitting directly in memory."
+        },
+        {
+          "id": "s2_c1",
+          "text": "On the left, fixed holds three integers: 10, 20, and 30.",
+          "subtitle": "On the left, fixed holds three integers: 10, 20, and 30."
+        },
+        {
+          "id": "s2_c2",
+          "text": "When you assign copied equals fixed, Go copies the entire carton, element by element.",
+          "subtitle": "Assigning copied := fixed copies the entire carton."
+        },
+        {
+          "id": "s2_c3",
+          "text": "Now change copied slot zero to 99.",
+          "subtitle": "Now change copied[0] to 99."
+        },
+        {
+          "id": "s2_c4",
+          "text": "Watch the right: copied updates to 99, while fixed slot zero stays untouched at 10.",
+          "subtitle": "copied[0] becomes 99, while fixed[0] stays untouched at 10."
+        },
+        {
+          "id": "s2_c5",
+          "text": "One crucial rule: length is part of the type. A three-int array and a four-int array are completely different types.",
+          "subtitle": "Length is part of the type: [3]int and [4]int are different types."
+        },
+        {
+          "id": "s2_c6",
+          "text": "Because arrays cannot grow and always copy everything, you rarely use them directly in Go.",
+          "subtitle": "Arrays can't grow and copy everything — so you'll usually use slices."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "scene3_slice",
+      "title": "Slice: a header over a shelf",
+      "phaseTag": "80/20 - VITAL FEW",
+      "cues": [
+        {
+          "id": "s3_c0",
+          "text": "When you see the 80/20 tag, lock this screen into memory.",
+          "subtitle": "When you see 80/20 - VITAL FEW, lock this screen into memory."
+        },
+        {
+          "id": "s3_c1",
+          "text": "A slice is not the elements themselves. It is a tiny three-field header.",
+          "subtitle": "A slice is not the elements — it's a tiny 3-field header."
+        },
+        {
+          "id": "s3_c2",
+          "text": "Look at the header on the right: a pointer to a backing array, a length, and a capacity.",
+          "subtitle": "Three fields: pointer to a backing array, length, and capacity."
+        },
+        {
+          "id": "s3_c3",
+          "text": "Here, make allocates a six-slot shelf, with three active slots filled: 10, 20, and 30.",
+          "subtitle": "make([]int, 3, 6) creates a 6-slot shelf with 3 active slots."
+        },
+        {
+          "id": "s3_c4",
+          "text": "The turquoise bracket shows length: three elements you can read right now.",
+          "subtitle": "Turquoise bracket = len (3): elements you can read right now."
+        },
+        {
+          "id": "s3_c5",
+          "text": "The dashed amber bracket shows capacity: six total slots before Go must allocate a bigger shelf.",
+          "subtitle": "Dashed amber bracket = cap (6): total slots before reallocating."
+        },
+        {
+          "id": "s3_c6",
+          "text": "Now slice it: t equals s from index one to three.",
+          "subtitle": "Now subslice: t := s[1:3]."
+        },
+        {
+          "id": "s3_c7",
+          "text": "Notice what happens: t gets its own header, pointing into slot one of the exact same shelf.",
+          "subtitle": "t gets its own header pointing into slot 1 of the SAME shelf."
+        },
+        {
+          "text": "Finally, a nil slice has no backing shelf, while an empty literal is non-nil — both have length zero, work with append, and marshal to null versus empty brackets in standard encoding/json.",
+          "subtitle": "nil vs. empty: both have len 0 & accept append (encoding/json: null vs []; json/v2 differs)."
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "scene4_append",
+      "title": "append: moving house",
+      "phaseTag": "HOW IT WORKS",
+      "cues": [
+        {
+          "id": "s4_c0",
+          "text": "What happens when you append to a slice whose shelf is already full?",
+          "subtitle": "What happens when you append to a full slice?"
+        },
+        {
+          "id": "s4_c1",
+          "text": "Here, s has length four and capacity four. Every slot on the shelf is taken.",
+          "subtitle": "Here, s has len=4 and cap=4 — every slot is full."
+        },
+        {
+          "id": "s4_c2",
+          "text": "Now we call s equals append s, 50.",
+          "subtitle": "Now we call s = append(s, 50)."
+        },
+        {
+          "id": "s4_c3",
+          "text": "Go cannot stretch the old array in place. Instead, it moves house.",
+          "subtitle": "Go can't stretch the old array — it moves house."
+        },
+        {
+          "text": "First, it allocates a bigger backing array — roughly double for small slices, tapering toward 1.25x as slices grow large. Here, four slots grow to eight.",
+          "subtitle": "Allocates a bigger array (~2× small, tapering to ~1.25× large) — here cap grows 4 → 8."
+        },
+        {
+          "id": "s4_c5",
+          "text": "Next, it copies 10, 20, 30, and 40 across, and drops 50 into slot four.",
+          "subtitle": "Next, it copies 10, 20, 30, 40 across and places 50 in slot 4."
+        },
+        {
+          "id": "s4_c6",
+          "text": "Finally, append returns an updated header pointing to the new shelf, with length five and capacity eight.",
+          "subtitle": "append returns a new header: ptr -> new shelf, len=5, cap=8."
+        },
+        {
+          "id": "s4_c7",
+          "text": "That is why you must always assign the result back: s equals append s, x.",
+          "subtitle": "Always assign the result back: s = append(s, x)."
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "scene5_predict_slice",
+      "title": "Predict: append to a subslice",
+      "phaseTag": "PREDICT",
+      "cues": [
+        {
+          "text": "Time for another active prediction. Trace this carefully.",
+          "subtitle": "Active prediction — trace the memory carefully."
+        },
+        {
+          "text": "We start with base: five integers, 10 through 50, on one backing shelf.",
+          "subtitle": "base holds five integers: 10, 20, 30, 40, 50."
+        },
+        {
+          "text": "Line two takes a subslice: head equals base up to index three.",
+          "subtitle": "head := base[:3] — len is 3. What is cap(head)?"
+        },
+        {
+          "text": "Pause and check two things: what is head's capacity, and when line three appends 999 to head, what does base slot three print?",
+          "subtitle": "head = append(head, 999). What is cap(head), and what does base[3] print?"
+        },
+        {
+          "silent": true,
+          "duration": 4,
+          "text": "",
+          "subtitle": "Pause and predict: what is cap(head), and does base[3] print 40 or 999?"
+        },
+        {
+          "text": "head had capacity five — two spare slots! So append did not move house.",
+          "subtitle": "cap(head) was 5 (2 spare slots!) — so append did NOT reallocate."
+        },
+        {
+          "text": "Watch the right: head's length grows to four, and append writes 999 right over base's 40 in place.",
+          "subtitle": "head len becomes 4, and append overwrote base[3] (40 → 999) in place!"
+        },
+        {
+          "text": "That is why base slot three prints 999.",
+          "subtitle": "Terminal output: 999 — silent shared-shelf mutation!"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "scene6_safe_copies",
+      "title": "Safe copies & full slice expression",
+      "phaseTag": "HOW IT WORKS",
+      "cues": [
+        {
+          "text": "So how do you stop a subslice from silently corrupting your original data?",
+          "subtitle": "How do you stop a subslice from corrupting your original data?"
+        },
+        {
+          "text": "Go gives you three tools — and one critical distinction.",
+          "subtitle": "Three tools — and one critical distinction."
+        },
+        {
+          "text": "First, the full slice expression: base colon three colon three caps capacity at three, forcing append to move house.",
+          "subtitle": "1. Full slice expression: head := base[:3:3] — clamps cap=3 so append moves house."
+        },
+        {
+          "text": "Careful: it protects only against append! Writing head slot zero equals 777 still changes base slot zero because slots zero to two are still shared.",
+          "subtitle": "Caveat: protects ONLY against append! head[0] = 777 still mutates base[0]!"
+        },
+        {
+          "text": "For full element isolation, allocate a fresh slice with make and copy the elements explicitly with built-in copy.",
+          "subtitle": "2. Full isolation: allocate with make and copy(dst, src) to a separate shelf."
+        },
+        {
+          "text": "Or in modern Go, call slices.Clone — one crisp line that allocates a brand-new backing array.",
+          "subtitle": "3. Modern Go: slices.Clone(src) — one crisp line, fresh backing array."
+        },
+        {
+          "text": "Just remember: slices.Clone is a shallow copy. For slices of pointers or nested slices, inner targets are still shared.",
+          "subtitle": "Note: slices.Clone is a SHALLOW copy — []*T or [][]int still share inner targets."
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "scene7_range_slice",
+      "title": "Range over a slice: copy vs index",
+      "phaseTag": "80/20 - VITAL FEW",
+      "cues": [
+        {
+          "text": "One more slice trap that trips up almost every Go newcomer: ranging over a slice to update elements.",
+          "subtitle": "A classic slice trap: updating elements inside a for-range loop."
+        },
+        {
+          "text": "Look at the first loop on the left: for underscore, it equals range items, it.Price times-equals two.",
+          "subtitle": "Loop 1: for _, it := range items { it.Price *= 2 }"
+        },
+        {
+          "text": "Each iteration copies the element into a detached temporary variable called it.",
+          "subtitle": "Each iteration copies the struct into a temporary variable it."
+        },
+        {
+          "text": "Watch the right: you are doubling the price on that temporary copy — the real slot on the shelf never changes!",
+          "subtitle": "You doubled the detached COPY — items[0].Price on the shelf stays unchanged!"
+        },
+        {
+          "text": "Now look at the second loop: for i equals range items, items of i dot Price times-equals two.",
+          "subtitle": "Loop 2: for i := range items { items[i].Price *= 2 }"
+        },
+        {
+          "text": "Indexing directly into items reaches straight into the backing shelf and mutates the original element in place.",
+          "subtitle": "items[i] reaches straight into the shelf and mutates the ORIGINAL in place!"
+        },
+        {
+          "text": "Same core rule as always: range values are copies; index into the slice when you want to mutate.",
+          "subtitle": "Rule: range values are COPIES — use items[i] when you want to mutate."
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "scene8_map",
+      "title": "Map: the cloakroom",
+      "phaseTag": "MENTAL MODEL",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s7_c0",
+          "text": "Next up: maps. Think of a map as a cloakroom where every key is a ticket to a hook.",
+          "subtitle": "A map is a cloakroom: every key is a ticket to a hook."
+        },
+        {
+          "id": "s7_c1",
+          "text": "Look at line one: var m map of string to int. Its zero value is nil.",
+          "subtitle": "var m map[string]int — its zero value is nil."
+        },
+        {
+          "id": "s7_c2",
+          "text": "Reading from a nil map is actually safe: Go simply hands back the zero value, zero.",
+          "subtitle": "Reading from a nil map is safe — it returns the zero value (0)."
+        },
+        {
+          "id": "s7_c3",
+          "text": "But try to write m of go equals one into a nil map — instant runtime panic.",
+          "subtitle": "Writing to a nil map causes an immediate runtime PANIC!"
+        },
+        {
+          "id": "s7_c4",
+          "text": "There is no cloakroom rack yet to hang that coat on.",
+          "subtitle": "There is no cloakroom rack yet to hang that entry on."
+        },
+        {
+          "id": "s7_c5",
+          "text": "Always initialize a map first with make or a map literal.",
+          "subtitle": "Always initialize first with make(map[K]V) or a map literal."
+        },
+        {
+          "id": "s7_c6",
+          "text": "Once the rack exists, writing m of go equals one hangs the ticket cleanly and safely.",
+          "subtitle": "Once initialized, m[\"go\"] = 1 stores the entry safely."
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "scene9_map_rules",
+      "title": "Map rules: comma-ok, keys & order",
+      "phaseTag": "HOW IT WORKS",
+      "cues": [
+        {
+          "text": "Four vital map rules will save you hours of debugging.",
+          "subtitle": "Four vital map rules that save hours of debugging."
+        },
+        {
+          "text": "First: a missing key returns the value type's zero value, so missing looks identical to a stored zero.",
+          "subtitle": "1. Missing key returns zero value (0) — identical to a stored 0!"
+        },
+        {
+          "text": "Use comma-ok: v, ok equals m of go. Now ok is false when missing, true when present.",
+          "subtitle": "Use comma-ok: v, ok := m[k] — ok is false if missing, true if present."
+        },
+        {
+          "text": "To remove an entry, call delete m, key — completely safe even when the key is missing.",
+          "subtitle": "delete(m, k) removes an entry — safe no-op even if the key is absent."
+        },
+        {
+          "text": "Second: map keys must be comparable with double equals. Arrays work only if their element type T is comparable; slices, maps, and functions fail to compile.",
+          "subtitle": "2. Keys need ==: [N]T only if T is comparable; slices, maps & funcs won't compile."
+        },
+        {
+          "text": "Third: map iteration order is intentionally randomized — even between two range loops in the exact same run.",
+          "subtitle": "3. Map iteration order is randomized — even between two loops in the SAME run!"
+        },
+        {
+          "text": "Need deterministic order? In Go 1.23 and later, call slices.Sorted over maps.Keys of m.",
+          "subtitle": "Deterministic order (Go 1.23+): slices.Sorted(maps.Keys(m))."
+        },
+        {
+          "text": "Fourth: a standard Go map is not safe for concurrent writes — concurrent writes crash with a fatal runtime error; use a mutex or sync.Map later.",
+          "subtitle": "4. Maps are NOT safe for concurrent writes (fatal crash) — use sync.Mutex / sync.Map."
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "scene10_struct",
+      "title": "Struct: a form with named boxes",
+      "phaseTag": "MENTAL MODEL",
+      "secondaryTag": "",
+      "cues": [
+        {
+          "id": "s9_c0",
+          "text": "Our fourth container is the struct: a printed form with fixed, named, typed boxes.",
+          "subtitle": "A struct is a printed form with fixed, named, typed boxes."
+        },
+        {
+          "id": "s9_c1",
+          "text": "Here is our Account record, still storing money safely in integer cents.",
+          "subtitle": "Account stores ID, Owner, BalanceCents, and Active."
+        },
+        {
+          "id": "s9_c2",
+          "text": "Unlike a map, the compiler checks every field name and type before your code ever runs.",
+          "subtitle": "Unlike a map, the compiler checks every field name and type."
+        },
+        {
+          "id": "s9_c3",
+          "text": "On line seven, we build an Account with a composite literal using named fields.",
+          "subtitle": "Build it with a composite literal using named fields."
+        },
+        {
+          "id": "s9_c4",
+          "text": "Watch the form on the right fill in: ID one, Owner Marko, BalanceCents 2500.",
+          "subtitle": "ID: 1, Owner: \"Marko\", BalanceCents: 2500."
+        },
+        {
+          "id": "s9_c5",
+          "text": "Notice what we left out: Active. Go automatically fills any omitted field with its zero value, false.",
+          "subtitle": "Omitted fields automatically get their zero value (Active: false)."
+        },
+        {
+          "id": "s9_c6",
+          "text": "Always prefer named fields in struct literals so reordering fields later never breaks callers.",
+          "subtitle": "Always prefer named fields — safe against field reordering."
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "scene11_predict_struct",
+      "title": "Predict: copying a struct",
+      "phaseTag": "PREDICT",
+      "cues": [
+        {
+          "text": "Second active prediction. Structs are values, so assignment copies every field.",
+          "subtitle": "Structs are values — assignment copies every field. Or does it?"
+        },
+        {
+          "text": "Look at Order on the left: its Items field is a slice of strings.",
+          "subtitle": "Order has an Items field of type []string."
+        },
+        {
+          "text": "We create order a holding book, then assign b equals a.",
+          "subtitle": "a := Order{Items: []string{\"book\"}}; b := a"
+        },
+        {
+          "text": "Next, line four sets b.Items slot zero to pen. What does fmt.Println of a.Items slot zero print? Pause and predict.",
+          "subtitle": "b.Items[0] = \"pen\". What does a.Items[0] print? Predict!"
+        },
+        {
+          "silent": true,
+          "duration": 4,
+          "text": "",
+          "subtitle": "Pause and predict: does a.Items[0] print \"book\" or \"pen\"?"
+        },
+        {
+          "text": "It prints pen! Copying a struct copies its slice header, so both a and b still point to the exact same backing array.",
+          "subtitle": "It prints \"pen\"! Both struct headers point to the SAME backing array."
+        },
+        {
+          "text": "Watch the right: changing b.Items slot zero overwrites book with pen for both structs — a shallow copy.",
+          "subtitle": "Shallow copy: \"book\" → \"pen\" mutates BOTH a and b!"
+        },
+        {
+          "text": "When you need full independence, explicitly clone the inner slice with slices.Clone.",
+          "subtitle": "For true independence, clone inner slices with slices.Clone."
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "scene12_decision",
+      "title": "Sets & choosing the right container",
+      "phaseTag": "DECISION",
+      "cues": [
+        {
+          "text": "One bonus idiom before we choose: Go has no built-in Set type.",
+          "subtitle": "Bonus idiom: Go has no built-in Set type."
+        },
+        {
+          "text": "Use a map to an empty struct: seen equals map of string to struct empty braces — zero-byte values.",
+          "subtitle": "Go Set idiom: seen := map[string]struct{}{} (0-byte values)."
+        },
+        {
+          "text": "Insert a member with seen of go equals struct empty braces empty braces, and test membership with underscore, ok equals seen of go.",
+          "subtitle": "Insert: seen[\"go\"] = struct{}{} · Check: _, ok := seen[\"go\"] // true."
+        },
+        {
+          "text": "Now, four rules for picking the right container in real code.",
+          "subtitle": "How to choose the right container in real code:"
+        },
+        {
+          "text": "Fixed size known at compile time, like a 32-byte hash? Reach for an Array.",
+          "subtitle": "Fixed size known at compile time → Array [N]T."
+        },
+        {
+          "text": "Dynamic ordered list of items? Slice is your default choice ninety-nine percent of the time.",
+          "subtitle": "Dynamic ordered list → Slice []T (your default choice)."
+        },
+        {
+          "text": "Fast lookup by key or membership in a set? Use a Map. Fixed group of named fields for one entity? Always define a Struct.",
+          "subtitle": "Key lookup / Set → Map map[K]V · Named record → Struct struct{...}."
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "scene13_recap",
+      "title": "Lesson recap",
+      "phaseTag": "RECAP",
+      "cues": [
+        {
+          "text": "Let's lock in Lesson 01.04 with our three-column recap.",
+          "subtitle": "Lesson 01.04 — three-column recap."
+        },
+        {
+          "text": "The vital few: arrays copy everything; slices are three-field headers over a shared shelf, and range values are copies.",
+          "subtitle": "Vital few: arrays copy all; slices are 3-field headers; range values are copies."
+        },
+        {
+          "text": "Always assign append back, initialize maps before writing, check presence with comma-ok, and model records with structs.",
+          "subtitle": "Always s = append(...), make maps, use comma-ok, model with structs."
+        },
+        {
+          "text": "Classic mistakes to dodge: writing to a nil map, appending to a slice parameter inside a function without returning it, and uncapped subslices overwriting base.",
+          "subtitle": "Mistakes: nil map panic, append in func without return, uncapped subslice."
+        },
+        {
+          "text": "Also watch mutating a range loop copy, assuming map order, or forgetting shallow struct copies.",
+          "subtitle": "Watch mutating a range copy, map order, and shallow struct copies."
+        },
+        {
+          "text": "Safe to postpone for now: custom sorting, struct memory padding, concurrent sync.Map, and struct embedding.",
+          "subtitle": "Safe to postpone: custom sort, padding, sync.Map, embedding."
+        },
+        {
+          "text": "Collections mastered. Next up: Lesson 01.05, Creating Functions and Methods.",
+          "subtitle": "01.04 Complete · Next: 01.05 Creating Functions & Methods."
+        }
+      ]
+    }
+  ]
+}

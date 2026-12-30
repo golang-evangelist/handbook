@@ -1,0 +1,696 @@
+{
+ "lesson": "01.05",
+ "lessonContext": "Creating Functions and Methods",
+ "moduleLabel": "BASIC / MODULE.01 · 05 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "05-core",
+ "part": "core",
+ "accent": "#AD91F5",
+ "lessonNumber": 5,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "05-core.divider",
+   "title": "Creating Functions and Methods",
+   "phaseTag": "LESSON DIVIDER",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.divider.c0",
+     "text": "Lesson 01.05: Creating Functions and Methods.",
+     "subtitle": "Lesson 01.05: Creating Functions and Methods."
+    },
+    {
+     "id": "05-core.divider.c1",
+     "text": "Functions, errors, cleanup, and behavior attached to your own types.",
+     "subtitle": "Functions, errors, cleanup, and behavior attached to your own types."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "05-core.func",
+   "title": "Anatomy of a function",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.func.c0",
+     "text": "A function is a named piece of work with a clear contract.",
+     "subtitle": "A function is a named piece of work with a clear contract."
+    },
+    {
+     "id": "05-core.func.c1",
+     "text": "Without functions, the same pricing logic would be copied all over the shop.",
+     "subtitle": "Without functions, the same pricing logic would be copied all over the shop."
+    },
+    {
+     "id": "05-core.func.c2",
+     "text": "Think of a vending machine. Inputs go in the top, and a result drops out below.",
+     "subtitle": "Think of a vending machine. Inputs go in the top, and a result drops out below."
+    },
+    {
+     "id": "05-core.func.c3",
+     "text": "Parameters come after the name, with the type written after each one.",
+     "subtitle": "Parameters come after the name, with the type written after each one."
+    },
+    {
+     "id": "05-core.func.c4",
+     "text": "Neighbors of the same type can share it. Here both are integers.",
+     "subtitle": "Neighbors of the same type can share it. Here both are integers."
+    },
+    {
+     "id": "05-core.func.c5",
+     "text": "The result type comes after the parentheses.",
+     "subtitle": "The result type comes after the parentheses."
+    },
+    {
+     "id": "05-core.func.c6",
+     "text": "Call it with 450 cents and a quantity of three.",
+     "subtitle": "Call it with 450 cents and a quantity of three."
+    },
+    {
+     "id": "05-core.func.c7",
+     "text": "The body multiplies them and returns 1350.",
+     "subtitle": "The body multiplies them and returns 1350."
+    },
+    {
+     "id": "05-core.func.c8",
+     "text": "As with any name, a capital first letter would export this function.",
+     "subtitle": "As with any name, a capital first letter would export this function."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "05-core.errors",
+   "title": "Errors are return values",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.errors.c0",
+     "text": "This is the most important pattern in Go. A function can return several results.",
+     "subtitle": "This is the most important pattern in Go. A function can return several results."
+    },
+    {
+     "id": "05-core.errors.c1",
+     "text": "By convention, the last result is an error.",
+     "subtitle": "By convention, the last result is an error."
+    },
+    {
+     "id": "05-core.errors.c2",
+     "text": "The error type is a built-in interface. Anything that can describe a failure can be one.",
+     "subtitle": "The error type is a built-in interface. Anything that can describe a failure can be one."
+    },
+    {
+     "id": "05-core.errors.c3",
+     "text": "Picture a courier. You get either your parcel, or a note saying what went wrong.",
+     "subtitle": "Picture a courier. You get either your parcel, or a note saying what went wrong."
+    },
+    {
+     "id": "05-core.errors.c4",
+     "text": "If the amount is larger than the balance, we return zero and a new error.",
+     "subtitle": "If the amount is larger than the balance, we return zero and a new error."
+    },
+    {
+     "id": "05-core.errors.c5",
+     "text": "On failure, the first result is normally the zero value.",
+     "subtitle": "On failure, the first result is normally the zero value."
+    },
+    {
+     "id": "05-core.errors.c6",
+     "text": "Otherwise we return the remaining balance and nil.",
+     "subtitle": "Otherwise we return the remaining balance and nil."
+    },
+    {
+     "id": "05-core.errors.c7",
+     "text": "A nil error means that everything worked.",
+     "subtitle": "A nil error means that everything worked."
+    },
+    {
+     "id": "05-core.errors.c8",
+     "text": "There are no hidden exceptions. The chance of failure is written in the signature.",
+     "subtitle": "There are no hidden exceptions. The chance of failure is written in the signature."
+    },
+    {
+     "id": "05-core.errors.c9",
+     "text": "It adds lines to your code, but every failure path is in plain sight.",
+     "subtitle": "It adds lines to your code, but every failure path is in plain sight."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "05-core.check",
+   "title": "Check the error first",
+   "phaseTag": "TRAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.check.c0",
+     "text": "The caller has one duty: check the error before using the value.",
+     "subtitle": "The caller has one duty: check the error before using the value."
+    },
+    {
+     "id": "05-core.check.c1",
+     "text": "Here the text is not a valid number, so parsing fails.",
+     "subtitle": "Here the text is not a valid number, so parsing fails."
+    },
+    {
+     "id": "05-core.check.c2",
+     "text": "We handle it and leave. The value is only trusted below that check.",
+     "subtitle": "We handle it and leave. The value is only trusted below that check."
+    },
+    {
+     "id": "05-core.check.c3",
+     "text": "Put the check directly under the call, so no reader has to hunt for it.",
+     "subtitle": "Put the check directly under the call, so no reader has to hunt for it."
+    },
+    {
+     "id": "05-core.check.c4",
+     "text": "You can throw an error away with an underscore. The compiler allows it.",
+     "subtitle": "You can throw an error away with an underscore. The compiler allows it."
+    },
+    {
+     "id": "05-core.check.c5",
+     "text": "But now a broken input silently becomes a price of zero.",
+     "subtitle": "But now a broken input silently becomes a price of zero."
+    },
+    {
+     "id": "05-core.check.c6",
+     "text": "In real code, handle the error or pass it back up.",
+     "subtitle": "In real code, handle the error or pass it back up."
+    },
+    {
+     "id": "05-core.check.c7",
+     "text": "Avoid logging an error and then carrying on as if nothing happened.",
+     "subtitle": "Avoid logging an error and then carrying on as if nothing happened."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "05-core.variadic",
+   "title": "Any number of arguments",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.variadic.c0",
+     "text": "Sometimes a function should accept any number of values.",
+     "subtitle": "Sometimes a function should accept any number of values."
+    },
+    {
+     "id": "05-core.variadic.c1",
+     "text": "Three dots before the type make the last parameter variadic.",
+     "subtitle": "Three dots before the type make the last parameter variadic."
+    },
+    {
+     "id": "05-core.variadic.c2",
+     "text": "A function can have only one variadic parameter, and it must come last.",
+     "subtitle": "A function can have only one variadic parameter, and it must come last."
+    },
+    {
+     "id": "05-core.variadic.c3",
+     "text": "Inside the function, those values arrive together in one slice, like items in a basket.",
+     "subtitle": "Inside the function, those values arrive together in one slice, like items in a basket."
+    },
+    {
+     "id": "05-core.variadic.c4",
+     "text": "Pass two prices, and the basket holds two.",
+     "subtitle": "Pass two prices, and the basket holds two."
+    },
+    {
+     "id": "05-core.variadic.c5",
+     "text": "Already have a slice? Add three dots after it to pass it in.",
+     "subtitle": "Already have a slice? Add three dots after it to pass it in."
+    },
+    {
+     "id": "05-core.variadic.c6",
+     "text": "Without those dots, passing the slice is a compile error.",
+     "subtitle": "Without those dots, passing the slice is a compile error."
+    },
+    {
+     "id": "05-core.variadic.c7",
+     "text": "Passing nothing is fine. The slice is simply empty.",
+     "subtitle": "Passing nothing is fine. The slice is simply empty."
+    },
+    {
+     "id": "05-core.variadic.c8",
+     "text": "You have used this already. The print function accepts any number of values.",
+     "subtitle": "You have used this already. The print function accepts any number of values."
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "05-core.defer",
+   "title": "defer: cleanup on the way out",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.defer.c0",
+     "text": "The defer keyword schedules a call for the moment the function exits.",
+     "subtitle": "The defer keyword schedules a call for the moment the function exits."
+    },
+    {
+     "id": "05-core.defer.c1",
+     "text": "It runs however the function leaves, through any return.",
+     "subtitle": "It runs however the function leaves, through any return."
+    },
+    {
+     "id": "05-core.defer.c2",
+     "text": "That keeps setup and cleanup side by side, where you can see both.",
+     "subtitle": "That keeps setup and cleanup side by side, where you can see both."
+    },
+    {
+     "id": "05-core.defer.c3",
+     "text": "The first deferred call goes on the bottom of a stack, like a plate.",
+     "subtitle": "The first deferred call goes on the bottom of a stack, like a plate."
+    },
+    {
+     "id": "05-core.defer.c4",
+     "text": "The second one goes on top.",
+     "subtitle": "The second one goes on top."
+    },
+    {
+     "id": "05-core.defer.c5",
+     "text": "The normal body runs first.",
+     "subtitle": "The normal body runs first."
+    },
+    {
+     "id": "05-core.defer.c6",
+     "text": "On exit, the top plate comes off first. Last in, first out.",
+     "subtitle": "On exit, the top plate comes off first. Last in, first out."
+    },
+    {
+     "id": "05-core.defer.c7",
+     "text": "The classic use is closing a file right after you open it successfully.",
+     "subtitle": "The classic use is closing a file right after you open it successfully."
+    },
+    {
+     "id": "05-core.defer.c8",
+     "text": "Place it after the error check, so you only close a file that really opened.",
+     "subtitle": "Place it after the error check, so you only close a file that really opened."
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "05-core.predict-defer",
+   "title": "Predict: a deferred print",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.predict-defer.c0",
+     "text": "We defer a print of the price, then change the price.",
+     "subtitle": "We defer a print of the price, then change the price."
+    },
+    {
+     "id": "05-core.predict-defer.c1",
+     "text": "What does this function print, and in what order?",
+     "subtitle": "What does this function print, and in what order?"
+    },
+    {
+     "id": "05-core.predict-defer.c2",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "05-core.predict-defer.c3",
+     "text": "Now 200 comes first. Then deferred 100.",
+     "subtitle": "Now 200 comes first. Then deferred 100."
+    },
+    {
+     "id": "05-core.predict-defer.c4",
+     "text": "The call waits, but its arguments are evaluated immediately.",
+     "subtitle": "The call waits, but its arguments are evaluated immediately."
+    },
+    {
+     "id": "05-core.predict-defer.c5",
+     "text": "Think of it as taking a snapshot of the arguments right now.",
+     "subtitle": "Think of it as taking a snapshot of the arguments right now."
+    },
+    {
+     "id": "05-core.predict-defer.c6",
+     "text": "Changing the variable later does not touch that saved value.",
+     "subtitle": "Changing the variable later does not touch that saved value."
+    },
+    {
+     "id": "05-core.predict-defer.c7",
+     "text": "To see the final value, wrap the print in a function literal.",
+     "subtitle": "To see the final value, wrap the print in a function literal."
+    },
+    {
+     "id": "05-core.predict-defer.c8",
+     "text": "That literal reads the variable when it finally runs.",
+     "subtitle": "That literal reads the variable when it finally runs."
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "05-core.methods",
+   "title": "Methods and receivers",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.methods.c0",
+     "text": "A method is a function attached to a type.",
+     "subtitle": "A method is a function attached to a type."
+    },
+    {
+     "id": "05-core.methods.c1",
+     "text": "The attachment is the receiver, written in parentheses before the method name.",
+     "subtitle": "The attachment is the receiver, written in parentheses before the method name."
+    },
+    {
+     "id": "05-core.methods.c2",
+     "text": "It works like a name tag that says which type this function serves.",
+     "subtitle": "It works like a name tag that says which type this function serves."
+    },
+    {
+     "id": "05-core.methods.c3",
+     "text": "Inside the method, you reach the data through that receiver.",
+     "subtitle": "Inside the method, you reach the data through that receiver."
+    },
+    {
+     "id": "05-core.methods.c4",
+     "text": "Methods can be attached to any type you define in your package, not only structs.",
+     "subtitle": "Methods can be attached to any type you define in your package, not only structs."
+    },
+    {
+     "id": "05-core.methods.c5",
+     "text": "Callers use a dot, just like reading a field.",
+     "subtitle": "Callers use a dot, just like reading a field."
+    },
+    {
+     "id": "05-core.methods.c6",
+     "text": "Keep receiver names short, one or two letters. Go does not use this or self.",
+     "subtitle": "Keep receiver names short, one or two letters. Go does not use this or self."
+    },
+    {
+     "id": "05-core.methods.c7",
+     "text": "This is a value receiver, so the method works on a copy of the account.",
+     "subtitle": "This is a value receiver, so the method works on a copy of the account."
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "05-core.predict-recv",
+   "title": "Predict: crediting an account",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.predict-recv.c0",
+     "text": "An account starts with 1000. We credit 500 through this method.",
+     "subtitle": "An account starts with 1000. We credit 500 through this method."
+    },
+    {
+     "id": "05-core.predict-recv.c1",
+     "text": "What balance is printed?",
+     "subtitle": "What balance is printed?"
+    },
+    {
+     "id": "05-core.predict-recv.c2",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "05-core.predict-recv.c3",
+     "text": "Still 1000.",
+     "subtitle": "Still 1000."
+    },
+    {
+     "id": "05-core.predict-recv.c4",
+     "text": "The value receiver copied the account, and only the copy was credited.",
+     "subtitle": "The value receiver copied the account, and only the copy was credited."
+    },
+    {
+     "id": "05-core.predict-recv.c5",
+     "text": "The fix is one character: a star, making it a pointer receiver.",
+     "subtitle": "The fix is one character: a star, making it a pointer receiver."
+    },
+    {
+     "id": "05-core.predict-recv.c6",
+     "text": "Now the method changes the original account.",
+     "subtitle": "Now the method changes the original account."
+    },
+    {
+     "id": "05-core.predict-recv.c7",
+     "text": "Go follows the pointer automatically, so you write the field access the same way.",
+     "subtitle": "Go follows the pointer automatically, so you write the field access the same way."
+    },
+    {
+     "id": "05-core.predict-recv.c8",
+     "text": "You still call it the same way. Go takes the address for you.",
+     "subtitle": "You still call it the same way. Go takes the address for you."
+    },
+    {
+     "id": "05-core.predict-recv.c9",
+     "text": "Whenever a change seems to vanish, check the receiver first.",
+     "subtitle": "Whenever a change seems to vanish, check the receiver first."
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "05-core.choose",
+   "title": "Choosing a receiver",
+   "phaseTag": "DECISION",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.choose.c0",
+     "text": "So which receiver should you pick?",
+     "subtitle": "So which receiver should you pick?"
+    },
+    {
+     "id": "05-core.choose.c1",
+     "text": "If the method changes the value, use a pointer.",
+     "subtitle": "If the method changes the value, use a pointer."
+    },
+    {
+     "id": "05-core.choose.c2",
+     "text": "If the struct is large, a pointer avoids copying it on every call.",
+     "subtitle": "If the struct is large, a pointer avoids copying it on every call."
+    },
+    {
+     "id": "05-core.choose.c3",
+     "text": "If one method needs a pointer, most Go code puts them all on pointers.",
+     "subtitle": "If one method needs a pointer, most Go code puts them all on pointers."
+    },
+    {
+     "id": "05-core.choose.c4",
+     "text": "For small values that never change, a value receiver is simple and safe.",
+     "subtitle": "For small values that never change, a value receiver is simple and safe."
+    },
+    {
+     "id": "05-core.choose.c5",
+     "text": "The standard time type is a well-known example of that style.",
+     "subtitle": "The standard time type is a well-known example of that style."
+    },
+    {
+     "id": "05-core.choose.c6",
+     "text": "One caution: a copied struct still shares any slice or map inside it.",
+     "subtitle": "One caution: a copied struct still shares any slice or map inside it."
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "05-core.predict-ptr",
+   "title": "Predict: a method on a pointer",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.predict-ptr.c0",
+     "text": "This time the caller holds a pointer to the account.",
+     "subtitle": "This time the caller holds a pointer to the account."
+    },
+    {
+     "id": "05-core.predict-ptr.c1",
+     "text": "The method still has a value receiver. What is printed?",
+     "subtitle": "The method still has a value receiver. What is printed?"
+    },
+    {
+     "id": "05-core.predict-ptr.c2",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "05-core.predict-ptr.c3",
+     "text": "One hundred. The receiver's declaration decides, not the caller.",
+     "subtitle": "One hundred. The receiver's declaration decides, not the caller."
+    },
+    {
+     "id": "05-core.predict-ptr.c4",
+     "text": "Go follows the pointer and then copies the account for the method.",
+     "subtitle": "Go follows the pointer and then copies the account for the method."
+    },
+    {
+     "id": "05-core.predict-ptr.c5",
+     "text": "So holding a pointer does not rescue a value receiver.",
+     "subtitle": "So holding a pointer does not rescue a value receiver."
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "05-core.embed",
+   "title": "Composition instead of inheritance",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.embed.c0",
+     "text": "Go has no classes and no inheritance. You build types like snap-together bricks.",
+     "subtitle": "Go has no classes and no inheritance. You build types like snap-together bricks."
+    },
+    {
+     "id": "05-core.embed.c1",
+     "text": "Here a customer contains a wallet. The field has a type but no separate name.",
+     "subtitle": "Here a customer contains a wallet. The field has a type but no separate name."
+    },
+    {
+     "id": "05-core.embed.c2",
+     "text": "That is called embedding.",
+     "subtitle": "That is called embedding."
+    },
+    {
+     "id": "05-core.embed.c3",
+     "text": "The wallet's fields and methods are promoted, so you can call them on the customer.",
+     "subtitle": "The wallet's fields and methods are promoted, so you can call them on the customer."
+    },
+    {
+     "id": "05-core.embed.c4",
+     "text": "You can still reach the inner value by its type name.",
+     "subtitle": "You can still reach the inner value by its type name."
+    },
+    {
+     "id": "05-core.embed.c5",
+     "text": "But a customer is not a wallet. You cannot assign one to the other.",
+     "subtitle": "But a customer is not a wallet. You cannot assign one to the other."
+    },
+    {
+     "id": "05-core.embed.c6",
+     "text": "Embedding is a convenient shortcut for composition, nothing more.",
+     "subtitle": "Embedding is a convenient shortcut for composition, nothing more."
+    },
+    {
+     "id": "05-core.embed.c7",
+     "text": "If the relationship is unclear, use an ordinary named field instead.",
+     "subtitle": "If the relationship is unclear, use an ordinary named field instead."
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "05-core.together",
+   "title": "Putting it together",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.together.c0",
+     "text": "Now combine the three big ideas in one method.",
+     "subtitle": "Now combine the three big ideas in one method."
+    },
+    {
+     "id": "05-core.together.c1",
+     "text": "The pointer receiver lets the withdrawal change the real account.",
+     "subtitle": "The pointer receiver lets the withdrawal change the real account."
+    },
+    {
+     "id": "05-core.together.c2",
+     "text": "The two results report either the new balance or a failure.",
+     "subtitle": "The two results report either the new balance or a failure."
+    },
+    {
+     "id": "05-core.together.c3",
+     "text": "A guard at the top rejects amounts that are too large.",
+     "subtitle": "A guard at the top rejects amounts that are too large."
+    },
+    {
+     "id": "05-core.together.c4",
+     "text": "We withdraw 300 from 1000.",
+     "subtitle": "We withdraw 300 from 1000."
+    },
+    {
+     "id": "05-core.together.c5",
+     "text": "The caller receives 700 and no error.",
+     "subtitle": "The caller receives 700 and no error."
+    },
+    {
+     "id": "05-core.together.c6",
+     "text": "In real code, the caller would check that error before going on.",
+     "subtitle": "In real code, the caller would check that error before going on."
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "05-core.recap",
+   "title": "Lesson recap",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "05-core.recap.c0",
+     "text": "Let us gather the essentials.",
+     "subtitle": "Let us gather the essentials."
+    },
+    {
+     "id": "05-core.recap.c1",
+     "text": "Return errors as the last result, and check them first.",
+     "subtitle": "Return errors as the last result, and check them first."
+    },
+    {
+     "id": "05-core.recap.c2",
+     "text": "Defer cleanup right after acquiring a resource.",
+     "subtitle": "Defer cleanup right after acquiring a resource."
+    },
+    {
+     "id": "05-core.recap.c3",
+     "text": "Use a pointer receiver to mutate, and compose instead of inheriting.",
+     "subtitle": "Use a pointer receiver to mutate, and compose instead of inheriting."
+    },
+    {
+     "id": "05-core.recap.c4",
+     "text": "Avoid swallowed errors and mutation on a value receiver.",
+     "subtitle": "Avoid swallowed errors and mutation on a value receiver."
+    },
+    {
+     "id": "05-core.recap.c5",
+     "text": "And remember that deferred arguments are captured early.",
+     "subtitle": "And remember that deferred arguments are captured early."
+    },
+    {
+     "id": "05-core.recap.c6",
+     "text": "Safe to postpone: named results, defer in loops, method sets, and functions as values.",
+     "subtitle": "Safe to postpone: named results, defer in loops, method sets, and functions as values."
+    },
+    {
+     "id": "05-core.recap.c7",
+     "text": "Next, we control the flow of a program.",
+     "subtitle": "Next, we control the flow of a program."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "lesson": "01.03",
+ "lessonContext": "Working with Primitive Data Types",
+ "moduleLabel": "BASIC / MODULE.01 · 03 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "13-deep",
+ "part": "deep",
+ "accent": "#8585F4",
+ "lessonNumber": 3,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "13-deep.more-types",
+   "title": "More types and literals",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "13-deep.more-types.c0",
+     "text": "Byte and rune are just other names for existing integer types.",
+     "subtitle": "Byte and rune are just other names for existing integer types."
+    },
+    {
+     "id": "13-deep.more-types.c1",
+     "text": "Choose the name that signals intent: byte for raw data, rune for text.",
+     "subtitle": "Choose the name that signals intent: byte for raw data, rune for text."
+    },
+    {
+     "id": "13-deep.more-types.c2",
+     "text": "A raw string, written in backquotes, keeps backslashes exactly as typed.",
+     "subtitle": "A raw string, written in backquotes, keeps backslashes exactly as typed."
+    },
+    {
+     "id": "13-deep.more-types.c3",
+     "text": "Ordinary double-quoted strings interpret escapes such as tab and newline.",
+     "subtitle": "Ordinary double-quoted strings interpret escapes such as tab and newline."
+    },
+    {
+     "id": "13-deep.more-types.c4",
+     "text": "Underscores make long numbers easier to read.",
+     "subtitle": "Underscores make long numbers easier to read."
+    },
+    {
+     "id": "13-deep.more-types.c5",
+     "text": "Go also has complex numbers, and an integer type sized for addresses. You will rarely need them.",
+     "subtitle": "Go also has complex numbers, and an integer type sized for addresses. You will rarely need them."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "13-deep.untyped",
+   "title": "Typed and untyped constants",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "13-deep.untyped.c0",
+     "text": "A constant without a declared type is flexible.",
+     "subtitle": "A constant without a declared type is flexible."
+    },
+    {
+     "id": "13-deep.untyped.c1",
+     "text": "Untyped constants can even hold values too large for any integer type, until you use them.",
+     "subtitle": "Untyped constants can even hold values too large for any integer type, until you use them."
+    },
+    {
+     "id": "13-deep.untyped.c2",
+     "text": "It adapts to whichever type the context needs.",
+     "subtitle": "It adapts to whichever type the context needs."
+    },
+    {
+     "id": "13-deep.untyped.c3",
+     "text": "A typed constant is strict and needs a conversion like any variable.",
+     "subtitle": "A typed constant is strict and needs a conversion like any variable."
+    },
+    {
+     "id": "13-deep.untyped.c4",
+     "text": "Combined with bit shifts, iota can generate sizes.",
+     "subtitle": "Combined with bit shifts, iota can generate sizes."
+    },
+    {
+     "id": "13-deep.untyped.c5",
+     "text": "The underscore skips zero, and each line multiplies by 1024.",
+     "subtitle": "The underscore skips zero, and each line multiplies by 1024."
+    },
+    {
+     "id": "13-deep.untyped.c6",
+     "text": "Remember that iota is not a true enum. The compiler will not check that you handled every value.",
+     "subtitle": "Remember that iota is not a true enum. The compiler will not check that you handled every value."
+    },
+    {
+     "id": "13-deep.untyped.c7",
+     "text": "Also avoid inserting new constants in the middle if the numbers are stored somewhere.",
+     "subtitle": "Also avoid inserting new constants in the middle if the numbers are stored somewhere."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "13-deep.newptr",
+   "title": "new and choosing types",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "13-deep.newptr.c0",
+     "text": "The built-in new allocates a zero value and returns a pointer to it.",
+     "subtitle": "The built-in new allocates a zero value and returns a pointer to it."
+    },
+    {
+     "id": "13-deep.newptr.c1",
+     "text": "Taking the address of a local variable does the same job and is more common.",
+     "subtitle": "Taking the address of a local variable does the same job and is more common."
+    },
+    {
+     "id": "13-deep.newptr.c2",
+     "text": "A named type such as Cents stops you from mixing units by accident.",
+     "subtitle": "A named type such as Cents stops you from mixing units by accident."
+    },
+    {
+     "id": "13-deep.newptr.c3",
+     "text": "Adding plain integers to it then requires a deliberate conversion.",
+     "subtitle": "Adding plain integers to it then requires a deliberate conversion."
+    },
+    {
+     "id": "13-deep.newptr.c4",
+     "text": "Use a byte slice for input and output, and runes when cutting text.",
+     "subtitle": "Use a byte slice for input and output, and runes when cutting text."
+    },
+    {
+     "id": "13-deep.newptr.c5",
+     "text": "Joining many strings in a loop creates garbage. A string builder is the better tool.",
+     "subtitle": "Joining many strings in a loop creates garbage. A string builder is the better tool."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "13-deep.limits",
+   "title": "Overflow and conversions in practice",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "13-deep.limits.c0",
+     "text": "Go checks conversions, but it does not stop overflow at runtime.",
+     "subtitle": "Go checks conversions, but it does not stop overflow at runtime."
+    },
+    {
+     "id": "13-deep.limits.c1",
+     "text": "Add one to the largest byte value, and it wraps around to zero.",
+     "subtitle": "Add one to the largest byte value, and it wraps around to zero."
+    },
+    {
+     "id": "13-deep.limits.c2",
+     "text": "Converting a float to an integer cuts off the fraction instead of rounding.",
+     "subtitle": "Converting a float to an integer cuts off the fraction instead of rounding."
+    },
+    {
+     "id": "13-deep.limits.c3",
+     "text": "And dividing two integers gives an integer.",
+     "subtitle": "And dividing two integers gives an integer."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "13-deep.convert",
+   "title": "Between numbers and text",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "13-deep.convert.c0",
+     "text": "Turning a number into text is not a plain conversion.",
+     "subtitle": "Turning a number into text is not a plain conversion."
+    },
+    {
+     "id": "13-deep.convert.c1",
+     "text": "Use the conversion package to get the digits as text.",
+     "subtitle": "Use the conversion package to get the digits as text."
+    },
+    {
+     "id": "13-deep.convert.c2",
+     "text": "Converting an integer straight to a string treats it as a code point instead.",
+     "subtitle": "Converting an integer straight to a string treats it as a code point instead."
+    },
+    {
+     "id": "13-deep.convert.c3",
+     "text": "Going from text to a number can fail, so that function also returns an error.",
+     "subtitle": "Going from text to a number can fail, so that function also returns an error."
+    }
+   ]
+  }
+ ]
+}

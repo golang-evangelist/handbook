@@ -1,0 +1,730 @@
+{
+ "lesson": "01.03",
+ "lessonContext": "Working with Primitive Data Types",
+ "moduleLabel": "BASIC / MODULE.01 · 03 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "03-core",
+ "part": "core",
+ "accent": "#8585F4",
+ "lessonNumber": 3,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "03-core.divider",
+   "title": "Working with Primitive Data Types",
+   "phaseTag": "LESSON DIVIDER",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.divider.c0",
+     "text": "Lesson 01.03: Working with Primitive Data Types.",
+     "subtitle": "Lesson 01.03: Working with Primitive Data Types."
+    },
+    {
+     "id": "03-core.divider.c1",
+     "text": "Numbers, text, constants, and pointers, and why Go always copies.",
+     "subtitle": "Numbers, text, constants, and pointers, and why Go always copies."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "03-core.zero",
+   "title": "Every variable has a type and a value",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.zero.c0",
+     "text": "Every variable in Go has two things: a type and a value.",
+     "subtitle": "Every variable in Go has two things: a type and a value."
+    },
+    {
+     "id": "03-core.zero.c1",
+     "text": "The type is fixed when you compile. It decides size, allowed operations, and the default.",
+     "subtitle": "The type is fixed when you compile. It decides size, allowed operations, and the default."
+    },
+    {
+     "id": "03-core.zero.c2",
+     "text": "Once a variable is an integer, it stays an integer for its whole life.",
+     "subtitle": "Once a variable is an integer, it stays an integer for its whole life."
+    },
+    {
+     "id": "03-core.zero.c3",
+     "text": "If you give no value, Go fills in the zero value.",
+     "subtitle": "If you give no value, Go fills in the zero value."
+    },
+    {
+     "id": "03-core.zero.c4",
+     "text": "Think of a fresh scoreboard. It never shows random leftovers from the last game.",
+     "subtitle": "Think of a fresh scoreboard. It never shows random leftovers from the last game."
+    },
+    {
+     "id": "03-core.zero.c5",
+     "text": "A boolean starts as false. A number starts as zero.",
+     "subtitle": "A boolean starts as false. A number starts as zero."
+    },
+    {
+     "id": "03-core.zero.c6",
+     "text": "A string starts empty, and a pointer starts as nil.",
+     "subtitle": "A string starts empty, and a pointer starts as nil."
+    },
+    {
+     "id": "03-core.zero.c7",
+     "text": "You can print all four right away. The result is always the same.",
+     "subtitle": "You can print all four right away. The result is always the same."
+    },
+    {
+     "id": "03-core.zero.c8",
+     "text": "Design your own types so that their zero value is already useful.",
+     "subtitle": "Design your own types so that their zero value is already useful."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "03-core.bool",
+   "title": "Booleans are not numbers",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.bool.c0",
+     "text": "A boolean is a light switch. It is either on or off.",
+     "subtitle": "A boolean is a light switch. It is either on or off."
+    },
+    {
+     "id": "03-core.bool.c1",
+     "text": "Use it directly as a condition. There is no need to compare it with true.",
+     "subtitle": "Use it directly as a condition. There is no need to compare it with true."
+    },
+    {
+     "id": "03-core.bool.c2",
+     "text": "Combine conditions with the usual and, or, and not operators.",
+     "subtitle": "Combine conditions with the usual and, or, and not operators."
+    },
+    {
+     "id": "03-core.bool.c3",
+     "text": "Go will not treat a number as a boolean.",
+     "subtitle": "Go will not treat a number as a boolean."
+    },
+    {
+     "id": "03-core.bool.c4",
+     "text": "One does not mean true here, so this fails to compile.",
+     "subtitle": "One does not mean true here, so this fails to compile."
+    },
+    {
+     "id": "03-core.bool.c5",
+     "text": "Write the comparison you mean, such as quantity greater than zero.",
+     "subtitle": "Write the comparison you mean, such as quantity greater than zero."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "03-core.declare",
+   "title": "Two ways to declare",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.declare.c0",
+     "text": "Inside a function, you have two ways to create a variable.",
+     "subtitle": "Inside a function, you have two ways to create a variable."
+    },
+    {
+     "id": "03-core.declare.c1",
+     "text": "Use var when you want the zero value, or want to spell out the type.",
+     "subtitle": "Use var when you want the zero value, or want to spell out the type."
+    },
+    {
+     "id": "03-core.declare.c2",
+     "text": "Use the short form when the value on the right makes the type obvious.",
+     "subtitle": "Use the short form when the value on the right makes the type obvious."
+    },
+    {
+     "id": "03-core.declare.c3",
+     "text": "Go infers the type from the value. Here count becomes an int.",
+     "subtitle": "Go infers the type from the value. Here count becomes an int."
+    },
+    {
+     "id": "03-core.declare.c4",
+     "text": "The short form needs at least one new variable on the left.",
+     "subtitle": "The short form needs at least one new variable on the left."
+    },
+    {
+     "id": "03-core.declare.c5",
+     "text": "Here the error is new, so count is simply updated.",
+     "subtitle": "Here the error is new, so count is simply updated."
+    },
+    {
+     "id": "03-core.declare.c6",
+     "text": "If nothing is new, the compiler stops you. Use a plain equals sign instead.",
+     "subtitle": "If nothing is new, the compiler stops you. Use a plain equals sign instead."
+    },
+    {
+     "id": "03-core.declare.c7",
+     "text": "Outside functions, at package level, only var and const are allowed.",
+     "subtitle": "Outside functions, at package level, only var and const are allowed."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "03-core.numbers",
+   "title": "Choosing a number type",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.numbers.c0",
+     "text": "Go has integers in several fixed sizes, like a set of measuring jugs.",
+     "subtitle": "Go has integers in several fixed sizes, like a set of measuring jugs."
+    },
+    {
+     "id": "03-core.numbers.c1",
+     "text": "An eight bit integer holds only a small range.",
+     "subtitle": "An eight bit integer holds only a small range."
+    },
+    {
+     "id": "03-core.numbers.c2",
+     "text": "The number in the name is how many bits the value uses.",
+     "subtitle": "The number in the name is how many bits the value uses."
+    },
+    {
+     "id": "03-core.numbers.c3",
+     "text": "Thirty-two bits reach about two billion in each direction.",
+     "subtitle": "Thirty-two bits reach about two billion in each direction."
+    },
+    {
+     "id": "03-core.numbers.c4",
+     "text": "Sixty-four bits are the safe home for money in cents and for database IDs.",
+     "subtitle": "Sixty-four bits are the safe home for money in cents and for database IDs."
+    },
+    {
+     "id": "03-core.numbers.c5",
+     "text": "Unsigned versions drop the negatives and double the upper limit.",
+     "subtitle": "Unsigned versions drop the negatives and double the upper limit."
+    },
+    {
+     "id": "03-core.numbers.c6",
+     "text": "For everyday counting, prefer signed integers.",
+     "subtitle": "For everyday counting, prefer signed integers."
+    },
+    {
+     "id": "03-core.numbers.c7",
+     "text": "Plain int is 32 or 64 bits, depending on the platform.",
+     "subtitle": "Plain int is 32 or 64 bits, depending on the platform."
+    },
+    {
+     "id": "03-core.numbers.c8",
+     "text": "So use int locally, and a fixed size wherever data leaves your program.",
+     "subtitle": "So use int locally, and a fixed size wherever data leaves your program."
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "03-core.predict-conv",
+   "title": "Predict: mixing two integers",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.predict-conv.c0",
+     "text": "Quantity is an int. Price is a sixty-four bit integer.",
+     "subtitle": "Quantity is an int. Price is a sixty-four bit integer."
+    },
+    {
+     "id": "03-core.predict-conv.c1",
+     "text": "We multiply them. What happens?",
+     "subtitle": "We multiply them. What happens?"
+    },
+    {
+     "id": "03-core.predict-conv.c2",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "03-core.predict-conv.c3",
+     "text": "It does not compile. These are two distinct types, even on a 64 bit machine.",
+     "subtitle": "It does not compile. These are two distinct types, even on a 64 bit machine."
+    },
+    {
+     "id": "03-core.predict-conv.c4",
+     "text": "Go never converts between numeric types silently.",
+     "subtitle": "Go never converts between numeric types silently."
+    },
+    {
+     "id": "03-core.predict-conv.c5",
+     "text": "Treat them like two currencies. You must exchange one first.",
+     "subtitle": "Treat them like two currencies. You must exchange one first."
+    },
+    {
+     "id": "03-core.predict-conv.c6",
+     "text": "This keeps every conversion visible to the reader.",
+     "subtitle": "This keeps every conversion visible to the reader."
+    },
+    {
+     "id": "03-core.predict-conv.c7",
+     "text": "Convert the quantity, and the multiplication works.",
+     "subtitle": "Convert the quantity, and the multiplication works."
+    },
+    {
+     "id": "03-core.predict-conv.c8",
+     "text": "Be careful going the other way. A large value may not fit a smaller type.",
+     "subtitle": "Be careful going the other way. A large value may not fit a smaller type."
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "03-core.floats",
+   "title": "Why money lives in cents",
+   "phaseTag": "TRAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.floats.c0",
+     "text": "Floating point numbers look natural for prices. They are a trap.",
+     "subtitle": "Floating point numbers look natural for prices. They are a trap."
+    },
+    {
+     "id": "03-core.floats.c1",
+     "text": "Add ten cents and twenty cents as floats.",
+     "subtitle": "Add ten cents and twenty cents as floats."
+    },
+    {
+     "id": "03-core.floats.c2",
+     "text": "The answer is very close to 0.3, but not equal to it.",
+     "subtitle": "The answer is very close to 0.3, but not equal to it."
+    },
+    {
+     "id": "03-core.floats.c3",
+     "text": "Computers store floats in binary. Many decimal fractions cannot be stored exactly.",
+     "subtitle": "Computers store floats in binary. Many decimal fractions cannot be stored exactly."
+    },
+    {
+     "id": "03-core.floats.c4",
+     "text": "It is like paying a third of a dollar in coins. You get close, never exact.",
+     "subtitle": "It is like paying a third of a dollar in coins. You get close, never exact."
+    },
+    {
+     "id": "03-core.floats.c5",
+     "text": "Store money as whole cents in an integer, and the math is exact.",
+     "subtitle": "Store money as whole cents in an integer, and the math is exact."
+    },
+    {
+     "id": "03-core.floats.c6",
+     "text": "Floats are still great for measurements, graphics, and science.",
+     "subtitle": "Floats are still great for measurements, graphics, and science."
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "03-core.strings",
+   "title": "Strings are bytes",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.strings.c0",
+     "text": "In Go, a string is a read-only sequence of bytes. Text is usually encoded as UTF-8.",
+     "subtitle": "In Go, a string is a read-only sequence of bytes. Text is usually encoded as UTF-8."
+    },
+    {
+     "id": "03-core.strings.c1",
+     "text": "Picture a train of wagons. Each wagon carries one byte.",
+     "subtitle": "Picture a train of wagons. Each wagon carries one byte."
+    },
+    {
+     "id": "03-core.strings.c2",
+     "text": "Plain English letters take one wagon. The accented letter takes two.",
+     "subtitle": "Plain English letters take one wagon. The accented letter takes two."
+    },
+    {
+     "id": "03-core.strings.c3",
+     "text": "So the length of this string is five, because length counts bytes.",
+     "subtitle": "So the length of this string is five, because length counts bytes."
+    },
+    {
+     "id": "03-core.strings.c4",
+     "text": "A rune is one Unicode code point. Counting runes gives four.",
+     "subtitle": "A rune is one Unicode code point. Counting runes gives four."
+    },
+    {
+     "id": "03-core.strings.c5",
+     "text": "One character on screen can occasionally combine several code points, but runes cover most needs.",
+     "subtitle": "One character on screen can occasionally combine several code points, but runes cover most needs."
+    },
+    {
+     "id": "03-core.strings.c6",
+     "text": "Indexing a string gives you a single byte, which prints as a number.",
+     "subtitle": "Indexing a string gives you a single byte, which prints as a number."
+    },
+    {
+     "id": "03-core.strings.c7",
+     "text": "And you cannot change a byte in place. Strings are immutable.",
+     "subtitle": "And you cannot change a byte in place. Strings are immutable."
+    },
+    {
+     "id": "03-core.strings.c8",
+     "text": "Joining two strings gives you a new string and leaves the originals alone.",
+     "subtitle": "Joining two strings gives you a new string and leaves the originals alone."
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "03-core.predict-range",
+   "title": "Predict: ranging over text",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.predict-range.c0",
+     "text": "A range loop over a string gives an index and a rune.",
+     "subtitle": "A range loop over a string gives an index and a rune."
+    },
+    {
+     "id": "03-core.predict-range.c1",
+     "text": "This text has four characters. The second takes two bytes, and the euro sign takes three.",
+     "subtitle": "This text has four characters. The second takes two bytes, and the euro sign takes three."
+    },
+    {
+     "id": "03-core.predict-range.c2",
+     "text": "Which four indexes will be printed?",
+     "subtitle": "Which four indexes will be printed?"
+    },
+    {
+     "id": "03-core.predict-range.c3",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "03-core.predict-range.c4",
+     "text": "Zero, one, three, and six.",
+     "subtitle": "Zero, one, three, and six."
+    },
+    {
+     "id": "03-core.predict-range.c5",
+     "text": "The index is the byte position where each rune starts.",
+     "subtitle": "The index is the byte position where each rune starts."
+    },
+    {
+     "id": "03-core.predict-range.c6",
+     "text": "An ordinary index loop would visit every single byte instead.",
+     "subtitle": "An ordinary index loop would visit every single byte instead."
+    },
+    {
+     "id": "03-core.predict-range.c7",
+     "text": "That is why it jumps over the extra bytes.",
+     "subtitle": "That is why it jumps over the extra bytes."
+    },
+    {
+     "id": "03-core.predict-range.c8",
+     "text": "If you slice text by byte count, you can cut a character in half.",
+     "subtitle": "If you slice text by byte count, you can cut a character in half."
+    },
+    {
+     "id": "03-core.predict-range.c9",
+     "text": "To cut by characters, convert to runes first.",
+     "subtitle": "To cut by characters, convert to runes first."
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "03-core.consts",
+   "title": "Constants and iota",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.consts.c0",
+     "text": "Constants are fixed at compile time. They suit values that never change.",
+     "subtitle": "Constants are fixed at compile time. They suit values that never change."
+    },
+    {
+     "id": "03-core.consts.c1",
+     "text": "Here we define our own type for order status.",
+     "subtitle": "Here we define our own type for order status."
+    },
+    {
+     "id": "03-core.consts.c2",
+     "text": "Status is based on int, but it is a separate type. Mixing the two needs a conversion.",
+     "subtitle": "Status is based on int, but it is a separate type. Mixing the two needs a conversion."
+    },
+    {
+     "id": "03-core.consts.c3",
+     "text": "Inside a constant block, iota works like a ticket machine.",
+     "subtitle": "Inside a constant block, iota works like a ticket machine."
+    },
+    {
+     "id": "03-core.consts.c4",
+     "text": "The first line gets zero. Each following line gets the next number.",
+     "subtitle": "The first line gets zero. Each following line gets the next number."
+    },
+    {
+     "id": "03-core.consts.c5",
+     "text": "The later lines repeat the same pattern and the same type.",
+     "subtitle": "The later lines repeat the same pattern and the same type."
+    },
+    {
+     "id": "03-core.consts.c6",
+     "text": "A new constant block starts again from zero.",
+     "subtitle": "A new constant block starts again from zero."
+    },
+    {
+     "id": "03-core.consts.c7",
+     "text": "Because the zero value is Pending, a fresh order starts in a sensible state.",
+     "subtitle": "Because the zero value is Pending, a fresh order starts in a sensible state."
+    },
+    {
+     "id": "03-core.consts.c8",
+     "text": "Named constants also replace mystery numbers scattered through the code.",
+     "subtitle": "Named constants also replace mystery numbers scattered through the code."
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "03-core.pointers",
+   "title": "Pointers: an address, not a copy",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.pointers.c0",
+     "text": "A pointer holds the address of another value.",
+     "subtitle": "A pointer holds the address of another value."
+    },
+    {
+     "id": "03-core.pointers.c1",
+     "text": "The ampersand takes that address. Think of writing a house address on a slip of paper.",
+     "subtitle": "The ampersand takes that address. Think of writing a house address on a slip of paper."
+    },
+    {
+     "id": "03-core.pointers.c2",
+     "text": "The star follows the address and reads what is inside.",
+     "subtitle": "The star follows the address and reads what is inside."
+    },
+    {
+     "id": "03-core.pointers.c3",
+     "text": "In a type, the star means pointer. In an expression, it means follow the pointer.",
+     "subtitle": "In a type, the star means pointer. In an expression, it means follow the pointer."
+    },
+    {
+     "id": "03-core.pointers.c4",
+     "text": "Assign through the pointer, and the original variable changes.",
+     "subtitle": "Assign through the pointer, and the original variable changes."
+    },
+    {
+     "id": "03-core.pointers.c5",
+     "text": "Now balance itself is 250.",
+     "subtitle": "Now balance itself is 250."
+    },
+    {
+     "id": "03-core.pointers.c6",
+     "text": "Go has no pointer arithmetic. You cannot step a pointer to the next address.",
+     "subtitle": "Go has no pointer arithmetic. You cannot step a pointer to the next address."
+    },
+    {
+     "id": "03-core.pointers.c7",
+     "text": "And following a nil pointer crashes the program at runtime.",
+     "subtitle": "And following a nil pointer crashes the program at runtime."
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "03-core.predict-copy",
+   "title": "Predict: two function calls",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.predict-copy.c0",
+     "text": "Two functions each add a fee of 50. One takes a value, the other a pointer.",
+     "subtitle": "Two functions each add a fee of 50. One takes a value, the other a pointer."
+    },
+    {
+     "id": "03-core.predict-copy.c1",
+     "text": "Total starts at 100. What do the two prints show?",
+     "subtitle": "Total starts at 100. What do the two prints show?"
+    },
+    {
+     "id": "03-core.predict-copy.c2",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "03-core.predict-copy.c3",
+     "text": "First 100, then 150.",
+     "subtitle": "First 100, then 150."
+    },
+    {
+     "id": "03-core.predict-copy.c4",
+     "text": "Go always passes a copy. The first function gets a photocopy of the number.",
+     "subtitle": "Go always passes a copy. The first function gets a photocopy of the number."
+    },
+    {
+     "id": "03-core.predict-copy.c5",
+     "text": "It changes only its own copy, which disappears when it returns.",
+     "subtitle": "It changes only its own copy, which disappears when it returns."
+    },
+    {
+     "id": "03-core.predict-copy.c6",
+     "text": "The second function also gets a copy, but this time a copy of the address.",
+     "subtitle": "The second function also gets a copy, but this time a copy of the address."
+    },
+    {
+     "id": "03-core.predict-copy.c7",
+     "text": "Following that address changes the original.",
+     "subtitle": "Following that address changes the original."
+    },
+    {
+     "id": "03-core.predict-copy.c8",
+     "text": "Use values by default. Reach for a pointer when a change must be shared.",
+     "subtitle": "Use values by default. Reach for a pointer when a change must be shared."
+    },
+    {
+     "id": "03-core.predict-copy.c9",
+     "text": "Copying small values is cheap, and it keeps surprises away.",
+     "subtitle": "Copying small values is cheap, and it keeps surprises away."
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "id": "03-core.pick",
+   "title": "Which type for which job",
+   "phaseTag": "DECISION",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.pick.c0",
+     "text": "Here is a quick guide for everyday choices.",
+     "subtitle": "Here is a quick guide for everyday choices."
+    },
+    {
+     "id": "03-core.pick.c1",
+     "text": "For a yes or no question, use a boolean.",
+     "subtitle": "For a yes or no question, use a boolean."
+    },
+    {
+     "id": "03-core.pick.c2",
+     "text": "For counters and positions, use int.",
+     "subtitle": "For counters and positions, use int."
+    },
+    {
+     "id": "03-core.pick.c3",
+     "text": "For money and identifiers, use a fixed 64 bit integer.",
+     "subtitle": "For money and identifiers, use a fixed 64 bit integer."
+    },
+    {
+     "id": "03-core.pick.c4",
+     "text": "For a fixed set of states, define a named type with constants.",
+     "subtitle": "For a fixed set of states, define a named type with constants."
+    },
+    {
+     "id": "03-core.pick.c5",
+     "text": "And for sharing a change, use a pointer.",
+     "subtitle": "And for sharing a change, use a pointer."
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "id": "03-core.scenario",
+   "title": "One invoice, every choice",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.scenario.c0",
+     "text": "Let us see these choices working together on one invoice.",
+     "subtitle": "Let us see these choices working together on one invoice."
+    },
+    {
+     "id": "03-core.scenario.c1",
+     "text": "The amount uses its own type, built on a 64 bit integer.",
+     "subtitle": "The amount uses its own type, built on a 64 bit integer."
+    },
+    {
+     "id": "03-core.scenario.c2",
+     "text": "The state is a named type too, and its zero value means draft.",
+     "subtitle": "The state is a named type too, and its zero value means draft."
+    },
+    {
+     "id": "03-core.scenario.c3",
+     "text": "The paid flag starts false without any setup.",
+     "subtitle": "The paid flag starts false without any setup."
+    },
+    {
+     "id": "03-core.scenario.c4",
+     "text": "Moving the invoice forward reads almost like English.",
+     "subtitle": "Moving the invoice forward reads almost like English."
+    },
+    {
+     "id": "03-core.scenario.c5",
+     "text": "Good defaults and clear types do a lot of the documentation for you.",
+     "subtitle": "Good defaults and clear types do a lot of the documentation for you."
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "id": "03-core.recap",
+   "title": "Lesson recap",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "03-core.recap.c0",
+     "text": "Let us review the basics of types.",
+     "subtitle": "Let us review the basics of types."
+    },
+    {
+     "id": "03-core.recap.c1",
+     "text": "Every type has a zero value, and conversions are always explicit.",
+     "subtitle": "Every type has a zero value, and conversions are always explicit."
+    },
+    {
+     "id": "03-core.recap.c2",
+     "text": "Strings are bytes, money is integer cents, and arguments are copies.",
+     "subtitle": "Strings are bytes, money is integer cents, and arguments are copies."
+    },
+    {
+     "id": "03-core.recap.c3",
+     "text": "Avoid floats for money and counting characters with length.",
+     "subtitle": "Avoid floats for money and counting characters with length."
+    },
+    {
+     "id": "03-core.recap.c4",
+     "text": "And never follow a pointer that might be nil.",
+     "subtitle": "And never follow a pointer that might be nil."
+    },
+    {
+     "id": "03-core.recap.c5",
+     "text": "Safe to postpone: untyped constants, bit shifts, raw strings, and rarer number types.",
+     "subtitle": "Safe to postpone: untyped constants, bit shifts, raw strings, and rarer number types."
+    },
+    {
+     "id": "03-core.recap.c6",
+     "text": "Next, we group values into collections.",
+     "subtitle": "Next, we group values into collections."
+    }
+   ]
+  }
+ ]
+}

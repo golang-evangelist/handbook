@@ -1,0 +1,735 @@
+;FFMETADATA1
+title=GoPath - Basic - Module.01
+artist=@go_evangelist
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=42583
+title=Go Getting Started
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=42583
+END=79125
+title=How to learn from this lecture
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=79125
+END=116375
+title=The 80/20 principle
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=116375
+END=162708
+title=The vital ideas of this module
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=162708
+END=174000
+title=01.01 · Introduction
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=174000
+END=223750
+title=01.01 · The problem Go was built for
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=223750
+END=265958
+title=01.01 · Fewer decisions, on purpose
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=265958
+END=317708
+title=01.01 · From source to a running process
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=317708
+END=364833
+title=01.01 · Your first Go program
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=364833
+END=393750
+title=01.01 · Imports must be explicit
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=393750
+END=436958
+title=01.01 · Predict: adding two values
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=436958
+END=475833
+title=01.01 · go run versus go build
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=475833
+END=517083
+title=01.01 · Memory cleans itself up
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=517083
+END=566917
+title=01.01 · Goroutines: many tasks, few threads
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=566917
+END=608083
+title=01.01 · Predict: two print calls
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=608083
+END=641917
+title=01.01 · Three ideas you will meet again
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=641917
+END=669833
+title=01.01 · Building blocks, not family trees
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=669833
+END=704333
+title=01.01 · Lesson recap
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=704333
+END=716625
+title=01.02 · Starting a Project
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=716625
+END=769000
+title=01.02 · Module, package, file
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=769000
+END=819167
+title=01.02 · Creating a module
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=819167
+END=869958
+title=01.02 · A layout that scales
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=869958
+END=914125
+title=01.02 · Predict: importing a package
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=914125
+END=975500
+title=01.02 · Calling code in another package
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=975500
+END=1011958
+title=01.02 · Two locks on your code
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1011958
+END=1049083
+title=01.02 · Predict: building with a format bug
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1049083
+END=1086875
+title=01.02 · The daily loop
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1086875
+END=1125958
+title=01.02 · Dependencies and go.sum
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1125958
+END=1151833
+title=01.02 · Why this pays off
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1151833
+END=1184042
+title=01.02 · Lesson recap
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1184042
+END=1197583
+title=01.03 · Working with Primitive Data Types
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1197583
+END=1243792
+title=01.03 · Every variable has a type and a value
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1243792
+END=1272292
+title=01.03 · Booleans are not numbers
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1272292
+END=1311583
+title=01.03 · Two ways to declare
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1311583
+END=1354167
+title=01.03 · Choosing a number type
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1354167
+END=1395625
+title=01.03 · Predict: mixing two integers
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1395625
+END=1432792
+title=01.03 · Why money lives in cents
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1432792
+END=1483458
+title=01.03 · Strings are bytes
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1483458
+END=1527083
+title=01.03 · Predict: ranging over text
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1527083
+END=1572417
+title=01.03 · Constants and iota
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1572417
+END=1612292
+title=01.03 · Pointers: an address, not a copy
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1612292
+END=1661917
+title=01.03 · Predict: two function calls
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1661917
+END=1685958
+title=01.03 · Which type for which job
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1685958
+END=1713625
+title=01.03 · One invoice, every choice
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1713625
+END=1747000
+title=01.03 · Lesson recap
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1747000
+END=1760083
+title=01.04 · Working with Collections
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1760083
+END=1796417
+title=01.04 · Four containers, four contracts
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1796417
+END=1842333
+title=01.04 · Array: the egg carton
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1842333
+END=1907583
+title=01.04 · Slice: a header over a shelf
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1907583
+END=1963958
+title=01.04 · append: moving house
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=1963958
+END=2013875
+title=01.04 · Predict: append to a subslice
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2013875
+END=2072542
+title=01.04 · Safe copies & full slice expression
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2072542
+END=2125708
+title=01.04 · Range over a slice: copy vs index
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2125708
+END=2167250
+title=01.04 · Map: the cloakroom
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2167250
+END=2236625
+title=01.04 · Map rules: comma-ok, keys & order
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2236625
+END=2284208
+title=01.04 · Struct: a form with named boxes
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2284208
+END=2340708
+title=01.04 · Predict: copying a struct
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2340708
+END=2391875
+title=01.04 · Sets & choosing the right container
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2391875
+END=2453417
+title=01.04 · Lesson recap
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2453417
+END=2466250
+title=01.05 · Creating Functions and Methods
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2466250
+END=2509917
+title=01.05 · Anatomy of a function
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2509917
+END=2561375
+title=01.05 · Errors are return values
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2561375
+END=2600833
+title=01.05 · Check the error first
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2600833
+END=2646333
+title=01.05 · Any number of arguments
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2646333
+END=2687917
+title=01.05 · defer: cleanup on the way out
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2687917
+END=2727667
+title=01.05 · Predict: a deferred print
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2727667
+END=2766917
+title=01.05 · Methods and receivers
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2766917
+END=2810542
+title=01.05 · Predict: crediting an account
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2810542
+END=2844167
+title=01.05 · Choosing a receiver
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2844167
+END=2872000
+title=01.05 · Predict: a method on a pointer
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2872000
+END=2911167
+title=01.05 · Composition instead of inheritance
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2911167
+END=2940292
+title=01.05 · Putting it together
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2940292
+END=2977083
+title=01.05 · Lesson recap
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2977083
+END=2989875
+title=01.06 · Controlling Program Flow
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=2989875
+END=3045333
+title=01.06 · Guard clauses keep the path flat
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3045333
+END=3087333
+title=01.06 · Predict: a variable inside if
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3087333
+END=3130792
+title=01.06 · switch without surprises
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3130792
+END=3164917
+title=01.06 · switch as a cleaner if chain
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3164917
+END=3211042
+title=01.06 · One loop keyword: for
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3211042
+END=3251500
+title=01.06 · Walking collections with range
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3251500
+END=3285792
+title=01.06 · Predict: break inside a switch
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3285792
+END=3329583
+title=01.06 · Worked trace: a discount at checkout
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3329583
+END=3379417
+title=01.06 · panic is the fire alarm
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3379417
+END=3406875
+title=01.06 · Skipping bad input in a batch
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3406875
+END=3435125
+title=01.06 · Leaving a search early
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3435125
+END=3460708
+title=01.06 · Choosing the right construct
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3460708
+END=3490250
+title=01.06 · Lesson recap
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3490250
+END=3529042
+title=The whole module on one page
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3529042
+END=3577250
+title=Self-test: questions 1 to 3
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3577250
+END=3619958
+title=Self-test: questions 4 to 6
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3619958
+END=3640833
+title=Where to go from here
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3640833
+END=3654708
+title=Deep dive: the remaining material
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3654708
+END=3701708
+title=Deep dive 01.01 · Compatibility and formatting
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3701708
+END=3741417
+title=Deep dive 01.01 · Inside the toolchain
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3741417
+END=3774708
+title=Deep dive 01.01 · Arguments and runtime info
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3774708
+END=3796625
+title=Deep dive 01.01 · Watching goroutines interleave
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3796625
+END=3833292
+title=Deep dive 01.01 · Where Go fits
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3833292
+END=3869292
+title=Deep dive 01.02 · Before modules
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3869292
+END=3906083
+title=Deep dive 01.02 · Several commands, one module
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3906083
+END=3944417
+title=Deep dive 01.02 · Project habits and trade-offs
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3944417
+END=3968917
+title=Deep dive 01.02 · Folder names and package names
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=3968917
+END=4002583
+title=Deep dive 01.03 · More types and literals
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4002583
+END=4044833
+title=Deep dive 01.03 · Typed and untyped constants
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4044833
+END=4076958
+title=Deep dive 01.03 · new and choosing types
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4076958
+END=4095958
+title=Deep dive 01.03 · Overflow and conversions in practice
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4095958
+END=4116375
+title=Deep dive 01.03 · Between numbers and text
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4116375
+END=4144625
+title=Deep dive 01.04 · make: length or capacity
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4144625
+END=4180958
+title=Deep dive 01.04 · More slice tools
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4180958
+END=4198417
+title=Deep dive 01.04 · Structs stored in a map
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4198417
+END=4229208
+title=Deep dive 01.04 · Literals and exported fields
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4229208
+END=4265417
+title=Deep dive 01.04 · Sorting, layout and shared maps
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4265417
+END=4296333
+title=Deep dive 01.05 · Named results and wrapped errors
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4296333
+END=4318167
+title=Deep dive 01.05 · defer inside a loop
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4318167
+END=4359750
+title=Deep dive 01.05 · Method sets and function values
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4359750
+END=4379917
+title=Deep dive 01.05 · Letting defer set a result
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4379917
+END=4404250
+title=Deep dive 01.05 · Review checklist for functions
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4404250
+END=4432292
+title=Deep dive 01.06 · Less common flow tools
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4432292
+END=4462542
+title=Deep dive 01.06 · A tiny state machine
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4462542
+END=4486375
+title=Deep dive 01.06 · Habits from other languages
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4486375
+END=4506708
+title=Deep dive 01.06 · Loop variables and shadowing
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4506708
+END=4523958
+title=Deep dive 01.06 · Four questions for any review
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=4523958
+END=4538833
+title=Next steps
