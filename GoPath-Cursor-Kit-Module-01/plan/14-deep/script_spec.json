@@ -1,0 +1,204 @@
+{
+ "lesson": "01.04",
+ "lessonContext": "Working with Collections",
+ "moduleLabel": "BASIC / MODULE.01 · 04 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "14-deep",
+ "part": "deep",
+ "accent": "#32C7B0",
+ "lessonNumber": 4,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "14-deep.make",
+   "title": "make: length or capacity",
+   "phaseTag": "TRAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "14-deep.make.c0",
+     "text": "Two forms of make look alike and behave differently.",
+     "subtitle": "Two forms of make look alike and behave differently."
+    },
+    {
+     "id": "14-deep.make.c1",
+     "text": "With only a length, you get three zeros immediately.",
+     "subtitle": "With only a length, you get three zeros immediately."
+    },
+    {
+     "id": "14-deep.make.c2",
+     "text": "With length zero and a capacity, you get an empty slice with room reserved.",
+     "subtitle": "With length zero and a capacity, you get an empty slice with room reserved."
+    },
+    {
+     "id": "14-deep.make.c3",
+     "text": "Appending to the first puts the value after those zeros.",
+     "subtitle": "Appending to the first puts the value after those zeros."
+    },
+    {
+     "id": "14-deep.make.c4",
+     "text": "Appending to the second puts it first.",
+     "subtitle": "Appending to the second puts it first."
+    },
+    {
+     "id": "14-deep.make.c5",
+     "text": "Reserve capacity when you know the size. Otherwise a plain nil slice is fine.",
+     "subtitle": "Reserve capacity when you know the size. Otherwise a plain nil slice is fine."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "14-deep.extras",
+   "title": "More slice tools",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "14-deep.extras.c0",
+     "text": "Three dots in an array literal let the compiler count the elements.",
+     "subtitle": "Three dots in an array literal let the compiler count the elements."
+    },
+    {
+     "id": "14-deep.extras.c1",
+     "text": "Slicing an array gives you a view onto it.",
+     "subtitle": "Slicing an array gives you a view onto it."
+    },
+    {
+     "id": "14-deep.extras.c2",
+     "text": "Three dots in append add every element of another slice.",
+     "subtitle": "Three dots in append add every element of another slice."
+    },
+    {
+     "id": "14-deep.extras.c3",
+     "text": "Slices cannot be compared with equals signs, except to nil. Use the slices package.",
+     "subtitle": "Slices cannot be compared with equals signs, except to nil. Use the slices package."
+    },
+    {
+     "id": "14-deep.extras.c4",
+     "text": "The built-in copy fills only the existing length of its destination.",
+     "subtitle": "The built-in copy fills only the existing length of its destination."
+    },
+    {
+     "id": "14-deep.extras.c5",
+     "text": "Reslicing to zero keeps the memory for reuse. The old values are still there.",
+     "subtitle": "Reslicing to zero keeps the memory for reuse. The old values are still there."
+    },
+    {
+     "id": "14-deep.extras.c6",
+     "text": "To wipe them, clear the elements before you shrink the slice.",
+     "subtitle": "To wipe them, clear the elements before you shrink the slice."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "14-deep.mapstruct",
+   "title": "Structs stored in a map",
+   "phaseTag": "TRAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "14-deep.mapstruct.c0",
+     "text": "Reading a struct out of a map gives you a copy.",
+     "subtitle": "Reading a struct out of a map gives you a copy."
+    },
+    {
+     "id": "14-deep.mapstruct.c1",
+     "text": "Changing that copy leaves the map untouched.",
+     "subtitle": "Changing that copy leaves the map untouched."
+    },
+    {
+     "id": "14-deep.mapstruct.c2",
+     "text": "Assigning to the field directly inside the index does not even compile.",
+     "subtitle": "Assigning to the field directly inside the index does not even compile."
+    },
+    {
+     "id": "14-deep.mapstruct.c3",
+     "text": "Write the whole struct back, or store pointers instead.",
+     "subtitle": "Write the whole struct back, or store pointers instead."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "14-deep.literals",
+   "title": "Literals and exported fields",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "14-deep.literals.c0",
+     "text": "Struct fields follow the same export rule as everything else.",
+     "subtitle": "Struct fields follow the same export rule as everything else."
+    },
+    {
+     "id": "14-deep.literals.c1",
+     "text": "That matters for encoding. The standard JSON encoder skips unexported fields.",
+     "subtitle": "That matters for encoding. The standard JSON encoder skips unexported fields."
+    },
+    {
+     "id": "14-deep.literals.c2",
+     "text": "A positional literal must list every field in order, so adding a field breaks it.",
+     "subtitle": "A positional literal must list every field in order, so adding a field breaks it."
+    },
+    {
+     "id": "14-deep.literals.c3",
+     "text": "For debugging, this format verb prints field names with their values.",
+     "subtitle": "For debugging, this format verb prints field names with their values."
+    },
+    {
+     "id": "14-deep.literals.c4",
+     "text": "Finally, if a function keeps or modifies a slice it was given, say so in its documentation.",
+     "subtitle": "Finally, if a function keeps or modifies a slice it was given, say so in its documentation."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "14-deep.beyond",
+   "title": "Sorting, layout and shared maps",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "14-deep.beyond.c0",
+     "text": "To sort structs your own way, give the sort function a comparison.",
+     "subtitle": "To sort structs your own way, give the sort function a comparison."
+    },
+    {
+     "id": "14-deep.beyond.c1",
+     "text": "The comparison returns a negative number, zero, or a positive number.",
+     "subtitle": "The comparison returns a negative number, zero, or a positive number."
+    },
+    {
+     "id": "14-deep.beyond.c2",
+     "text": "Field order can change a struct's size, because the compiler adds padding.",
+     "subtitle": "Field order can change a struct's size, because the compiler adds padding."
+    },
+    {
+     "id": "14-deep.beyond.c3",
+     "text": "This only matters when you hold a great many structs.",
+     "subtitle": "This only matters when you hold a great many structs."
+    },
+    {
+     "id": "14-deep.beyond.c4",
+     "text": "For maps shared across goroutines, guard access with a mutex.",
+     "subtitle": "For maps shared across goroutines, guard access with a mutex."
+    },
+    {
+     "id": "14-deep.beyond.c5",
+     "text": "A concurrent map type also exists, tuned for narrower cases.",
+     "subtitle": "A concurrent map type also exists, tuned for narrower cases."
+    },
+    {
+     "id": "14-deep.beyond.c6",
+     "text": "And when you need both order and lookup, keep a slice alongside a map.",
+     "subtitle": "And when you need both order and lookup, keep a slice alongside a map."
+    }
+   ]
+  }
+ ]
+}

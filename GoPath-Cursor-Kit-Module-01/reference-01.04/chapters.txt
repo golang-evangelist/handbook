@@ -1,0 +1,16 @@
+GoPath Basic Module 01 — Lesson 01.04: Working with Collections
+===============================================================
+00:00  00. Working with Collections
+00:13  01. Four containers, four contracts
+00:48  02. Array: the egg carton
+01:33  03. Slice: a header over a shelf
+02:36  04. append: moving house
+03:31  05. Predict: append to a subslice
+04:20  06. Safe copies & full slice expression
+05:18  07. Range over a slice: copy vs index
+06:10  08. Map: the cloakroom
+06:50  09. Map rules: comma-ok, keys & order
+07:59  10. Struct: a form with named boxes
+08:45  11. Predict: copying a struct
+09:41  12. Sets & choosing the right container
+10:32  13. Lesson recap

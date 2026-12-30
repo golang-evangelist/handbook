@@ -1,0 +1,606 @@
+{
+ "lesson": "01.02",
+ "lessonContext": "Starting a Project",
+ "moduleLabel": "BASIC / MODULE.01 · 02 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "02-core",
+ "part": "core",
+ "accent": "#4F8FF7",
+ "lessonNumber": 2,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "02-core.divider",
+   "title": "Starting a Project",
+   "phaseTag": "LESSON DIVIDER",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.divider.c0",
+     "text": "Lesson 01.02: Starting a Project.",
+     "subtitle": "Lesson 01.02: Starting a Project."
+    },
+    {
+     "id": "02-core.divider.c1",
+     "text": "Modules, packages, import paths, and the tools you will use every day.",
+     "subtitle": "Modules, packages, import paths, and the tools you will use every day."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "02-core.layers",
+   "title": "Module, package, file",
+   "phaseTag": "MENTAL MODEL",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.layers.c0",
+     "text": "One file is fine for practice. A real shop needs several parts and a stable name.",
+     "subtitle": "One file is fine for practice. A real shop needs several parts and a stable name."
+    },
+    {
+     "id": "02-core.layers.c1",
+     "text": "Soon you will want shared logic, outside libraries, and builds that behave the same everywhere.",
+     "subtitle": "Soon you will want shared logic, outside libraries, and builds that behave the same everywhere."
+    },
+    {
+     "id": "02-core.layers.c2",
+     "text": "Picture a company campus. The whole campus is your module.",
+     "subtitle": "Picture a company campus. The whole campus is your module."
+    },
+    {
+     "id": "02-core.layers.c3",
+     "text": "A module is versioned as one unit, and it lists its dependencies.",
+     "subtitle": "A module is versioned as one unit, and it lists its dependencies."
+    },
+    {
+     "id": "02-core.layers.c4",
+     "text": "Inside the campus are departments. Each department is a package, living in one folder.",
+     "subtitle": "Inside the campus are departments. Each department is a package, living in one folder."
+    },
+    {
+     "id": "02-core.layers.c5",
+     "text": "The package is what Go compiles together, and where visibility is decided.",
+     "subtitle": "The package is what Go compiles together, and where visibility is decided."
+    },
+    {
+     "id": "02-core.layers.c6",
+     "text": "Inside a department are pages. Those are your files, just a way to split the code.",
+     "subtitle": "Inside a department are pages. Those are your files, just a way to split the code."
+    },
+    {
+     "id": "02-core.layers.c7",
+     "text": "Functions in one file can freely use things from another file in the same package.",
+     "subtitle": "Functions in one file can freely use things from another file in the same package."
+    },
+    {
+     "id": "02-core.layers.c8",
+     "text": "All files in one folder share the same package name.",
+     "subtitle": "All files in one folder share the same package name."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "02-core.init",
+   "title": "Creating a module",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.init.c0",
+     "text": "To start, open an empty folder and run go mod init with a module path.",
+     "subtitle": "To start, open an empty folder and run go mod init with a module path."
+    },
+    {
+     "id": "02-core.init.c1",
+     "text": "It is like registering a business name. The folder becomes the root of your module.",
+     "subtitle": "It is like registering a business name. The folder becomes the root of your module."
+    },
+    {
+     "id": "02-core.init.c2",
+     "text": "The first line records the module path. Every import inside the project starts with it.",
+     "subtitle": "The first line records the module path. Every import inside the project starts with it."
+    },
+    {
+     "id": "02-core.init.c3",
+     "text": "The second line records the Go version this module expects.",
+     "subtitle": "The second line records the Go version this module expects."
+    },
+    {
+     "id": "02-core.init.c4",
+     "text": "Your own version number may differ. A newer Go can still build an older module.",
+     "subtitle": "Your own version number may differ. A newer Go can still build an older module."
+    },
+    {
+     "id": "02-core.init.c5",
+     "text": "The path does not need to exist online while you work locally.",
+     "subtitle": "The path does not need to exist online while you work locally."
+    },
+    {
+     "id": "02-core.init.c6",
+     "text": "If you plan to publish, use the real address of your repository.",
+     "subtitle": "If you plan to publish, use the real address of your repository."
+    },
+    {
+     "id": "02-core.init.c7",
+     "text": "Choose carefully, because renaming it later means editing every import.",
+     "subtitle": "Choose carefully, because renaming it later means editing every import."
+    },
+    {
+     "id": "02-core.init.c8",
+     "text": "And that is all it does. No source files, no folders, no downloads.",
+     "subtitle": "And that is all it does. No source files, no folders, no downloads."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "02-core.layout",
+   "title": "A layout that scales",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.layout.c0",
+     "text": "Here is a common layout for our shop.",
+     "subtitle": "Here is a common layout for our shop."
+    },
+    {
+     "id": "02-core.layout.c1",
+     "text": "The cmd folder holds the front counters. Each subfolder is one program.",
+     "subtitle": "The cmd folder holds the front counters. Each subfolder is one program."
+    },
+    {
+     "id": "02-core.layout.c2",
+     "text": "This folder name is only a convention. Go does not require it.",
+     "subtitle": "This folder name is only a convention. Go does not require it."
+    },
+    {
+     "id": "02-core.layout.c3",
+     "text": "The internal folder is the stockroom, where the shared logic lives.",
+     "subtitle": "The internal folder is the stockroom, where the shared logic lives."
+    },
+    {
+     "id": "02-core.layout.c4",
+     "text": "Both programs reuse the same pricing code instead of copying it.",
+     "subtitle": "Both programs reuse the same pricing code instead of copying it."
+    },
+    {
+     "id": "02-core.layout.c5",
+     "text": "Keep the main packages small. They read input and hand the real work to other packages.",
+     "subtitle": "Keep the main packages small. They read input and hand the real work to other packages."
+    },
+    {
+     "id": "02-core.layout.c6",
+     "text": "Unlike cmd, the internal folder is enforced by the Go tool.",
+     "subtitle": "Unlike cmd, the internal folder is enforced by the Go tool."
+    },
+    {
+     "id": "02-core.layout.c7",
+     "text": "To run one program, point go run at its folder.",
+     "subtitle": "To run one program, point go run at its folder."
+    },
+    {
+     "id": "02-core.layout.c8",
+     "text": "That builds the whole package, even when it spans several files.",
+     "subtitle": "That builds the whole package, even when it spans several files."
+    },
+    {
+     "id": "02-core.layout.c9",
+     "text": "Go finds the module by searching upward from your current folder for go.mod.",
+     "subtitle": "Go finds the module by searching upward from your current folder for go.mod."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "02-core.predict-import",
+   "title": "Predict: importing a package",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.predict-import.c0",
+     "text": "Our module is example dot com slash shop.",
+     "subtitle": "Our module is example dot com slash shop."
+    },
+    {
+     "id": "02-core.predict-import.c1",
+     "text": "The pricing package lives in the internal folder.",
+     "subtitle": "The pricing package lives in the internal folder."
+    },
+    {
+     "id": "02-core.predict-import.c2",
+     "text": "Which of these two imports works inside a module?",
+     "subtitle": "Which of these two imports works inside a module?"
+    },
+    {
+     "id": "02-core.predict-import.c3",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "02-core.predict-import.c4",
+     "text": "Only the second one. Relative imports are not allowed in module mode.",
+     "subtitle": "Only the second one. Relative imports are not allowed in module mode."
+    },
+    {
+     "id": "02-core.predict-import.c5",
+     "text": "An import path is a full postal address.",
+     "subtitle": "An import path is a full postal address."
+    },
+    {
+     "id": "02-core.predict-import.c6",
+     "text": "First comes the city, which is the module path from go.mod.",
+     "subtitle": "First comes the city, which is the module path from go.mod."
+    },
+    {
+     "id": "02-core.predict-import.c7",
+     "text": "Then comes the street, the folder path from the module root.",
+     "subtitle": "Then comes the street, the folder path from the module root."
+    },
+    {
+     "id": "02-core.predict-import.c8",
+     "text": "The address is the same from any folder in the module, and on any operating system.",
+     "subtitle": "The address is the same from any folder in the module, and on any operating system."
+    },
+    {
+     "id": "02-core.predict-import.c9",
+     "text": "The file name is never part of the import.",
+     "subtitle": "The file name is never part of the import."
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "id": "02-core.trace",
+   "title": "Calling code in another package",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.trace.c0",
+     "text": "Here is the heart of this lesson: one package calling another.",
+     "subtitle": "Here is the heart of this lesson: one package calling another."
+    },
+    {
+     "id": "02-core.trace.c1",
+     "text": "Our pricing package offers a discount function. Prices are whole cents.",
+     "subtitle": "Our pricing package offers a discount function. Prices are whole cents."
+    },
+    {
+     "id": "02-core.trace.c2",
+     "text": "The capital D exports it, so other packages can call it.",
+     "subtitle": "The capital D exports it, so other packages can call it."
+    },
+    {
+     "id": "02-core.trace.c3",
+     "text": "Files inside the pricing package could call it either way.",
+     "subtitle": "Files inside the pricing package could call it either way."
+    },
+    {
+     "id": "02-core.trace.c4",
+     "text": "Now switch to main. We import the package by its full path.",
+     "subtitle": "Now switch to main. We import the package by its full path."
+    },
+    {
+     "id": "02-core.trace.c5",
+     "text": "Standard library imports go on top, and our own come after a blank line.",
+     "subtitle": "Standard library imports go on top, and our own come after a blank line."
+    },
+    {
+     "id": "02-core.trace.c6",
+     "text": "We call the function through the package name, with 2000 cents and 15 percent.",
+     "subtitle": "We call the function through the package name, with 2000 cents and 15 percent."
+    },
+    {
+     "id": "02-core.trace.c7",
+     "text": "The name before the dot comes from the package clause, which normally matches the folder.",
+     "subtitle": "The name before the dot comes from the package clause, which normally matches the folder."
+    },
+    {
+     "id": "02-core.trace.c8",
+     "text": "Follow the math. The customer pays 85 percent.",
+     "subtitle": "Follow the math. The customer pays 85 percent."
+    },
+    {
+     "id": "02-core.trace.c9",
+     "text": "That is 2000 times 85, divided by 100.",
+     "subtitle": "That is 2000 times 85, divided by 100."
+    },
+    {
+     "id": "02-core.trace.c10",
+     "text": "The result is 1700 cents.",
+     "subtitle": "The result is 1700 cents."
+    },
+    {
+     "id": "02-core.trace.c11",
+     "text": "Notice that main knows nothing about the formula. That detail stays in pricing.",
+     "subtitle": "Notice that main knows nothing about the formula. That detail stays in pricing."
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "id": "02-core.locks",
+   "title": "Two locks on your code",
+   "phaseTag": "80/20 - VITAL FEW",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.locks.c0",
+     "text": "Go gives you two different locks.",
+     "subtitle": "Go gives you two different locks."
+    },
+    {
+     "id": "02-core.locks.c1",
+     "text": "A lowercase name is a locked drawer. Only its own package can open it.",
+     "subtitle": "A lowercase name is a locked drawer. Only its own package can open it."
+    },
+    {
+     "id": "02-core.locks.c2",
+     "text": "Even your own main package cannot call it.",
+     "subtitle": "Even your own main package cannot call it."
+    },
+    {
+     "id": "02-core.locks.c3",
+     "text": "The internal folder is the campus gate.",
+     "subtitle": "The internal folder is the campus gate."
+    },
+    {
+     "id": "02-core.locks.c4",
+     "text": "Code outside the tree around that folder cannot import what is inside.",
+     "subtitle": "Code outside the tree around that folder cannot import what is inside."
+    },
+    {
+     "id": "02-core.locks.c5",
+     "text": "Strictly, the rule covers the tree rooted at the parent of the internal folder.",
+     "subtitle": "Strictly, the rule covers the tree rooted at the parent of the internal folder."
+    },
+    {
+     "id": "02-core.locks.c6",
+     "text": "Inside that tree, an exported name in an internal package works normally.",
+     "subtitle": "Inside that tree, an exported name in an internal package works normally."
+    },
+    {
+     "id": "02-core.locks.c7",
+     "text": "So use lowercase to hide a name, and internal to hide a package.",
+     "subtitle": "So use lowercase to hide a name, and internal to hide a package."
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "id": "02-core.predict-vet",
+   "title": "Predict: building with a format bug",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.predict-vet.c0",
+     "text": "Look at this print call. It has two placeholders but only one value.",
+     "subtitle": "Look at this print call. It has two placeholders but only one value."
+    },
+    {
+     "id": "02-core.predict-vet.c1",
+     "text": "What will go build do? And what will go vet do?",
+     "subtitle": "What will go build do? And what will go vet do?"
+    },
+    {
+     "id": "02-core.predict-vet.c2",
+     "silent": true,
+     "duration": 4.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "02-core.predict-vet.c3",
+     "text": "The build succeeds. The compiler does not check format strings.",
+     "subtitle": "The build succeeds. The compiler does not check format strings."
+    },
+    {
+     "id": "02-core.predict-vet.c4",
+     "text": "At runtime, the output contains an ugly missing marker.",
+     "subtitle": "At runtime, the output contains an ugly missing marker."
+    },
+    {
+     "id": "02-core.predict-vet.c5",
+     "text": "But go vet catches the mistake before you run anything.",
+     "subtitle": "But go vet catches the mistake before you run anything."
+    },
+    {
+     "id": "02-core.predict-vet.c6",
+     "text": "A passing build does not mean the code is right.",
+     "subtitle": "A passing build does not mean the code is right."
+    },
+    {
+     "id": "02-core.predict-vet.c7",
+     "text": "Vet is helpful, but it does not find everything, so you still need tests.",
+     "subtitle": "Vet is helpful, but it does not find everything, so you still need tests."
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "id": "02-core.daily",
+   "title": "The daily loop",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.daily.c0",
+     "text": "Make this loop a habit after every meaningful change.",
+     "subtitle": "Make this loop a habit after every meaningful change."
+    },
+    {
+     "id": "02-core.daily.c1",
+     "text": "First, format. Like a typesetter, the formatter cleans up layout only.",
+     "subtitle": "First, format. Like a typesetter, the formatter cleans up layout only."
+    },
+    {
+     "id": "02-core.daily.c2",
+     "text": "Second, vet. Like a fact-checker, it looks for suspicious code.",
+     "subtitle": "Second, vet. Like a fact-checker, it looks for suspicious code."
+    },
+    {
+     "id": "02-core.daily.c3",
+     "text": "Third, test. Your tests confirm the behavior you expect.",
+     "subtitle": "Third, test. Your tests confirm the behavior you expect."
+    },
+    {
+     "id": "02-core.daily.c4",
+     "text": "Finally, build the binary you want to keep.",
+     "subtitle": "Finally, build the binary you want to keep."
+    },
+    {
+     "id": "02-core.daily.c5",
+     "text": "The bin folder is just a tidy place to keep the output.",
+     "subtitle": "The bin folder is just a tidy place to keep the output."
+    },
+    {
+     "id": "02-core.daily.c6",
+     "text": "Each step catches a different kind of problem.",
+     "subtitle": "Each step catches a different kind of problem."
+    },
+    {
+     "id": "02-core.daily.c7",
+     "text": "The three dots in these commands mean this folder and everything below it.",
+     "subtitle": "The three dots in these commands mean this folder and everything below it."
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "id": "02-core.deps",
+   "title": "Dependencies and go.sum",
+   "phaseTag": "HOW IT WORKS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.deps.c0",
+     "text": "When you add an outside library, Go records it for you.",
+     "subtitle": "When you add an outside library, Go records it for you."
+    },
+    {
+     "id": "02-core.deps.c1",
+     "text": "The required module and its version go into go.mod.",
+     "subtitle": "The required module and its version go into go.mod."
+    },
+    {
+     "id": "02-core.deps.c2",
+     "text": "Let the Go commands edit this file rather than changing versions by hand.",
+     "subtitle": "Let the Go commands edit this file rather than changing versions by hand."
+    },
+    {
+     "id": "02-core.deps.c3",
+     "text": "Checksums go into go.sum, like a tamper seal on a parcel.",
+     "subtitle": "Checksums go into go.sum, like a tamper seal on a parcel."
+    },
+    {
+     "id": "02-core.deps.c4",
+     "text": "If the same version ever arrives with different content, Go refuses it.",
+     "subtitle": "If the same version ever arrives with different content, Go refuses it."
+    },
+    {
+     "id": "02-core.deps.c5",
+     "text": "Then go mod tidy adds what is missing and removes what you no longer use.",
+     "subtitle": "Then go mod tidy adds what is missing and removes what you no longer use."
+    },
+    {
+     "id": "02-core.deps.c6",
+     "text": "Run it whenever you add or remove an outside import.",
+     "subtitle": "Run it whenever you add or remove an outside import."
+    },
+    {
+     "id": "02-core.deps.c7",
+     "text": "Commit both files. Leave your local binaries out of version control.",
+     "subtitle": "Commit both files. Leave your local binaries out of version control."
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "id": "02-core.scenario",
+   "title": "Why this pays off",
+   "phaseTag": "WHY IT MATTERS",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.scenario.c0",
+     "text": "Picture the team behind our shop shipping a nightly stock checker.",
+     "subtitle": "Picture the team behind our shop shipping a nightly stock checker."
+    },
+    {
+     "id": "02-core.scenario.c1",
+     "text": "Their build server vets, tests, and compiles it into one file.",
+     "subtitle": "Their build server vets, tests, and compiles it into one file."
+    },
+    {
+     "id": "02-core.scenario.c2",
+     "text": "The production machine downloads that single file and runs it.",
+     "subtitle": "The production machine downloads that single file and runs it."
+    },
+    {
+     "id": "02-core.scenario.c3",
+     "text": "No language runtime to install there, and no packages to fetch.",
+     "subtitle": "No language runtime to install there, and no packages to fetch."
+    },
+    {
+     "id": "02-core.scenario.c4",
+     "text": "Meanwhile, the internal folder keeps other teams from depending on private code.",
+     "subtitle": "Meanwhile, the internal folder keeps other teams from depending on private code."
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "id": "02-core.recap",
+   "title": "Lesson recap",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "02-core.recap.c0",
+     "text": "Time to recap.",
+     "subtitle": "Time to recap."
+    },
+    {
+     "id": "02-core.recap.c1",
+     "text": "A module holds packages. A package is one folder of files.",
+     "subtitle": "A module holds packages. A package is one folder of files."
+    },
+    {
+     "id": "02-core.recap.c2",
+     "text": "Import with the module path plus the folder path.",
+     "subtitle": "Import with the module path plus the folder path."
+    },
+    {
+     "id": "02-core.recap.c3",
+     "text": "Avoid relative imports, and do not rely on the build alone.",
+     "subtitle": "Avoid relative imports, and do not rely on the build alone."
+    },
+    {
+     "id": "02-core.recap.c4",
+     "text": "And remember that internal does not hide anything from your own code.",
+     "subtitle": "And remember that internal does not hide anything from your own code."
+    },
+    {
+     "id": "02-core.recap.c5",
+     "text": "Safe to postpone: the old workspace mode, several commands, and project trade-offs.",
+     "subtitle": "Safe to postpone: the old workspace mode, several commands, and project trade-offs."
+    },
+    {
+     "id": "02-core.recap.c6",
+     "text": "Next up: the basic data types.",
+     "subtitle": "Next up: the basic data types."
+    }
+   ]
+  }
+ ]
+}

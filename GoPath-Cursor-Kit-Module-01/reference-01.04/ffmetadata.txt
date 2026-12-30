@@ -1,0 +1,87 @@
+;FFMETADATA1
+title=GoPath Basic Module 01 — 01.04 Working with Collections
+artist=@go_evangelist
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=12833
+title=00. Working with Collections
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=12833
+END=48125
+title=01. Four containers, four contracts
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=48125
+END=92750
+title=02. Array: the egg carton
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=92750
+END=156333
+title=03. Slice: a header over a shelf
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=156333
+END=211250
+title=04. append: moving house
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=211250
+END=260333
+title=05. Predict: append to a subslice
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=260333
+END=317792
+title=06. Safe copies & full slice expression
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=317792
+END=369708
+title=07. Range over a slice: copy vs index
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=369708
+END=409958
+title=08. Map: the cloakroom
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=409958
+END=478750
+title=09. Map rules: comma-ok, keys & order
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=478750
+END=525042
+title=10. Struct: a form with named boxes
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=525042
+END=581125
+title=11. Predict: copying a struct
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=581125
+END=631833
+title=12. Sets & choosing the right container
+
+[CHAPTER]
+TIMEBASE=1/1000
+START=631833
+END=692917
+title=13. Lesson recap

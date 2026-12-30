@@ -1,0 +1,217 @@
+{
+ "lesson": "01",
+ "lessonContext": "Module Recap",
+ "moduleLabel": "BASIC / MODULE.01",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "07-recap",
+ "part": "core",
+ "accent": "#38BDF8",
+ "lessonNumber": 0,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "07-recap.recall",
+   "title": "The whole module on one page",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "07-recap.recall.c0",
+     "text": "Step back and look at everything our little shop now uses.",
+     "subtitle": "Step back and look at everything our little shop now uses."
+    },
+    {
+     "id": "07-recap.recall.c1",
+     "text": "Its code compiles into a single binary, checked before it runs.",
+     "subtitle": "Its code compiles into a single binary, checked before it runs."
+    },
+    {
+     "id": "07-recap.recall.c2",
+     "text": "It lives in a module, with pricing tucked into an internal package.",
+     "subtitle": "It lives in a module, with pricing tucked into an internal package."
+    },
+    {
+     "id": "07-recap.recall.c3",
+     "text": "Its money is whole cents, and every argument is a copy.",
+     "subtitle": "Its money is whole cents, and every argument is a copy."
+    },
+    {
+     "id": "07-recap.recall.c4",
+     "text": "Its carts are slices, and its records are structs.",
+     "subtitle": "Its carts are slices, and its records are structs."
+    },
+    {
+     "id": "07-recap.recall.c5",
+     "text": "Its failures come back as errors, and its updates go through pointers.",
+     "subtitle": "Its failures come back as errors, and its updates go through pointers."
+    },
+    {
+     "id": "07-recap.recall.c6",
+     "text": "And its checkout rejects bad input early.",
+     "subtitle": "And its checkout rejects bad input early."
+    },
+    {
+     "id": "07-recap.recall.c7",
+     "text": "If you remember one question, make it this: is this value copied, or shared?",
+     "subtitle": "If you remember one question, make it this: is this value copied, or shared?"
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "07-recap.test1",
+   "title": "Self-test: questions 1 to 3",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "07-recap.test1.c0",
+     "text": "Now test yourself. Answer each question out loud.",
+     "subtitle": "Now test yourself. Answer each question out loud."
+    },
+    {
+     "id": "07-recap.test1.c1",
+     "text": "One. What happens to other goroutines when main returns?",
+     "subtitle": "One. What happens to other goroutines when main returns?"
+    },
+    {
+     "id": "07-recap.test1.c2",
+     "silent": true,
+     "duration": 5.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "07-recap.test1.c3",
+     "text": "The program exits without waiting for them.",
+     "subtitle": "The program exits without waiting for them."
+    },
+    {
+     "id": "07-recap.test1.c4",
+     "text": "Two. How do you build the import path of a package in your module?",
+     "subtitle": "Two. How do you build the import path of a package in your module?"
+    },
+    {
+     "id": "07-recap.test1.c5",
+     "silent": true,
+     "duration": 5.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "07-recap.test1.c6",
+     "text": "The module path, followed by the folder path.",
+     "subtitle": "The module path, followed by the folder path."
+    },
+    {
+     "id": "07-recap.test1.c7",
+     "text": "Three. Why can the length of a string be larger than its number of characters?",
+     "subtitle": "Three. Why can the length of a string be larger than its number of characters?"
+    },
+    {
+     "id": "07-recap.test1.c8",
+     "silent": true,
+     "duration": 5.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "07-recap.test1.c9",
+     "text": "Because length counts bytes, and one character can take several.",
+     "subtitle": "Because length counts bytes, and one character can take several."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "07-recap.test2",
+   "title": "Self-test: questions 4 to 6",
+   "phaseTag": "PREDICT",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "07-recap.test2.c0",
+     "text": "Four. What is copied when you assign one slice to another?",
+     "subtitle": "Four. What is copied when you assign one slice to another?"
+    },
+    {
+     "id": "07-recap.test2.c1",
+     "silent": true,
+     "duration": 5.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "07-recap.test2.c2",
+     "text": "Only the header. Both slices share the same backing array.",
+     "subtitle": "Only the header. Both slices share the same backing array."
+    },
+    {
+     "id": "07-recap.test2.c3",
+     "text": "Five. A method must change its struct. Which receiver do you use?",
+     "subtitle": "Five. A method must change its struct. Which receiver do you use?"
+    },
+    {
+     "id": "07-recap.test2.c4",
+     "silent": true,
+     "duration": 5.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "07-recap.test2.c5",
+     "text": "A pointer receiver.",
+     "subtitle": "A pointer receiver."
+    },
+    {
+     "id": "07-recap.test2.c6",
+     "text": "Six. Does a break inside a switch stop the surrounding loop?",
+     "subtitle": "Six. Does a break inside a switch stop the surrounding loop?"
+    },
+    {
+     "id": "07-recap.test2.c7",
+     "silent": true,
+     "duration": 5.0,
+     "text": "",
+     "subtitle": ""
+    },
+    {
+     "id": "07-recap.test2.c8",
+     "text": "No. It only leaves the switch.",
+     "subtitle": "No. It only leaves the switch."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "07-recap.next",
+   "title": "Where to go from here",
+   "phaseTag": "RECAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "07-recap.next.c0",
+     "text": "That is the core of Go Getting Started.",
+     "subtitle": "That is the core of Go Getting Started."
+    },
+    {
+     "id": "07-recap.next.c1",
+     "text": "If you feel full, stop here and write a small program of your own.",
+     "subtitle": "If you feel full, stop here and write a small program of your own."
+    },
+    {
+     "id": "07-recap.next.c2",
+     "text": "Start small: a module, one pricing function, and a command that calls it.",
+     "subtitle": "Start small: a module, one pricing function, and a command that calls it."
+    },
+    {
+     "id": "07-recap.next.c3",
+     "text": "Or stay for the deep dive, where we cover the remaining details, lesson by lesson.",
+     "subtitle": "Or stay for the deep dive, where we cover the remaining details, lesson by lesson."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "lesson": "01.02",
+ "lessonContext": "Starting a Project",
+ "moduleLabel": "BASIC / MODULE.01 · 02 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "12-deep",
+ "part": "deep",
+ "accent": "#4F8FF7",
+ "lessonNumber": 2,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "12-deep.gopath",
+   "title": "Before modules",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "12-deep.gopath.c0",
+     "text": "Older tutorials may tell you to put all code in one global workspace.",
+     "subtitle": "Older tutorials may tell you to put all code in one global workspace."
+    },
+    {
+     "id": "12-deep.gopath.c1",
+     "text": "Back then, every project had to live under a single source folder.",
+     "subtitle": "Back then, every project had to live under a single source folder."
+    },
+    {
+     "id": "12-deep.gopath.c2",
+     "text": "Dependency versions were often just whatever was on disk.",
+     "subtitle": "Dependency versions were often just whatever was on disk."
+    },
+    {
+     "id": "12-deep.gopath.c3",
+     "text": "Modules arrived in Go 1.11 and became the default in Go 1.16.",
+     "subtitle": "Modules arrived in Go 1.11 and became the default in Go 1.16."
+    },
+    {
+     "id": "12-deep.gopath.c4",
+     "text": "If a guide insists on that old layout, check its date.",
+     "subtitle": "If a guide insists on that old layout, check its date."
+    },
+    {
+     "id": "12-deep.gopath.c5",
+     "text": "That old folder still stores downloaded modules and installed tools.",
+     "subtitle": "That old folder still stores downloaded modules and installed tools."
+    },
+    {
+     "id": "12-deep.gopath.c6",
+     "text": "Tools you install with go install land in its bin folder.",
+     "subtitle": "Tools you install with go install land in its bin folder."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "12-deep.multi",
+   "title": "Several commands, one module",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "12-deep.multi.c0",
+     "text": "A second command in the same module reuses the pricing package.",
+     "subtitle": "A second command in the same module reuses the pricing package."
+    },
+    {
+     "id": "12-deep.multi.c1",
+     "text": "It validates its input and exits with code two on bad usage.",
+     "subtitle": "It validates its input and exits with code two on bad usage."
+    },
+    {
+     "id": "12-deep.multi.c2",
+     "text": "Usage messages go to standard error, keeping normal output clean.",
+     "subtitle": "Usage messages go to standard error, keeping normal output clean."
+    },
+    {
+     "id": "12-deep.multi.c3",
+     "text": "Build each command explicitly, with its own output path.",
+     "subtitle": "Build each command explicitly, with its own output path."
+    },
+    {
+     "id": "12-deep.multi.c4",
+     "text": "Building several packages at once only checks them. No binaries are kept.",
+     "subtitle": "Building several packages at once only checks them. No binaries are kept."
+    },
+    {
+     "id": "12-deep.multi.c5",
+     "text": "If an import cannot be found, look for a typo in the path first.",
+     "subtitle": "If an import cannot be found, look for a typo in the path first."
+    },
+    {
+     "id": "12-deep.multi.c6",
+     "text": "For an outside package, the fix is usually to fetch the module that provides it.",
+     "subtitle": "For an outside package, the fix is usually to fetch the module that provides it."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "12-deep.habits",
+   "title": "Project habits and trade-offs",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "12-deep.habits.c0",
+     "text": "A few habits keep a growing project healthy.",
+     "subtitle": "A few habits keep a growing project healthy."
+    },
+    {
+     "id": "12-deep.habits.c1",
+     "text": "Keep one module per repository until parts truly need separate versions.",
+     "subtitle": "Keep one module per repository until parts truly need separate versions."
+    },
+    {
+     "id": "12-deep.habits.c2",
+     "text": "Name packages with short lowercase words, matching the folder.",
+     "subtitle": "Name packages with short lowercase words, matching the folder."
+    },
+    {
+     "id": "12-deep.habits.c3",
+     "text": "Group standard library imports above your own. The goimports tool can do that for you.",
+     "subtitle": "Group standard library imports above your own. The goimports tool can do that for you."
+    },
+    {
+     "id": "12-deep.habits.c4",
+     "text": "Never commit secrets, and validate any path that comes from a user.",
+     "subtitle": "Never commit secrets, and validate any path that comes from a user."
+    },
+    {
+     "id": "12-deep.habits.c5",
+     "text": "If another module needs your internal code, move the stable part into a public package.",
+     "subtitle": "If another module needs your internal code, move the stable part into a public package."
+    },
+    {
+     "id": "12-deep.habits.c6",
+     "text": "From version two onward, a module's path includes that major version.",
+     "subtitle": "From version two onward, a module's path includes that major version."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "12-deep.naming",
+   "title": "Folder names and package names",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "12-deep.naming.c0",
+     "text": "A package name should match its folder, though Go does not demand it.",
+     "subtitle": "A package name should match its folder, though Go does not demand it."
+    },
+    {
+     "id": "12-deep.naming.c1",
+     "text": "Command folders are the exception, since they are always package main.",
+     "subtitle": "Command folders are the exception, since they are always package main."
+    },
+    {
+     "id": "12-deep.naming.c2",
+     "text": "What Go does demand is one package per folder.",
+     "subtitle": "What Go does demand is one package per folder."
+    },
+    {
+     "id": "12-deep.naming.c3",
+     "text": "Running a single file from a multi-file package ignores its siblings.",
+     "subtitle": "Running a single file from a multi-file package ignores its siblings."
+    },
+    {
+     "id": "12-deep.naming.c4",
+     "text": "For frequent use, build once instead of calling go run every time.",
+     "subtitle": "For frequent use, build once instead of calling go run every time."
+    }
+   ]
+  }
+ ]
+}

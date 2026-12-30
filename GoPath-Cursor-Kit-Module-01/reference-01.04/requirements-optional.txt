@@ -1,0 +1,2 @@
+# Optional: only for "python gopath.py check --transcribe" (downloads a Whisper model on first use)
+faster-whisper==1.2.1

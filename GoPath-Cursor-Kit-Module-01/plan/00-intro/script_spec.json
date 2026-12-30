@@ -1,0 +1,195 @@
+{
+ "lesson": "01",
+ "lessonContext": "Go Getting Started",
+ "moduleLabel": "BASIC / MODULE.01",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "00-intro",
+ "part": "core",
+ "accent": "#38BDF8",
+ "lessonNumber": 0,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "00-intro.title",
+   "title": "Go Getting Started",
+   "phaseTag": "TITLE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "00-intro.title.c0",
+     "text": "Welcome to GoPath. This is Basic Module 01: Go Getting Started.",
+     "subtitle": "Welcome to GoPath. This is Basic Module 01: Go Getting Started."
+    },
+    {
+     "id": "00-intro.title.c1",
+     "text": "In the next hour, you will go from one line of Go to a real, working project.",
+     "subtitle": "In the next hour, you will go from one line of Go to a real, working project."
+    },
+    {
+     "id": "00-intro.title.c2",
+     "text": "You only need basic programming experience in any language, and a recent Go installed.",
+     "subtitle": "You only need basic programming experience in any language, and a recent Go installed."
+    },
+    {
+     "id": "00-intro.title.c3",
+     "text": "Along the way, we will build pieces of one small online shop.",
+     "subtitle": "Along the way, we will build pieces of one small online shop."
+    },
+    {
+     "id": "00-intro.title.c4",
+     "text": "Prices, discounts, orders, and accounts. The shop stays the same, so only the Go is new.",
+     "subtitle": "Prices, discounts, orders, and accounts. The shop stays the same, so only the Go is new."
+    },
+    {
+     "id": "00-intro.title.c5",
+     "text": "Every amount in our shop is stored as a whole number of cents.",
+     "subtitle": "Every amount in our shop is stored as a whole number of cents."
+    },
+    {
+     "id": "00-intro.title.c6",
+     "text": "You will not memorize syntax. You will see what happens underneath it.",
+     "subtitle": "You will not memorize syntax. You will see what happens underneath it."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "00-intro.learn",
+   "title": "How to learn from this lecture",
+   "phaseTag": "ROADMAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "00-intro.learn.c0",
+     "text": "Watching is not the same as learning. Four habits will make this stick.",
+     "subtitle": "Watching is not the same as learning. Four habits will make this stick."
+    },
+    {
+     "id": "00-intro.learn.c1",
+     "text": "First, predict. When a countdown appears, say your answer before it ends.",
+     "subtitle": "First, predict. When a countdown appears, say your answer before it ends."
+    },
+    {
+     "id": "00-intro.learn.c2",
+     "text": "Second, type along. Pause the video and run the examples yourself.",
+     "subtitle": "Second, type along. Pause the video and run the examples yourself."
+    },
+    {
+     "id": "00-intro.learn.c3",
+     "text": "Third, say it out loud. If you can explain an idea simply, you own it.",
+     "subtitle": "Third, say it out loud. If you can explain an idea simply, you own it."
+    },
+    {
+     "id": "00-intro.learn.c4",
+     "text": "Fourth, come back. Revisit the recaps tomorrow, while the ideas are still fresh.",
+     "subtitle": "Fourth, come back. Revisit the recaps tomorrow, while the ideas are still fresh."
+    },
+    {
+     "id": "00-intro.learn.c5",
+     "text": "You do not need to catch everything the first time. Steady practice beats speed.",
+     "subtitle": "You do not need to catch everything the first time. Steady practice beats speed."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "00-intro.pareto",
+   "title": "The 80/20 principle",
+   "phaseTag": "ROADMAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "00-intro.pareto.c0",
+     "text": "We will use the eighty-twenty principle. A few ideas do most of the work.",
+     "subtitle": "We will use the eighty-twenty principle. A few ideas do most of the work."
+    },
+    {
+     "id": "00-intro.pareto.c1",
+     "text": "The first hour covers those vital few ideas.",
+     "subtitle": "The first hour covers those vital few ideas."
+    },
+    {
+     "id": "00-intro.pareto.c2",
+     "text": "The last fifteen minutes cover the rest. You can safely leave that for later.",
+     "subtitle": "The last fifteen minutes cover the rest. You can safely leave that for later."
+    },
+    {
+     "id": "00-intro.pareto.c3",
+     "text": "Each lesson ends by listing exactly what was left for that final part.",
+     "subtitle": "Each lesson ends by listing exactly what was left for that final part."
+    },
+    {
+     "id": "00-intro.pareto.c4",
+     "text": "Watch the tag in the top left corner.",
+     "subtitle": "Watch the tag in the top left corner."
+    },
+    {
+     "id": "00-intro.pareto.c5",
+     "text": "When you see the vital few tag, remember that screen.",
+     "subtitle": "When you see the vital few tag, remember that screen."
+    },
+    {
+     "id": "00-intro.pareto.c6",
+     "text": "The predict tag means it is your turn to think.",
+     "subtitle": "The predict tag means it is your turn to think."
+    },
+    {
+     "id": "00-intro.pareto.c7",
+     "text": "Other tags tell you whether you are seeing a model, a mechanism, or a trap.",
+     "subtitle": "Other tags tell you whether you are seeing a model, a mechanism, or a trap."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "00-intro.roadmap",
+   "title": "The vital ideas of this module",
+   "phaseTag": "ROADMAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "00-intro.roadmap.c0",
+     "text": "Here is the road ahead. Six lessons, and the ideas that matter most.",
+     "subtitle": "Here is the road ahead. Six lessons, and the ideas that matter most."
+    },
+    {
+     "id": "00-intro.roadmap.c1",
+     "text": "First, Go compiles your source into one binary, and checks types before it runs.",
+     "subtitle": "First, Go compiles your source into one binary, and checks types before it runs."
+    },
+    {
+     "id": "00-intro.roadmap.c2",
+     "text": "Second, a module gives your project a name, and imports use the full path.",
+     "subtitle": "Second, a module gives your project a name, and imports use the full path."
+    },
+    {
+     "id": "00-intro.roadmap.c3",
+     "text": "Third, every type has a zero value, and Go always passes a copy.",
+     "subtitle": "Third, every type has a zero value, and Go always passes a copy."
+    },
+    {
+     "id": "00-intro.roadmap.c4",
+     "text": "Fourth, a slice is a small header over shared memory.",
+     "subtitle": "Fourth, a slice is a small header over shared memory."
+    },
+    {
+     "id": "00-intro.roadmap.c5",
+     "text": "Fifth, errors come back as values, and changing data needs a pointer.",
+     "subtitle": "Fifth, errors come back as values, and changing data needs a pointer."
+    },
+    {
+     "id": "00-intro.roadmap.c6",
+     "text": "Sixth, handle failure early, and keep the happy path flat.",
+     "subtitle": "Sixth, handle failure early, and keep the happy path flat."
+    },
+    {
+     "id": "00-intro.roadmap.c7",
+     "text": "The six dots in the top right show where you are. The lit one is the current lesson.",
+     "subtitle": "The six dots in the top right show where you are. The lit one is the current lesson."
+    }
+   ]
+  }
+ ]
+}

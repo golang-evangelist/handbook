@@ -1,0 +1,214 @@
+{
+ "lesson": "01.01",
+ "lessonContext": "Introduction",
+ "moduleLabel": "BASIC / MODULE.01 · 01 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "11-deep",
+ "part": "deep",
+ "accent": "#39C6F4",
+ "lessonNumber": 1,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "11-deep.compat",
+   "title": "Compatibility and formatting",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "11-deep.compat.c0",
+     "text": "Go comes with a compatibility promise. Code written for Go 1 should keep working on later Go 1 releases.",
+     "subtitle": "Go comes with a compatibility promise. Code written for Go 1 should keep working on later Go 1 releases."
+    },
+    {
+     "id": "11-deep.compat.c1",
+     "text": "Like a standard wall socket, the shape stays put, apart from rare documented exceptions.",
+     "subtitle": "Like a standard wall socket, the shape stays put, apart from rare documented exceptions."
+    },
+    {
+     "id": "11-deep.compat.c2",
+     "text": "So examples written years ago usually still compile today.",
+     "subtitle": "So examples written years ago usually still compile today."
+    },
+    {
+     "id": "11-deep.compat.c3",
+     "text": "Formatting is standardized too. Here is some untidy code.",
+     "subtitle": "Formatting is standardized too. Here is some untidy code."
+    },
+    {
+     "id": "11-deep.compat.c4",
+     "text": "One command rewrites it in the single official style, with tabs for indentation.",
+     "subtitle": "One command rewrites it in the single official style, with tabs for indentation."
+    },
+    {
+     "id": "11-deep.compat.c5",
+     "text": "Teams stop arguing about spacing, and editors can format on every save.",
+     "subtitle": "Teams stop arguing about spacing, and editors can format on every save."
+    },
+    {
+     "id": "11-deep.compat.c6",
+     "text": "You also skip semicolons, because Go inserts them at line ends.",
+     "subtitle": "You also skip semicolons, because Go inserts them at line ends."
+    },
+    {
+     "id": "11-deep.compat.c7",
+     "text": "That is why an opening brace must stay on the same line as the function or if.",
+     "subtitle": "That is why an opening brace must stay on the same line as the function or if."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "11-deep.toolchain",
+   "title": "Inside the toolchain",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "11-deep.toolchain.c0",
+     "text": "The build has five rough stages.",
+     "subtitle": "The build has five rough stages."
+    },
+    {
+     "id": "11-deep.toolchain.c1",
+     "text": "The parser turns text into a tree. The type checker verifies names and types.",
+     "subtitle": "The parser turns text into a tree. The type checker verifies names and types."
+    },
+    {
+     "id": "11-deep.toolchain.c2",
+     "text": "The compiler produces machine code, and the linker joins everything together.",
+     "subtitle": "The compiler produces machine code, and the linker joins everything together."
+    },
+    {
+     "id": "11-deep.toolchain.c3",
+     "text": "Unchanged packages come from a build cache, which keeps rebuilds fast.",
+     "subtitle": "Unchanged packages come from a build cache, which keeps rebuilds fast."
+    },
+    {
+     "id": "11-deep.toolchain.c4",
+     "text": "Finally the file is written. Even a tiny program is a couple of megabytes, mostly runtime.",
+     "subtitle": "Finally the file is written. Even a tiny program is a couple of megabytes, mostly runtime."
+    },
+    {
+     "id": "11-deep.toolchain.c5",
+     "text": "To build for another system, set the target operating system and architecture.",
+     "subtitle": "To build for another system, set the target operating system and architecture."
+    },
+    {
+     "id": "11-deep.toolchain.c6",
+     "text": "This works smoothly for pure Go. Calling C code makes it harder.",
+     "subtitle": "This works smoothly for pure Go. Calling C code makes it harder."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "11-deep.cli",
+   "title": "Arguments and runtime info",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "11-deep.cli.c0",
+     "text": "A command line tool reads its arguments from a slice provided by the os package.",
+     "subtitle": "A command line tool reads its arguments from a slice provided by the os package."
+    },
+    {
+     "id": "11-deep.cli.c1",
+     "text": "Slot zero is the program itself, so check the length before reading slot one.",
+     "subtitle": "Slot zero is the program itself, so check the length before reading slot one."
+    },
+    {
+     "id": "11-deep.cli.c2",
+     "text": "The runtime package tells you which platform the binary was built for.",
+     "subtitle": "The runtime package tells you which platform the binary was built for."
+    },
+    {
+     "id": "11-deep.cli.c3",
+     "text": "Since main cannot return an error, tools report failure with an exit code.",
+     "subtitle": "Since main cannot return an error, tools report failure with an exit code."
+    },
+    {
+     "id": "11-deep.cli.c4",
+     "text": "Be aware that exiting this way skips any deferred calls.",
+     "subtitle": "Be aware that exiting this way skips any deferred calls."
+    },
+    {
+     "id": "11-deep.cli.c5",
+     "text": "Keep main thin, and never paste untrusted input into a shell command.",
+     "subtitle": "Keep main thin, and never paste untrusted input into a shell command."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "11-deep.interleave",
+   "title": "Watching goroutines interleave",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "11-deep.interleave.c0",
+     "text": "Here two jobs run side by side, each printing twice.",
+     "subtitle": "Here two jobs run side by side, each printing twice."
+    },
+    {
+     "id": "11-deep.interleave.c1",
+     "text": "The email job starts in the background while main handles stock.",
+     "subtitle": "The email job starts in the background while main handles stock."
+    },
+    {
+     "id": "11-deep.interleave.c2",
+     "text": "The lines mix together, and the exact order can change between runs.",
+     "subtitle": "The lines mix together, and the exact order can change between runs."
+    },
+    {
+     "id": "11-deep.interleave.c3",
+     "text": "The final sleep only buys time. It is a demo trick, not a real solution.",
+     "subtitle": "The final sleep only buys time. It is a demo trick, not a real solution."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "11-deep.fit",
+   "title": "Where Go fits",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "11-deep.fit.c0",
+     "text": "Go shines in cloud infrastructure, network services, and command line tools.",
+     "subtitle": "Go shines in cloud infrastructure, network services, and command line tools."
+    },
+    {
+     "id": "11-deep.fit.c1",
+     "text": "It is less often the first choice for mobile apps, rich desktop interfaces, or data science.",
+     "subtitle": "It is less often the first choice for mobile apps, rich desktop interfaces, or data science."
+    },
+    {
+     "id": "11-deep.fit.c2",
+     "text": "Hard real-time work that cannot tolerate collection pauses is another weak spot.",
+     "subtitle": "Hard real-time work that cannot tolerate collection pauses is another weak spot."
+    },
+    {
+     "id": "11-deep.fit.c3",
+     "text": "Every design has a price. Simplicity means more explicit code.",
+     "subtitle": "Every design has a price. Simplicity means more explicit code."
+    },
+    {
+     "id": "11-deep.fit.c4",
+     "text": "Garbage collection costs some predictability, and goroutines can still race on shared data.",
+     "subtitle": "Garbage collection costs some predictability, and goroutines can still race on shared data."
+    },
+    {
+     "id": "11-deep.fit.c5",
+     "text": "And compatibility means a few old rough edges stay around.",
+     "subtitle": "And compatibility means a few old rough edges stay around."
+    }
+   ]
+  }
+ ]
+}

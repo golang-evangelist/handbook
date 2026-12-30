@@ -1,0 +1,194 @@
+{
+ "lesson": "01.05",
+ "lessonContext": "Creating Functions and Methods",
+ "moduleLabel": "BASIC / MODULE.01 · 05 / 06",
+ "fps": 24,
+ "voice": "en-US-AndrewNeural",
+ "rate": "-8%",
+ "segment": "15-deep",
+ "part": "deep",
+ "accent": "#AD91F5",
+ "lessonNumber": 5,
+ "scenes": [
+  {
+   "index": 0,
+   "id": "15-deep.named",
+   "title": "Named results and wrapped errors",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "15-deep.named.c0",
+     "text": "Results can have names. That helps when two results share a type.",
+     "subtitle": "Results can have names. That helps when two results share a type."
+    },
+    {
+     "id": "15-deep.named.c1",
+     "text": "Names also allow a bare return, but explicit returns are easier to read.",
+     "subtitle": "Names also allow a bare return, but explicit returns are easier to read."
+    },
+    {
+     "id": "15-deep.named.c2",
+     "text": "Their best use is when a deferred function needs to change what is returned.",
+     "subtitle": "Their best use is when a deferred function needs to change what is returned."
+    },
+    {
+     "id": "15-deep.named.c3",
+     "text": "When passing an error up, add context by wrapping it.",
+     "subtitle": "When passing an error up, add context by wrapping it."
+    },
+    {
+     "id": "15-deep.named.c4",
+     "text": "Keep the added context short, and describe the operation that failed.",
+     "subtitle": "Keep the added context short, and describe the operation that failed."
+    },
+    {
+     "id": "15-deep.named.c5",
+     "text": "The caller can still recognize the original cause.",
+     "subtitle": "The caller can still recognize the original cause."
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "id": "15-deep.deferloop",
+   "title": "defer inside a loop",
+   "phaseTag": "TRAP",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "15-deep.deferloop.c0",
+     "text": "A deferred call waits for the function to end, not the loop iteration.",
+     "subtitle": "A deferred call waits for the function to end, not the loop iteration."
+    },
+    {
+     "id": "15-deep.deferloop.c1",
+     "text": "Open a thousand files this way, and all thousand stay open.",
+     "subtitle": "Open a thousand files this way, and all thousand stay open."
+    },
+    {
+     "id": "15-deep.deferloop.c2",
+     "text": "Move the body into its own small function.",
+     "subtitle": "Move the body into its own small function."
+    },
+    {
+     "id": "15-deep.deferloop.c3",
+     "text": "Now each file closes before the next one opens.",
+     "subtitle": "Now each file closes before the next one opens."
+    },
+    {
+     "id": "15-deep.deferloop.c4",
+     "text": "For files you write to, also check the error from closing.",
+     "subtitle": "For files you write to, also check the error from closing."
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "id": "15-deep.methodset",
+   "title": "Method sets and function values",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "15-deep.methodset.c0",
+     "text": "Each type has a method set, which later decides whether it satisfies an interface.",
+     "subtitle": "Each type has a method set, which later decides whether it satisfies an interface."
+    },
+    {
+     "id": "15-deep.methodset.c1",
+     "text": "The pointer type includes both kinds. The value type includes only value methods.",
+     "subtitle": "The pointer type includes both kinds. The value type includes only value methods."
+    },
+    {
+     "id": "15-deep.methodset.c2",
+     "text": "This is the practical reason to keep receivers consistent.",
+     "subtitle": "This is the practical reason to keep receivers consistent."
+    },
+    {
+     "id": "15-deep.methodset.c3",
+     "text": "Calling a pointer method on a temporary value fails, because it has no address.",
+     "subtitle": "Calling a pointer method on a temporary value fails, because it has no address."
+    },
+    {
+     "id": "15-deep.methodset.c4",
+     "text": "Functions are values too. You can store one and pass it along.",
+     "subtitle": "Functions are values too. You can store one and pass it along."
+    },
+    {
+     "id": "15-deep.methodset.c5",
+     "text": "A function literal that uses variables from outside is called a closure.",
+     "subtitle": "A function literal that uses variables from outside is called a closure."
+    },
+    {
+     "id": "15-deep.methodset.c6",
+     "text": "Helpers that panic on error belong in startup code or tests, never in request handling.",
+     "subtitle": "Helpers that panic on error belong in startup code or tests, never in request handling."
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "id": "15-deep.defertime",
+   "title": "Letting defer set a result",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "15-deep.defertime.c0",
+     "text": "Here is why named results and defer go together.",
+     "subtitle": "Here is why named results and defer go together."
+    },
+    {
+     "id": "15-deep.defertime.c1",
+     "text": "The return statement first stores four in the named result.",
+     "subtitle": "The return statement first stores four in the named result."
+    },
+    {
+     "id": "15-deep.defertime.c2",
+     "text": "Then the deferred function runs and multiplies it.",
+     "subtitle": "Then the deferred function runs and multiplies it."
+    },
+    {
+     "id": "15-deep.defertime.c3",
+     "text": "The caller receives 40. This is handy for adding context to every returned error in one place.",
+     "subtitle": "The caller receives 40. This is handy for adding context to every returned error in one place."
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "id": "15-deep.review",
+   "title": "Review checklist for functions",
+   "phaseTag": "DEEP DIVE",
+   "secondaryTag": "",
+   "cues": [
+    {
+     "id": "15-deep.review.c0",
+     "text": "Before merging a function, run through four quick questions.",
+     "subtitle": "Before merging a function, run through four quick questions."
+    },
+    {
+     "id": "15-deep.review.c1",
+     "text": "Does every failure return an error, and every success return nil?",
+     "subtitle": "Does every failure return an error, and every success return nil?"
+    },
+    {
+     "id": "15-deep.review.c2",
+     "text": "Is a pointer method safe if someone calls it on a nil pointer?",
+     "subtitle": "Is a pointer method safe if someone calls it on a nil pointer?"
+    },
+    {
+     "id": "15-deep.review.c3",
+     "text": "Does embedding really simplify things, or does it expose methods you wanted hidden?",
+     "subtitle": "Does embedding really simplify things, or does it expose methods you wanted hidden?"
+    },
+    {
+     "id": "15-deep.review.c4",
+     "text": "And would a plain slice parameter be clearer than a variadic one?",
+     "subtitle": "And would a plain slice parameter be clearer than a variadic one?"
+    }
+   ]
+  }
+ ]
+}
